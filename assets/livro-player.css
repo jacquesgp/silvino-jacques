@@ -321,6 +321,21 @@ body {
   pointer-events: none;
 }
 
+.lp-reader-next {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--color-muted);
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px dashed var(--color-border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  opacity: 0.78;
+  cursor: default;
+  user-select: none;
+}
+
 .lp-status {
   padding: 20px;
   border-radius: 14px;

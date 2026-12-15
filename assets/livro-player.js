@@ -12,6 +12,18 @@
     'capitulo-1';
 
   const chapterNum = parseInt(slug.replace('capitulo-', ''), 10) || 1;
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('autor') === '1') {
+    try {
+      sessionStorage.setItem('livro_autor', '1');
+    } catch (_) {}
+  }
+  let isAuthorMode = urlParams.get('autor') === '1';
+  if (!isAuthorMode) {
+    try {
+      isAuthorMode = sessionStorage.getItem('livro_autor') === '1';
+    } catch (_) {}
+  }
   const speeds = [1, 1.25, 1.5];
 
   let tracks = [];
@@ -36,8 +48,16 @@
   }
 
   function renderLayout(firstTrack) {
-    const prevHref = chapterNum > 1 ? `../capitulo-${chapterNum - 1}/` : '#';
-    const nextHref = chapterNum < 8 ? `../capitulo-${chapterNum + 1}/` : '#';
+    const prevHref = chapterNum > 1 ? `../capitulo-${chapterNum - 1}/?autor=1` : '#';
+    const nextHref = chapterNum < 8 ? `../capitulo-${chapterNum + 1}/?autor=1` : '#';
+    const footerNav = isAuthorMode
+      ? `<nav class="lp-nav" aria-label="Navegação entre capítulos">
+          <a href="${prevHref}" class="${chapterNum <= 1 ? 'is-disabled' : ''}">← Capítulo ${chapterNum - 1}</a>
+          <a href="${nextHref}" class="${chapterNum >= 8 ? 'is-disabled' : ''}">Capítulo ${chapterNum + 1} →</a>
+        </nav>`
+      : `<div class="lp-reader-next" aria-label="Próximo passo de leitura">
+          Leia o capítulo ${chapterNum + 1}
+        </div>`;
 
     root.innerHTML = `
       <div class="lp-topbar">
@@ -77,10 +97,7 @@
         <ul class="lp-list" id="lp-list"></ul>
       </section>
 
-      <nav class="lp-nav" aria-label="Navegação entre capítulos">
-        <a href="${prevHref}" class="${chapterNum <= 1 ? 'is-disabled' : ''}">← Capítulo ${chapterNum - 1}</a>
-        <a href="${nextHref}" class="${chapterNum >= 8 ? 'is-disabled' : ''}">Capítulo ${chapterNum + 1} →</a>
-      </nav>
+      ${footerNav}
     `;
 
     bindEvents();
