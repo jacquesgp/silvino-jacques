@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>Silvino Jacques, o Mito — Dossiê Histórico, Literário e Documental (1906–1939)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style id="dossie-auth-styles">
+    body.dossie-locked > *:not(#dossie-auth-gate) {
+      display: none !important;
+    }
+    #dossie-auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #f7f3eb;
+      font-family: 'Source Sans 3', system-ui, sans-serif;
+      color: #1a1817;
+    }
+    body:not(.dossie-locked) #dossie-auth-gate {
+      display: none !important;
+    }
+    .dossie-auth-card {
+      width: 100%;
+      max-width: 380px;
+      background: #efe8da;
+      border: 1px solid rgba(26, 24, 23, 0.18);
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 36px rgba(26, 24, 23, 0.12);
+    }
+    .dossie-auth-card h1 {
+      font-family: 'Bitter', Georgia, serif;
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+      color: #5c1b1b;
+    }
+    .dossie-auth-card p {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: #524a42;
+    }
+    .dossie-auth-field {
+      margin-bottom: 14px;
+    }
+    .dossie-auth-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .dossie-auth-field input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid rgba(26, 24, 23, 0.25);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+    .dossie-auth-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #5c1b1b;
+      color: #f7f3eb;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dossie-auth-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .dossie-auth-error {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: #9e1c1c;
+      min-height: 1.2em;
+    }
+    #dossie-logout-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 9999;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(92, 27, 27, 0.35);
+      background: rgba(247, 243, 235, 0.92);
+      color: #5c1b1b;
+      font-family: 'Source Sans 3', system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    #dossie-logout-btn:hover {
+      background: #5c1b1b;
+      color: #f7f3eb;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet newsprint / pergaminho) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents (Bordô / Carmesim & Teal) */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15623d;
+      --positive-bg: #e2efe7;
+      --warning: #8a5308;
+      --warning-bg: #f6ead4;
+      --conflict-bg: #f4dce2;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+      --map-ocean: #dfeae9;
+      --map-land: #efe8da;
+      --map-border: #8b8275;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 3vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.3rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+    .tag-claret {
+      color: var(--primary);
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-masthead);
+      padding-block: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .masthead-meta {
+      color: var(--on-surface-variant);
+    }
+    .masthead-edition {
+      color: var(--primary);
+    }
+    .masthead-title-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    /* Key figures row (Broadsheet column hairlines) */
+    .kpi-columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      gap: 0;
+    }
+    .kpi-cell {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+    }
+    .kpi-cell:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .kpi-label {
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.05rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Sticky Sidebar TOC */
+    .toc-aside {
+      position: sticky;
+      top: var(--space-md);
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+    .toc-title {
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-bottom: var(--rule-column);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    .toc-link.is-active {
+      color: var(--primary);
+      font-weight: 700;
+      background-color: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .toc-num {
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      min-width: 1.6rem;
+    }
+    .toc-link.is-active .toc-num {
+      color: var(--primary);
+    }
+
+    .toc-aside-note {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile quick TOC bar */
+    .mobile-toc {
+      display: none;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-sm);
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+      gap: var(--space-sm);
+    }
+    .mobile-toc a {
+      white-space: nowrap;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--rule-column);
+    }
+    .mobile-toc a.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Global Search Bar */
+    .search-desk {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .input-box {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .input-box:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+    select.input-box {
+      padding-right: 2rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .search-status {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .active-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px 8px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sections */
+    .dossier-section {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-2xl);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .section-kicker {
+      color: var(--primary);
+    }
+    .section-standfirst {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Filter Bar */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .filter-group-label {
+      color: var(--on-surface-variant);
+      min-width: 130px;
+    }
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0 0.85rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .filter-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .count-num {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    /* Epistemic Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid currentColor;
+    }
+    .badge-fato {
+      color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+    .badge-estimativa {
+      color: var(--tertiary);
+      background-color: var(--background);
+    }
+    .badge-suposicao {
+      color: var(--warning);
+      background-color: var(--warning-bg);
+    }
+    .badge-pendente {
+      color: var(--on-primary-container);
+      background-color: var(--conflict-bg);
+    }
+
+    /* Epistemic Comparison Rows */
+    .epistemic-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-ink);
+    }
+    .epistemic-item {
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .epistemic-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .epistemic-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+    .epistemic-col {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .epistemic-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .epistemic-col-title {
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .source-line {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Map & Route Layout */
+    .route-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-bottom: var(--space-xl);
+    }
+    .map-frame {
+      border: var(--rule-ink);
+      background-color: var(--map-ocean);
+      position: relative;
+    }
+    #route-map {
+      width: 100%;
+      height: 460px;
+      min-height: 440px;
+      background-color: var(--map-ocean);
+    }
+    .leaflet-container {
+      background-color: var(--map-ocean);
+      font-family: var(--font-body);
+    }
+    .map-caption {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .route-places-panel {
+      border-top: var(--rule-ink);
+      max-height: 515px;
+      overflow-y: auto;
+    }
+    .place-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .place-row:hover {
+      background-color: var(--surface-container-low);
+    }
+    .place-row.is-active {
+      background-color: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .place-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .place-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    /* Timeline Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.broadsheet-table thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: 0.75rem 0.75rem;
+      border-bottom: var(--rule-ink);
+      background-color: var(--surface-container-low);
+      vertical-align: bottom;
+    }
+    table.broadsheet-table tbody td {
+      padding: 0.75rem 0.75rem;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    table.broadsheet-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .num-col {
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    .text-right { text-align: right; }
+
+    /* Narrative Lenses (4-column rule-separated layout) */
+    .lenses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .lens-card {
+      padding: var(--space-lg);
+      border-bottom: var(--rule-column);
+      border-left: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lens-card:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .lens-card:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+    .lens-quote {
+      font-style: italic;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+      margin-block: var(--space-sm);
+    }
+
+    /* Poetry & Letters */
+    .poetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+    }
+    .stanza-card {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stanza-verse {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      white-space: pre-line;
+      color: var(--on-surface);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+    .pull-quote-band {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      margin-block: var(--space-lg);
+    }
+    .pull-quote-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.65rem);
+      line-height: 1.38;
+      color: var(--on-surface);
+      max-width: 58ch;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Frontier Structure & Charts */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    .chart-panel {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chart-box {
+      position: relative;
+      height: 310px;
+      min-height: 300px;
+      width: 100%;
+      margin-top: var(--space-sm);
+    }
+    .context-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .context-col {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+    }
+    .context-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    /* Directory of Characters */
+    .directory-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      border-top: var(--rule-ink);
+    }
+    .char-card {
+      border-bottom: var(--rule-column);
+      border-right: var(--rule-column);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .char-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .char-alias {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+    }
+
+    /* Genealogy Tree */
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .gen-col {
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .gen-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .gen-node {
+      border-left: 3px solid var(--outline);
+      padding-left: var(--space-sm);
+    }
+    .gen-node-primary {
+      border-left-color: var(--primary);
+    }
+    .gen-node-gap {
+      border-left-color: var(--warning);
+      background-color: var(--warning-bg);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: var(--space-xl);
+      border: 1px dashed var(--outline);
+      background-color: var(--surface-container-low);
+      text-align: left;
+      margin-block: var(--space-md);
+    }
+
+    /* Footer */
+    footer {
+      border-top: var(--rule-masthead);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Highlighted search match */
+    mark.hl {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 2px;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .toc-aside { display: none; }
+      .mobile-toc { display: flex; }
+      .masthead-title-wrap {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .kpi-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-md);
+      }
+      .kpi-cell:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .route-split,
+      .charts-grid,
+      .lenses-grid,
+      .epistemic-cols,
+      .context-columns {
+        grid-template-columns: 1fr;
+      }
+      .epistemic-col,
+      .context-col,
+      .lens-card {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .lens-card:nth-last-child(-n+2) {
+        border-bottom: var(--rule-column);
+      }
+      .lens-card:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-sm); }
+      .kpi-columns { grid-template-columns: 1fr; }
+      .kpi-cell {
+        border-left: 0;
+        border-bottom: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .kpi-cell:last-child { border-bottom: 0; }
+      .search-row { grid-template-columns: 1fr; }
+      .filter-group-label { min-width: 100%; }
+      #route-map { height: 340px; min-height: 320px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Clean Print Styles */
+    @media print {
+      html, body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 10.5pt;
+      }
+      .no-print,
+      .toc-aside,
+      .mobile-toc,
+      .search-desk,
+      .filter-toolbar,
+      .masthead-actions,
+      .directory-controls {
+        display: none !important;
+      }
+      .page-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+      .page-grid {
+        display: block;
+      }
+      .dossier-section {
+        margin-bottom: 1.5rem;
+      }
+      .epistemic-item,
+      .lens-card,
+      .stanza-card,
+      .char-card,
+      .gen-node,
+      .chart-panel,
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .route-places-panel {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span class="label-voice masthead-edition">Dossiê Histórico, Literário e Documental</span>
+        <span class="label-voice masthead-meta">São Borja / RS — Fronteira Brasil–Paraguai · 1906–1939</span>
+      </div>
+
+      <div class="masthead-title-wrap">
+        <div>
+          <h1>Silvino Jacques, o Mito</h1>
+          <p class="lede" style="margin-top: var(--space-sm);">
+            Trajetória crítica de um gaúcho letrado, sargento da Brigada Militar, combatente varguista de 1932, articulador contatado pela Aliança Nacional Libertadora em 1935 e trovador de fronteira — reconstruída pelo confronto entre fontes familiares, arquivos estatais, pesquisa acadêmica e o relato de Brígido Ibanhes.
+          </p>
+        </div>
+        <div class="masthead-actions no-print">
+          <button type="button" class="btn btn-primary" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir Dossiê
+          </button>
+          <button type="button" class="btn" onclick="resetAllFilters()">
+            Restaurar Filtros
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-columns">
+        <div class="kpi-cell">
+          <div class="label-voice kpi-label">Trajetória Vital</div>
+          <div class="kpi-value">1906–1939</div>
+          <div class="kpi-delta">33 anos · São Borja (RS) a Bonito (MS)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="label-voice kpi-label">Travessia Fronteiriça</div>
+          <div class="kpi-value">&gt; 1.500 km</div>
+          <div class="kpi-delta">RS · SC · Corrientes (AR) · Paraguai · Sul de MT</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="label-voice kpi-label">Diário Rimado</div>
+          <div class="kpi-value">~240 estrofes</div>
+          <div class="kpi-delta">Décimas Gaúchas (sextilhas) · Reg. MEC 1980</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="label-voice kpi-label">Corpus Confrontado</div>
+          <div class="kpi-value">4 Lentes</div>
+          <div class="kpi-delta">Familiar · Estatal/TSN · Universitária · Ibanhes</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE TOC -->
+    <nav class="mobile-toc no-print" aria-label="Sumário rápido">
+      <a href="#criterio">1. Critério Epistêmico</a>
+      <a href="#rota">2. Rota &amp; Cronologia</a>
+      <a href="#narrativas">3. Disputa de Narrativas</a>
+      <a href="#poesia">4. Poesia &amp; Cartas</a>
+      <a href="#fronteira">5. Estrutura da Fronteira</a>
+      <a href="#personagens">6. Diretório de Personagens</a>
+      <a href="#genealogia">7. Genealogia &amp; Décimas</a>
+      <a href="#fontes">8. Corpus &amp; Lacunas</a>
+    </nav>
+
+    <!-- GLOBAL SEARCH DESK -->
+    <section class="search-desk no-print" aria-label="Busca global no dossiê">
+      <div class="search-row">
+        <div class="field-group">
+          <label class="field-label" for="global-search">Busca integral no dossiê (sem distinção de acentos ou maiúsculas)</label>
+          <input
+            type="search"
+            id="global-search"
+            class="input-box"
+            placeholder="Ex.: Elodya, Zanyr, Bela Vista, 1935, Matte Larangeira, Ornellas, Piripucu..."
+            oninput="handleGlobalSearch(this.value)"
+            autocomplete="off"
+          >
+        </div>
+        <button type="button" class="btn" id="clear-search-btn" onclick="clearGlobalSearch()">Limpar Busca</button>
+        <button type="button" class="btn btn-primary" onclick="jumpToFirstResult()">Ir ao 1º Resultado</button>
+      </div>
+      <div class="search-status">
+        <div id="search-summary-text">
+          Exibindo todo o acervo indexado (sem filtro textual ativo). A normalização Unicode ignora acentos e caixa alta/baixa.
+        </div>
+        <div id="active-filter-badge" class="active-indicator" style="display: none;"></div>
+      </div>
+    </section>
+
+    <div class="page-grid">
+      <!-- SIDEBAR TOC -->
+      <aside class="toc-aside no-print" aria-label="Sumário do dossiê">
+        <div class="label-voice toc-title">Sumário Analítico</div>
+        <ul class="toc-list" id="toc-list">
+          <li><a class="toc-link is-active" href="#criterio"><span class="toc-num">01</span> Critério Epistêmico</a></li>
+          <li><a class="toc-link" href="#rota"><span class="toc-num">02</span> Rota &amp; Cronologia</a></li>
+          <li><a class="toc-link" href="#narrativas"><span class="toc-num">03</span> Disputa de Narrativas</a></li>
+          <li><a class="toc-link" href="#poesia"><span class="toc-num">04</span> Poesia &amp; Rede Humana</a></li>
+          <li><a class="toc-link" href="#fronteira"><span class="toc-num">05</span> Estrutura da Fronteira</a></li>
+          <li><a class="toc-link" href="#personagens"><span class="toc-num">06</span> Diretório de Personagens</a></li>
+          <li><a class="toc-link" href="#genealogia"><span class="toc-num">07</span> Genealogia &amp; Linhagem</a></li>
+          <li><a class="toc-link" href="#fontes"><span class="toc-num">08</span> Corpus, Lacunas &amp; Fontes</a></li>
+        </ul>
+
+        <div class="toc-aside-note">
+          <div class="label-voice" style="color: var(--on-surface); margin-bottom: var(--space-xs);">Regra Editorial</div>
+          Nenhuma citação ou data foi inferida fora do corpus analisado. Valores ausentes em registro cartorial ou policial aparecem como lacuna, nunca como zero.
+        </div>
+      </aside>
+
+      <!-- MAIN NARRATIVE & DATA BODY -->
+      <main id="main-content">
+
+        <!-- SECTION 1: CRITERIO EPISTEMICO -->
+        <section id="criterio" class="dossier-section">
+          <div class="section-head">
+            <span class="label-voice section-kicker">Seção 01 · Estatuto da Prova</span>
+            <h2>Critério Epistêmico: Fatos Documentais vs. Afirmações Conflitantes</h2>
+            <p class="section-standfirst">
+              A memória sobre Silvino Jacques divide-se entre autos judiciais e militares, a poética autobiográfica do próprio biografado, a pesquisa universitária e a literatura de Brígido Ibanhes. Filtre por estatuto probatório ou lente narrativa para confrontar as versões lado a lado.
+            </p>
+          </div>
+
+          <div class="filter-toolbar no-print">
+            <div class="filter-group" role="group" aria-label="Filtrar por estatuto de prova">
+              <span class="label-voice filter-group-label">Estatuto da Prova:</span>
+              <button type="button" class="filter-btn is-active" data-ep-status="todos" onclick="setEpistemicStatusFilter('todos')">Todos <span class="count-num" id="cnt-ep-todos"></span></button>
+              <button type="button" class="filter-btn" data-ep-status="fato" onclick="setEpistemicStatusFilter('fato')">Fato Documental <span class="count-num" id="cnt-ep-fato"></span></button>
+              <button type="button" class="filter-btn" data-ep-status="estimativa" onclick="setEpistemicStatusFilter('estimativa')">Estimativa / Cálculo <span class="count-num" id="cnt-ep-estimativa"></span></button>
+              <button type="button" class="filter-btn" data-ep-status="suposicao" onclick="setEpistemicStatusFilter('suposicao')">Suposição / Oralidade <span class="count-num" id="cnt-ep-suposicao"></span></button>
+              <button type="button" class="filter-btn" data-ep-status="pendente" onclick="setEpistemicStatusFilter('pendente')">Conflito Pendente <span class="count-num" id="cnt-ep-pendente"></span></button>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filtrar por lente narrativa">
+              <span class="label-voice filter-group-label">Lente Narrativa:</span>
+              <button type="button" class="filter-btn is-active" data-ep-lens="todas" onclick="setEpistemicLensFilter('todas')">Todas as Lentes</button>
+              <button type="button" class="filter-btn" data-ep-lens="estatal" onclick="setEpistemicLensFilter('estatal')">Arquivo Estatal / TSN</button>
+              <button type="button" class="filter-btn" data-ep-lens="familiar" onclick="setEpistemicLensFilter('familiar')">Familiar &amp; Poética</button>
+              <button type="button" class="filter-btn" data-ep-lens="academica" onclick="setEpistemicLensFilter('academica')">Pesquisa Universitária</button>
+              <button type="button" class="filter-btn" data-ep-lens="ibanhes" onclick="setEpistemicLensFilter('ibanhes')">Brígido Ibanhes</button>
+            </div>
+          </div>
+
+          <div id="epistemic-container" class="epistemic-list"></div>
+        </section>
+
+        <!-- SECTION 2: ROTA E CRONOLOGIA -->
+        <section id="rota" class="dossier-section">
+          <div class="section-head">
+            <span class="label-voice section-kicker">Seção 02 · Geografia da Diáspora &amp; Linha do Tempo</span>
+            <h2>Rota Fronteiriça e Cronologia Completa (1905–1990)</h2>
+            <p class="section-standfirst">
+              De São Borja, na Fronteira Oeste gaúcha, à Fazenda Aurora em Bonito, atravessando Santa Catarina, a província argentina de Corrientes, Encarnación no Paraguai e os municípios do antigo Sul de Mato Grosso.
+            </p>
+          </div>
+
+          <div class="filter-toolbar no-print">
+            <div class="filter-group" role="group" aria-label="Filtrar rota por região">
+              <span class="label-voice filter-group-label">Região da Rota:</span>
+              <button type="button" class="filter-btn is-active" data-region="todas" onclick="setRouteRegionFilter('todas')">Toda a Travessia <span class="count-num" id="cnt-reg-todas"></span></button>
+              <button type="button" class="filter-btn" data-region="rs" onclick="setRouteRegionFilter('rs')">Rio Grande do Sul <span class="count-num" id="cnt-reg-rs"></span></button>
+              <button type="button" class="filter-btn" data-region="sc" onclick="setRouteRegionFilter('sc')">Santa Catarina <span class="count-num" id="cnt-reg-sc"></span></button>
+              <button type="button" class="filter-btn" data-region="prata" onclick="setRouteRegionFilter('prata')">Argentina &amp; Paraguai <span class="count-num" id="cnt-reg-prata"></span></button>
+              <button type="button" class="filter-btn" data-region="smt" onclick="setRouteRegionFilter('smt')">Sul de Mato Grosso <span class="count-num" id="cnt-reg-smt"></span></button>
+              <button type="button" class="filter-btn" data-region="sudeste" onclick="setRouteRegionFilter('sudeste')">Minas &amp; São Paulo <span class="count-num" id="cnt-reg-sudeste"></span></button>
+            </div>
+          </div>
+
+          <div class="route-split">
+            <div class="map-frame">
+              <div id="route-map" role="region" aria-label="Mapa vetorial da rota de Silvino Jacques"></div>
+              <div class="map-caption">
+                <span>Geometria vetorial: Natural Earth 50m (domínio público) · Sem azulejos raster</span>
+                <span id="map-active-stop">Clique em um ponto ou local na lista ao lado</span>
+              </div>
+            </div>
+            <div class="route-places-panel" id="route-places-list" aria-label="Lista interativa de localidades"></div>
+          </div>
+
+          <div class="filter-toolbar no-print">
+            <div class="filter-group" role="group" aria-label="Filtrar cronologia por fase">
+              <span class="label-voice filter-group-label">Fase Histórica:</span>
+              <button type="button" class="filter-btn is-active" data-phase="todas" onclick="setTimelinePhaseFilter('todas')">Todas as Fases <span class="count-num" id="cnt-ph-todas"></span></button>
+              <button type="button" class="filter-btn" data-phase="origem" onclick="setTimelinePhaseFilter('origem')">Origem &amp; Formação <span class="count-num" id="cnt-ph-origem"></span></button>
+              <button type="button" class="filter-btn" data-phase="fuga1929" onclick="setTimelinePhaseFilter('fuga1929')">Fuga 1929 <span class="count-num" id="cnt-ph-fuga1929"></span></button>
+              <button type="button" class="filter-btn" data-phase="rev32" onclick="setTimelinePhaseFilter('rev32')">1932–1933 <span class="count-num" id="cnt-ph-rev32"></span></button>
+              <button type="button" class="filter-btn" data-phase="anl35" onclick="setTimelinePhaseFilter('anl35')">Levante 1935 <span class="count-num" id="cnt-ph-anl35"></span></button>
+              <button type="button" class="filter-btn" data-phase="cerco39" onclick="setTimelinePhaseFilter('cerco39')">Cerco &amp; Morte 1937–39 <span class="count-num" id="cnt-ph-cerco39"></span></button>
+              <button type="button" class="filter-btn" data-phase="legado" onclick="setTimelinePhaseFilter('legado')">Pós-1939 <span class="count-num" id="cnt-ph-legado"></span></button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="broadsheet-table" id="timeline-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 14%;">Data</th>
+                  <th scope="col" style="width: 16%;">Fase</th>
+                  <th scope="col" style="width: 40%;">Fato / Ocorrência</th>
+                  <th scope="col" style="width: 12%;">Prova</th>
+                  <th scope="col" style="width: 18%;">Fonte Principal</th>
+                </tr>
+              </thead>
+              <tbody id="timeline-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3: DISPUTA DE NARRATIVAS -->
+        <section id="narrativas" class="dossier-section">
+          <div class="section-head">
+            <span class="label-voice section-kicker">Seção 03 · Confronto de Narrativas</span>
+            <h2>Quatro Enquadramentos em Disputa no Locus Fronteiriço</h2>
+            <p class="section-standfirst">
+              Como aponta a crítica cultural sul-mato-grossense com base em Walter Mignolo, a fronteira produz uma epistemologia própria: a mesma biografia transmuta-se em tragédia poética, processo policial, estudo de bandoleirismo social ou denúncia memorialística.
+            </p>
+          </div>
+
+          <div class="lenses-grid" id="lenses-grid">
+            <article class="lens-card searchable-block" data-search-group="narrativas">
+              <span class="tag">Lente 1 · Memória Familiar &amp; Reabilitação</span>
+              <h3>O Homem, o Trovador e a Solidariedade Maragata</h3>
+              <p>
+                Representada por descendentes (como Gerson Pereira Jacques, neto via Euclides Charão Jacques, e Ildorilda Jacques Perrupato) e pelo projeto do Arquivo Silvino Jacques. Recorre às trovas íntimas para resgatar a humanidade por trás do mito, aplicando um filtro crítico contra a demonização exclusiva e contextualizando os confrontos pela brutalidade da fronteira e pela legítima defesa.
+              </p>
+              <blockquote class="lens-quote">
+                “Não busquemos um ídolo de bronze ou um espectro de sombras, mas sim o espelho da nossa própria condição humana… um semelhante que, entre o erro e a poesia, apenas tentou viver o seu tempo.”
+              </blockquote>
+              <div class="source-line">Fontes: Arquivo Silvino Jacques (Memória Digital); Reabilitação Humana do Mito Gaúcho; Depoimentos de Iara Maria de Barros Jacques e Gerson Jacques.</div>
+            </article>
+
+            <article class="lens-card searchable-block" data-search-group="narrativas">
+              <span class="tag">Lente 2 · Arquivos Estatais, Militares &amp; TSN</span>
+              <h3>Do “Capitão” Legalista de 1932 ao Alvo do Estado Novo</h3>
+              <p>
+                Composta por certidões civis (Itaroquém, 1906), ofícios do Ministério da Justiça (agosto de 1933, extradição pelo caso Cândido Barbosa Pratt), autos do Processo nº 1 do Tribunal de Segurança Nacional (carta de Prestes de 06/08/1935 e Informe Mato Grosso de nov./1935), relatórios do 10º RCI em Bela Vista (1937–1938) e a criação da Delegacia Especial do Sul (1939).
+              </p>
+              <blockquote class="lens-quote">
+                “Vendeu uma boiada com prejuízo de sua parte, para no dia 30 estar completamente livre para o movimento [da ANL].” — Relatório de Agrícola de Azevedo, Processo nº 1 do TSN.
+              </blockquote>
+              <div class="source-line">Fontes: Tribunal de Segurança Nacional (Docs. 23 e 74); Ministério da Justiça; 10º RCI Bela Vista; Jornal do Commercio (30/05/1939).</div>
+            </article>
+
+            <article class="lens-card searchable-block" data-search-group="narrativas">
+              <span class="tag">Lente 3 · Pesquisa Universitária &amp; Crítica Literária</span>
+              <h3>“Híbrido Duplo”, Faction e Banditismo Social Revisitado</h3>
+              <p>
+                Desenvolvida por Arnor da Silva Ribeiro (FFLCH/USP, 2011), Maria de Lourdes Gonçalves de Ibanhes (UFGD, 2008; 2013) e Cristiane de Almeida Santos (PPGH). Ribeiro adota a história “vista de baixo” e revisita o conceito de bandido social de Eric Hobsbawm via Chandler. Maria de Lourdes Ibanhes classifica o livro de Brígido como “híbrido duplo” próximo do <em>faction</em> e da metaficção historiográfica (Linda Hutcheon).
+              </p>
+              <blockquote class="lens-quote">
+                “Nenhum gênero, nem história, nem ficção, antes o devir do narrar e a condição de texto da cultura, que se coloca à margem, fronteiriço, em transição e em limiar.”
+              </blockquote>
+              <div class="source-line">Fontes: Ribeiro (USP, 2011); Ibanhes, M. L. G. (2008; Raído/UFGD, 2013); Santos, C. A. (PPGH).</div>
+            </article>
+
+            <article class="lens-card searchable-block" data-search-group="narrativas">
+              <span class="tag tag-claret">Lente 4 · Brígido Ibanhes (Lugar Social de Vítima)</span>
+              <h3>O “Matador de Gente” (Porojukahá) e o Trauma Familiar</h3>
+              <p>
+                Autor de <em>Silvino Jacques: O último dos bandoleiros</em> (14 anos de pesquisa inicial; mais de 30 anos nas edições ampliadas, envolvendo disputa judicial de apreensão e acolhimento pelo PEN Club). Escreve a partir da perseguição às famílias Christoaldo e Ibanhes em Bela Vista, relatando que seu pai fugiu para o Paraguai e seu avô tirou a própria vida por depressão. Retirou a palavra “mito” do subtítulo para retratá-lo sem idealização romântica.
+              </p>
+              <blockquote class="lens-quote">
+                “Tentando inclusive impingir à população a imagem do justiceiro defensor da pátria e dos mais fracos.” — Brígido Ibanhes (2007, p. 13). Críticos apontam, porém, inserção de fabulações íntimas e romantização de cenas sem lastro documental (notas p. 125–129).
+              </blockquote>
+              <div class="source-line">Fontes: Ibanhes, Brígido (2007); Análise em “Desconstruindo Ibanhes”; “Ibanhes Livro — Pontos importantes”; Santos (PPGH).</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 4: POESIA, CARTAS E REDE HUMANA -->
+        <section id="poesia" class="dossier-section">
+          <div class="section-head">
+            <span class="label-voice section-kicker">Seção 04 · Voz Própria &amp; Sociabilidade</span>
+            <h2>Décimas Gaúchas, Cartas da Prisão e a Rede Humana na Fronteira</h2>
+            <p class="section-standfirst">
+              Embora chamadas tradicionalmente de “Décimas Gaúchas”, as cerca de 240 estrofes escritas por Silvino Jacques estruturam-se formalmente em sextilhas — comparadas pela crítica ao <em>Martín Fierro</em>. Funcionam como diário íntimo de autodefesa, exílio e afeto.
+            </p>
+          </div>
+
+          <div class="pull-quote-band">
+            <div class="pull-quote-text">
+              “Na fronteira não há lei que não seja a do respeito. Entre o fole do acordeão e o cano do fuzil, forjamos nossa história.”
+            </div>
+            <div class="source-line">Epígrafe preservada no acervo digital da fronteira; dialoga com o registro musical de Bernabé Cristaldo (músico e companheiro de festas e combates).</div>
+          </div>
+
+          <div class="filter-toolbar no-print">
+            <div class="filter-group" role="group" aria-label="Filtrar poemas e cartas por tema">
+              <span class="label-voice filter-group-label">Tema dos Versos:</span>
+              <button type="button" class="filter-btn is-active" data-poem-theme="todos" onclick="setPoemThemeFilter('todos')">Todos <span class="count-num" id="cnt-poem-todos"></span></button>
+              <button type="button" class="filter-btn" data-poem-theme="defesa" onclick="setPoemThemeFilter('defesa')">Autodefesa &amp; Exílio <span class="count-num" id="cnt-poem-defesa"></span></button>
+              <button type="button" class="filter-btn" data-poem-theme="confronto" onclick="setPoemThemeFilter('confronto')">Confrontos &amp; Fugas <span class="count-num" id="cnt-poem-confronto"></span></button>
+              <button type="button" class="filter-btn" data-poem-theme="rede" onclick="setPoemThemeFilter('rede')">Rede de Apoio <span class="count-num" id="cnt-poem-rede"></span></button>
+              <button type="button" class="filter-btn" data-poem-theme="afeto" onclick="setPoemThemeFilter('afeto')">Cartas &amp; Afetos <span class="count-num" id="cnt-poem-afeto"></span></button>
+            </div>
+          </div>
+
+          <div class="poetry-grid" id="poetry-grid"></div>
+        </section>
+
+        <!-- SECTION 5: ESTRUTURA DA FRONTEIRA -->
+        <section id="fronteira" class="dossier-section">
+          <div class="section-head">
+            <span class="label-voice section-kicker">Seção 05 · Economia Política &amp; Violência Estrutural</span>
+            <h2>Estrutura da Fronteira: Matte Larangeira, Terras Devolutas e a “Lei do .44”</h2>
+            <p class="section-standfirst">
+              A trajetória de Silvino Jacques não ocorreu em um vácuo moral: inseriu-se em uma faixa fronteiriça onde um monopólio ervateiro operava como “Estado dentro de um Estado” e disputas coronelistas substituíam instituições republicanas frágeis.
+            </p>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-panel">
+              <span class="tag">Poder Econômico Comparado (1924)</span>
+              <h3>Receita da Cia. Matte Larangeira vs. Orçamento de Mato Grosso</h3>
+              <p class="source-line">Em contos de réis no ano de 1924 (razão de 6 para 1).</p>
+              <div class="chart-box">
+                <canvas id="chart-revenue" aria-label="Gráfico comparando receita da Matte Larangeira e orçamento de Mato Grosso em 1924"></canvas>
+              </div>
+              <div class="source-line">Fonte: Arnor da Silva Ribeiro (FFLCH/USP, 2011), cap. II — 30 mil contos de réis contra 5 mil contos.</div>
+            </div>
+
+            <div class="chart-panel">
+              <span class="tag">Domínio Fundiário (1882–1916)</span>
+              <h3>Área Arrendada pela Matte Larangeira na Fronteira Sul</h3>
+              <p class="source-line">Milhões de hectares em terras devolutas e áreas indígenas (redução em 1916).</p>
+              <div class="chart-box">
+                <canvas id="chart-land" aria-label="Gráfico comparando área arrendada antes e após 1916"></canvas>
+              </div>
+              <div class="source-line">Fonte: Carla Villamaina Centeno (Projeto História, 2009) e O Mercosul e as regiões de fronteira — ~5 milhões ha reduzidos para &lt; 2 milhões ha em 1916.</div>
+            </div>
+          </div>
+
+          <div class="context-columns">
+            <div class="context-col searchable-block" data-search-group="fronteira">
+              <span class="tag">Monopólio Ervateiro</span>
+              <h3 style="margin-block: var(--space-xs);">Cia. Matte Larangeira (1882–1940)</h3>
+              <p>
+                Originada pela concessão imperial a Thomaz Larangeira (Decreto nº 8.799, 09/12/1882) e associada ao Banco Rio e Mato Grosso (1891) e à casa argentina Francisco Mendes Gonçalves. Controlava portos, ferrovia (Guaíra–Porto Mendes), polícia e moeda próprias, utilizando trabalho servil por dívidas de camponeses paraguaios e populações indígenas Guarani-Kaiowá.
+              </p>
+              <div class="source-line">Fontes: Ribeiro (2011); Centeno (2009); Portal MS / UFF-LEHMT.</div>
+            </div>
+
+            <div class="context-col searchable-block" data-search-group="fronteira">
+              <span class="tag">Migrações &amp; Conflito</span>
+              <h3 style="margin-block: var(--space-xs);">Êxodo Gaúcho e “Lei do .44”</h3>
+              <p>
+                Após a Guerra da Tríplice Aliança (1864–1870) e a Revolução Federalista (1893–1895), migrantes gaúchos buscaram terras livres no antigo Sul de Mato Grosso, colidindo com a Matte Larangeira e coronéis locais. Como analisou o historiador Valmir Batista Corrêa, o banditismo e as lutas armadas cumpriram uma função econômica de sobrevivência para marginalizados e chefes locais.
+              </p>
+              <div class="source-line">Fontes: Centeno (2009), citando Valmir Batista Corrêa; Redalyc Território de Ponta Porã.</div>
+            </div>
+
+            <div class="context-col searchable-block" data-search-group="fronteira">
+              <span class="tag">Denúncia Contemporânea</span>
+              <h3 style="margin-block: var(--space-xs);">O Diagnóstico de Umberto Puiggari (1932)</h3>
+              <p>
+                Jornalista radicado na fronteira nos anos 1930, Puiggari denunciou que a violência cotidiana emanava da combinação entre arbítrio dos poderosos, banditismo armado e abandono do Sul pelo governo estadual em Cuiabá — contexto que alimentou também a adesão sulista a 1932 e o manifesto estudantil divisionista de outubro de 1933.
+              </p>
+              <div class="source-line">Fontes: Centeno (Projeto História nº 39, 2009, p. 139–157); Cronologia 1933.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: DIRETORIO DE PERSONAGENS -->
+        <section id="personagens" class="dossier-section">
+          <div class="section-head">
+            <span class="label-voice section-kicker">Seção 06 · Banco de Pesquisa Prosopográfico</span>
+            <h2>Diretório Completo de Personagens, Aliados, Autoridades e Adversários</h2>
+            <p class="section-standfirst">
+              Todos os nomes documentados nas fontes — incluindo esposas, companheiras, filhos, ascendentes, integrantes do bando, agentes políticos, militares, adversários e pesquisadores — com grafias alternativas indexadas para busca sem acentos.
+            </p>
+          </div>
+
+          <div class="filter-toolbar no-print">
+            <div class="filter-group" role="group" aria-label="Filtrar personagens por categoria">
+              <span class="label-voice filter-group-label">Categoria:</span>
+              <button type="button" class="filter-btn is-active" data-char-cat="todos" onclick="setCharCategoryFilter('todos')">Todos <span class="count-num" id="cnt-ch-todos"></span></button>
+              <button type="button" class="filter-btn" data-char-cat="nucleo" onclick="setCharCategoryFilter('nucleo')">Protagonista &amp; Núcleo Afetivo <span class="count-num" id="cnt-ch-nucleo"></span></button>
+              <button type="button" class="filter-btn" data-char-cat="familia" onclick="setCharCategoryFilter('familia')">Família &amp; Descendentes <span class="count-num" id="cnt-ch-familia"></span></button>
+              <button type="button" class="filter-btn" data-char-cat="bando" onclick="setCharCategoryFilter('bando')">Bando &amp; Rede de Apoio <span class="count-num" id="cnt-ch-bando"></span></button>
+              <button type="button" class="filter-btn" data-char-cat="estado" onclick="setCharCategoryFilter('estado')">Autoridades, Política &amp; Militares <span class="count-num" id="cnt-ch-estado"></span></button>
+              <button type="button" class="filter-btn" data-char-cat="rivais" onclick="setCharCategoryFilter('rivais')">Adversários &amp; Conflitos <span class="count-num" id="cnt-ch-rivais"></span></button>
+              <button type="button" class="filter-btn" data-char-cat="pesquisa" onclick="setCharCategoryFilter('pesquisa')">Escritores &amp; Pesquisadores <span class="count-num" id="cnt-ch-pesquisa"></span></button>
+            </div>
+          </div>
+
+          <div class="directory-controls no-print">
+            <span class="label-voice" id="char-result-count" style="color: var(--on-surface-variant);"></span>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" id="view-cards-btn" onclick="setCharViewMode('cards')">Modo Cartões</button>
+              <button type="button" class="btn" id="view-table-btn" onclick="setCharViewMode('table')">Modo Tabela</button>
+            </div>
+          </div>
+
+          <div id="characters-cards-view" class="char-grid"></div>
+          <div id="characters-table-view" class="table-scroll" style="display: none;">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 24%;">Nome / Grafias</th>
+                  <th scope="col" style="width: 18%;">Categoria</th>
+                  <th scope="col" style="width: 18%;">Papel / Epíteto</th>
+                  <th scope="col" style="width: 26%;">Descrição Documentada</th>
+                  <th scope="col" style="width: 14%;">Fontes</th>
+                </tr>
+              </thead>
+              <tbody id="characters-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 7: GENEALOGIA & DECIMAS -->
+        <section id="genealogia" class="dossier-section">
+          <div class="section-head">
+            <span class="label-voice section-kicker">Seção 07 · Linhagem &amp; Transmissão Poética</span>
+            <h2>Genealogia Documentada e Herança das Décimas</h2>
+            <p class="section-standfirst">
+              Árvore genealógica estruturada em quatro gerações ascendentes e nos núcleos descendentes de Silvino Jacques, explicitando as divergências entre versões documentais e as lacunas não preenchidas pelos registros.
+            </p>
+          </div>
+
+          <div class="gen-grid">
+            <div class="gen-col searchable-block" data-search-group="genealogia">
+              <span class="tag">4ª &amp; 3ª Gerações · Ascendência</span>
+              <h3>Bisavôs e Avós (RS)</h3>
+              <div class="gen-node">
+                <strong>Modesto Rodrigues Jaques</strong> (1828–falecido) · <em>Bisavô paterno</em><br>
+                <strong>Pedro Pereira da Rosa</strong> (1840–falecido) · <em>Bisavô</em>
+                <div class="source-line">Fonte: Histórico Genealógico — Arquivo Silvino Jacques.</div>
+              </div>
+              <div class="gen-node">
+                <strong>João Rodrigues de Almeida Jacques</strong> (1857–falecido) / <strong>João de Almeida Jacques</strong> &amp; <strong>Josephina da Silva Jacques</strong> · <em>Avós paternos</em>
+                <div class="source-line">Nota de divergência: relato de Iara Maria de Barros Jacques menciona Cláudio Jacques e Maria de Conceição Jacques como avós paternos em seu ramo familiar de Uruguaiana.</div>
+              </div>
+              <div class="gen-node">
+                <strong>João Paulo Sant'Anna</strong> (1865–1903) / <strong>Joaquim Paulo de Sant'Anna</strong> &amp; <strong>Braulina Pereira de Sant'Anna</strong> · <em>Avós maternos</em>
+                <div class="source-line">Fonte: Arquivo Silvino Jacques e Elenco das Notas.</div>
+              </div>
+            </div>
+
+            <div class="gen-col searchable-block" data-search-group="genealogia">
+              <span class="tag">2ª &amp; 1ª Gerações · Núcleo de Origem</span>
+              <h3>Pais, Silvino e Irmão</h3>
+              <div class="gen-node">
+                <strong>Leão Pedro Jacques</strong> (1879–1954) &amp; <strong>Máxima Ferreira de Sant'Anna Jacques</strong> (1884–1964)
+                <p style="margin-top: 4px; font-size: 0.92rem;">Casados em 07/10/1905 em Itaroquém, São Borja (RS).</p>
+              </div>
+              <div class="gen-node gen-node-primary">
+                <strong>Silvino Hermiro (Helmiro) Jacques</strong> (17/02/1906 – 19/05/1939)
+                <p style="margin-top: 4px; font-size: 0.92rem;">Registro nº 194, Livro A-7, fl. 154 (Cartório do Itaroquém). Codinome: Valdemar Pereira.</p>
+              </div>
+              <div class="gen-node">
+                <strong>Miguel Jacques</strong> (nascido em 08/11/1909, Itaroquém/RS)
+                <p style="margin-top: 4px; font-size: 0.92rem;">Irmão que acompanhou parte de sua trajetória inicial.</p>
+              </div>
+            </div>
+
+            <div class="gen-col searchable-block" data-search-group="genealogia">
+              <span class="tag tag-claret">Descendência · 3 Núcleos Principais</span>
+              <h3>Esposas, Companheiras e Filhos</h3>
+              <div class="gen-node gen-node-primary">
+                <strong>1. Jandira Pinheiro (Zanir / Zanyr)</strong> · <em>Esposa legítima</em><br>
+                Cabeleireira em Bela Vista (enterrada no Cemitério da Água Doce-BV).<br>
+                Filha: <strong>Ildorilda Jacques Perrupato (Ilda)</strong> — registrou os direitos autorais das <em>Décimas Gaúchas</em> na Biblioteca Nacional (16/12/1980).
+              </div>
+              <div class="gen-node gen-node-primary">
+                <strong>2. Almerinda de Góes Falcão (Raída)</strong> · <em>“Amor no fogo cruzado”</em><br>
+                Filha de Luiz da Costa Leite Falcão e Bárbara de Góes Falcão. Acompanhou o bando até a Fazenda Aurora (1939). Homenageada na Casa de Memória Raída (Bonito-MS).<br>
+                Filhos: <strong>Juracy Jacques</strong> (1936, escriturária bancária, falecida em Jardim-MS) e <strong>Garibaldi Jacques</strong> (1938).
+              </div>
+              <div class="gen-node gen-node-primary">
+                <strong>3. Elódya Charão de Siqueira (Elódia / Elodya)</strong><br>
+                Acompanhou o bando por menos de um ano.<br>
+                Filho: <strong>Euclides Charão Jacques</strong> (nasc. 29/04/1939). Linhagem de <strong>Gerson Pereira Jacques</strong> (nasc. 25/06/1970), <strong>Rosangela Silva Jacques (“Nina”)</strong> e <strong>Luciene Jacques de Proença</strong> (netos mapeados nas notas: Derek, Adam, Anne, Elena, Elisa, Melissa, Millena e Mariana).
+              </div>
+              <div class="gen-node gen-node-gap">
+                <strong>Lacuna Genealógica: Jurandir &amp; Filho citado nas Décimas</strong><br>
+                As notas mencionam um filho chamado <strong>Jurandir</strong> (que teria ficado intoxicado), sem indicar qual das mães, e as <em>Décimas Gaúchas</em> sugerem outro filho em tom melancólico, sem identificação civil nos autos.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 8: CORPUS, LACUNAS E FONTES -->
+        <section id="fontes" class="dossier-section">
+          <div class="section-head">
+            <span class="label-voice section-kicker">Seção 08 · Corpus Documental &amp; Transparência</span>
+            <h2>Catálogo de Fontes Selecionadas e Registro de Lacunas</h2>
+            <p class="section-standfirst">
+              Referências bibliográficas e arquivísticas restritas estritamente aos materiais fornecidos, separando o que possui registro documental confirmado daquilo que permanece ausente ou sem quantificação verificável.
+            </p>
+          </div>
+
+          <div class="filter-toolbar no-print">
+            <div class="filter-group" role="group" aria-label="Filtrar catálogo de fontes por tipo">
+              <span class="label-voice filter-group-label">Tipo de Fonte:</span>
+              <button type="button" class="filter-btn is-active" data-src-type="todos" onclick="setSourceTypeFilter('todos')">Todas <span class="count-num" id="cnt-src-todos"></span></button>
+              <button type="button" class="filter-btn" data-src-type="primaria" onclick="setSourceTypeFilter('primaria')">Arquivo Primário / Oficial <span class="count-num" id="cnt-src-primaria"></span></button>
+              <button type="button" class="filter-btn" data-src-type="literaria" onclick="setSourceTypeFilter('literaria')">Obra Poética &amp; Memorialística <span class="count-num" id="cnt-src-literaria"></span></button>
+              <button type="button" class="filter-btn" data-src-type="academica" onclick="setSourceTypeFilter('academica')">Teses, Dissertações &amp; Artigos <span class="count-num" id="cnt-src-academica"></span></button>
+              <button type="button" class="filter-btn" data-src-type="digital" onclick="setSourceTypeFilter('digital')">Acervo Digital &amp; Roteiro <span class="count-num" id="cnt-src-digital"></span></button>
+            </div>
+          </div>
+
+          <div class="table-scroll" style="margin-bottom: var(--space-xl);">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 28%;">Título / Documento</th>
+                  <th scope="col" style="width: 22%;">Autoria / Instituição</th>
+                  <th scope="col" style="width: 14%;">Categoria</th>
+                  <th scope="col" style="width: 36%;">Escopo &amp; Identificação Arquivística</th>
+                </tr>
+              </thead>
+              <tbody id="sources-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-bottom: var(--space-sm);">Lacunas Documentais vs. Valores Zero (Integridade do Corpus)</h3>
+          <div class="table-scroll">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 28%;">Item / Questão</th>
+                  <th scope="col" style="width: 20%;">Classificação</th>
+                  <th scope="col" style="width: 52%;">Explicação Baseada nas Fontes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Total exato de vítimas no conflito com os “Dos Santos”</strong></td>
+                  <td><span class="badge badge-pendente">Dado Ausente / Estimativa</span></td>
+                  <td>O roteiro <em>A Saga de um Bandoleiro</em> cita “mais de 150 mortes entre os dois grupos”, mas não há lista nominativa cartorial completa nos anexos estatais reproduzidos. Não equivale a zero mortes; trata-se de número sem verificação censitária integral.</td>
+                </tr>
+                <tr>
+                  <td><strong>Filiação materna de Jurandir e do filho aludido nas Décimas</strong></td>
+                  <td><span class="badge badge-suposicao">Lacuna Genealógica</span></td>
+                  <td>As notas do elenco mencionam o nome Jurandir sem especificar a mãe, e Arnor Ribeiro (2011) observa que Silvino “sugeriu” outro filho em verso melancólico.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data exata da fuga de Araguari (MG) e baixa da Brigada Militar</strong></td>
+                  <td><span class="badge badge-suposicao">Data Exata Ausente</span></td>
+                  <td>Constam nos autos o período aproximado das fotos da Polícia de Minas Gerais (1930–1937) e o serviço na Brigada Militar “antes de 1929”, sem dia ou mês precisos nos excertos.</td>
+                </tr>
+                <tr>
+                  <td><strong>Prisão em Porto Alegre (1935) vs. Levante Comunista (ANL)</strong></td>
+                  <td><span class="badge badge-fato">Vínculo Nulo (Zero)</span></td>
+                  <td>Aqui há confirmação documental de vínculo zero como causa daquela prisão: a detenção de 1935 na Casa de Correção decorreu de processos anteriores no RS, não de seus contatos com Prestes/Agrícola (Cronologia / Arnor Ribeiro, 2011).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <strong style="color: var(--on-surface);">Silvino Jacques, o Mito — Dossiê Histórico, Literário e Documental (1906–1939)</strong><br>
+          Edição crítica unificada a partir do acervo documental, literário e acadêmico fornecido.
+        </div>
+        <div class="label-voice" style="color: var(--on-surface-variant);">
+          São Borja / RS · Santo Ângelo · Corrientes · Encarnación · Bela Vista · Caracol · Porto Murtinho · Bonito / MS
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // NORMALIZACAO SEM ACENTOS E CASE-INSENSITIVE
+    // =========================================================================
+    function normalizeText(str) {
+      if (str === null || str === undefined) return ``;
+      return String(str)
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .toLowerCase()
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return ``;
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // =========================================================================
+    // DATASETS ESTRITAMENTE BASEADOS NAS FONTES
+    // =========================================================================
+    const EPISTEMIC_ITEMS = [
+      {
+        id: `ep-1`,
+        topic: `Formação escolar e perfil inicial na juventude`,
+        status: `fato`,
+        statusLabel: `Fato Documental`,
+        lenses: [`familiar`, `academica`, `estatal`],
+        claimA: `Estigma de “jovem arruaceiro” e iletrado em narrativas acusatórias que reduzem sua origem à criminalidade precoce.`,
+        claimB: `Concluiu o ginásio em São Borja (estudou até os 15 anos), serviu na Brigada Militar do RS até sargento e atuou como fiscal de linha de trem entre Santo Ângelo e Santa Rosa.`,
+        evidence: `Certidão nº 194 (Itaroquém, 17/02/1906), manuscrito das Décimas Gaúchas e análise documental de Arnor da Silva Ribeiro (USP, 2011) + eixo 1 do Documento base.`,
+        resolution: `Comprovado por documentação civil, militar e autoral: Silvino possuía formação ginasial, alfabetização poética e instrução tática.`
+      },
+      {
+        id: `ep-2`,
+        topic: `Incidente da “Pensão do Bolinha” em Santo Ângelo (25–26/06/1929)`,
+        status: `pendente`,
+        statusLabel: `Conflito Pendente`,
+        lenses: [`familiar`, `estatal`, `ibanhes`],
+        claimA: `Condenação judicial e relatos policiais atribuem a Silvino (com Prudente d'Ornellas, José Sant'Ana e Evilásio Jacques Ourique) o assassinato de dois homens, incluindo José Cardoso e o cabo Sabino José de Almeida.`,
+        claimB: `Nas Décimas Gaúchas [estrofe 69], Silvino declara ter reagido em legítima defesa (“Briguei em minha defesa / Matei para não morrer”) e rejeita o rótulo de criminoso gratuito.`,
+        evidence: `Autos de condenação em Santo Ângelo, transferência à Casa de Correção de Porto Alegre e estrofes autobiográficas registradas na Biblioteca Nacional.`,
+        resolution: `Fato material das mortes confirmado; motivação (ataque vs. legítima defesa) permanece em conflito aberto entre o processo judicial e a autodefesa poética.`
+      },
+      {
+        id: `ep-3`,
+        topic: `Papel na Revolução Constitucionalista de 1932 no Sul de Mato Grosso`,
+        status: `fato`,
+        statusLabel: `Fato Documental`,
+        lenses: [`estatal`, `academica`, `familiar`],
+        claimA: `Participação oportunista de um pistoleiro sem disciplina militar.`,
+        claimB: `Atuou sob o codinome Valdemar Pereira ao lado dos legalistas de Getúlio Vargas, comandando o 2º batalhão (>100 homens), queimando ponte estratégica (Rio Perdido / Piripucu) contra a tropa de Bertoldo Klinger e defendendo Porto Murtinho.`,
+        evidence: `Registros militares, cronologia de 1932 (Major Néri da Fonseca, 17º BC, Brigada Militar do RS) e dissertação de Arnor da Silva Ribeiro (2011).`,
+        resolution: `Confirmado documentalmente; Getúlio Vargas o tratou por “capitão”, antes da ruptura provocada pelo homicídio de Cândido Barbosa Pratt em 1933.`
+      },
+      {
+        id: `ep-4`,
+        topic: `Articulação com Luís Carlos Prestes e a ANL no Levante de 1935`,
+        status: `fato`,
+        statusLabel: `Fato Documental`,
+        lenses: [`estatal`, `academica`],
+        claimA: `Envolvimento reduzido a boato ou traição unilateral.`,
+        claimB: `Documentado no TSN: Prestes escreveu a Agrícola de Azevedo (06/08/1935) citando revolucionários em Mato Grosso; Silvino doou estoques do seu comércio e vendeu uma boiada com prejuízo, antes de dissolver os grupos sem alarido em 30/09/1935.`,
+        evidence: `Processo nº 1 do Tribunal de Segurança Nacional (Doc. nº 23 “Informe Mato Grosso” e Doc. nº 74 “Carta de Prestes a Agrícola”, 1935).`,
+        resolution: `Comprovado pelo arquivo do TSN. Agrícola desconfiou de cilada envolvendo o Dr. Veloso, enquanto Silvino alegou doença em Porteira em 24/09/1935.`
+      },
+      {
+        id: `ep-5`,
+        topic: `Saldo de mais de 150 mortes na guerra com a família “Dos Santos”`,
+        status: `estimativa`,
+        statusLabel: `Estimativa / Oralidade`,
+        lenses: [`familiar`, `ibanhes`],
+        claimA: `O roteiro “A Saga de um Bandoleiro” afirma que a disputa entre os Dos Santos e o bando acarretou mais de 150 mortes entre os dois grupos.`,
+        claimB: `Não consta nos excertos dos arquivos estatais ou dissertações uma contabilidade nominal cartorial que confirme ou detalhe exatamente 150 óbitos.`,
+        evidence: `Tradição oral familiar sistematizada em “A Saga de um Bandoleiro” (Gerson Jacques) em contraste com relatórios pontuais do 10º RCI (1937–1938).`,
+        resolution: `Mantido como estimativa memorialística sem consolidação estatística oficial nos autos consultados.`
+      },
+      {
+        id: `ep-6`,
+        topic: `Estatuto literário e veracidade em “Silvino Jacques: O último dos bandoleiros”`,
+        status: `suposicao`,
+        statusLabel: `Suposição / Híbrido`,
+        lenses: [`ibanhes`, `academica`, `familiar`],
+        claimA: `Brígido Ibanhes reivindica a “história verdadeira” do “astuto quadrilheiro” e porojukahá, motivado pelo trauma das famílias Christoaldo e Ibanhes em Bela Vista.`,
+        claimB: `Estudos acadêmicos (Maria de Lourdes Ibanhes, Cristiane Santos) e notas críticas apontam colagem híbrida (“faction” e metaficção) com cenas inventadas, como diálogos íntimos e compras na Casa Paraíso (p. 125–129).`,
+        evidence: `Teses e dissertações (UFGD 2008/2013; PPGH), notas críticas ao livro de Ibanhes e prefácio de Antônio Lopes Lins (2007, p. 13).`,
+        resolution: `A obra mistura testemunhos reais e trauma familiar legítimo com fabulação literária, inviabilizando leitura como crônica puramente factual.`
+      },
+      {
+        id: `ep-7`,
+        topic: `Morte na Fazenda Aurora e mutilação pós-combate (19/05/1939)`,
+        status: `fato`,
+        statusLabel: `Fato Documental`,
+        lenses: [`estatal`, `ibanhes`, `familiar`],
+        claimA: `Versões populares atribuem poderes míticos de invulnerabilidade até o fim.`,
+        claimB: `Nomeação oficial de Orcírio dos Santos (03/05/1939) com ordem de eliminação; cerco na “invernadinha do Triunfo” até a Fazenda Aurora; corpo identificado pelo Jornal do Commercio (30/05/1939) com três ferimentos de fuzil e orelhas cortadas por Alípio dos Santos.`,
+        evidence: `Portaria do governo Júlio Müller (Delegacia Especial do Sul), Jornal do Commercio de Campo Grande (30/05/1939) e relatos concordantes.`,
+        resolution: `Óbito e circunstâncias centrais confirmados na imprensa e nos relatos; o episódio do tiro fatal em Horácio dos Santos aparece em relatos do confronto final.`
+      }
+    ];
+
+    const ROUTE_PLACES = [
+      { id: `pl-1`, name: `São Borja (Itaroquém / Camaquã)`, region: `rs`, regionLabel: `Rio Grande do Sul`, lat: -28.6606, lng: -56.0044, year: `1906 · Adolescência`, role: `Local de nascimento em 17/02/1906; conclusão do ginásio até os 15 anos; retorno posterior como fugitivo.`, source: `Certidão nº 194 (Cartório do Itaroquém); Cronologia` },
+      { id: `pl-2`, name: `Uruguaiana`, region: `rs`, regionLabel: `Rio Grande do Sul`, lat: -29.7547, lng: -57.0883, year: `Juventude`, role: `Chácara dos avós onde Silvino os visitava e treinava tiro ao alvo (relato de Iara Maria de Barros Jacques).`, source: `A Rota de Silvino Jacques; Notas de Personagens` },
+      { id: `pl-3`, name: `Santo Ângelo`, region: `rs`, regionLabel: `Rio Grande do Sul`, lat: -28.2992, lng: -54.2631, year: `Antes de 1929 · 25/06/1929`, role: `Fiscal de linha de trem; tiroteio na “Pensão do Bolinha” com mortes; julgamento e condenação antes da transferência.`, source: `Cronologia; A Rota de Silvino Jacques` },
+      { id: `pl-4`, name: `Santa Rosa`, region: `rs`, regionLabel: `Rio Grande do Sul`, lat: -27.8708, lng: -54.4814, year: `Antes de 1929`, role: `Trecho ferroviário entre Santo Ângelo e Santa Rosa onde trabalhou após dar baixa da Brigada Militar.`, source: `Cronologia; A Rota de Silvino Jacques` },
+      { id: `pl-5`, name: `Porto Alegre (Casa de Correção)`, region: `rs`, regionLabel: `Rio Grande do Sul`, lat: -30.0346, lng: -51.2177, year: `1929 · Nov. 1935`, role: `Cumprimento de pena na Casa de Correção; fuga anterior e prisão de 1935, de onde escreveu carta-poesia a Zanyr (14/11/1935).`, source: `Anexo L (Ribeiro, 2011); Cronologia` },
+      { id: `pl-6`, name: `Nonoai`, region: `rs`, regionLabel: `Rio Grande do Sul`, lat: -27.3622, lng: -52.7711, year: `1929`, role: `Povoado de refúgio onde tentou recompor sua rede de colaboradores durante a fuga do RS.`, source: `A Rota de Silvino Jacques` },
+      { id: `pl-7`, name: `Chapecó & Povoado de Carneiro`, region: `sc`, regionLabel: `Santa Catarina`, lat: -27.0964, lng: -52.6156, year: `1929`, role: `Entrada em Santa Catarina atravessando o rio Uruguai; emboscada policial em “Carneiro” narrada nas Décimas [123–126].`, source: `A Rota de Silvino Jacques; Décimas Gaúchas` },
+      { id: `pl-8`, name: `Santo Tomé (Corrientes)`, region: `prata`, regionLabel: `Argentina`, lat: -28.5494, lng: -56.0408, year: `Ago. 1929`, role: `Travessia do rio Uruguai; passagem transitória pela província de Corrientes; partida em 08/08/1929 (Décimas [71–72]).`, source: `Cronologia; Décimas Gaúchas` },
+      { id: `pl-9`, name: `Posadas (Misiones)`, region: `prata`, regionLabel: `Argentina`, lat: -27.3621, lng: -55.9009, year: `1929`, role: `Primeira parada da diáspora na Bacia do Prata rumo à fronteira Brasil–Paraguai.`, source: `Desconstruindo Ibanhes (Ribeiro, 2011)` },
+      { id: `pl-10`, name: `Encarnación (Itapúa)`, region: `prata`, regionLabel: `Paraguai`, lat: -27.3306, lng: -55.8667, year: `1929`, role: `Segunda parada fronteiriça, no rio Paraná, onde iniciou o aprendizado do idioma Guarani.`, source: `Desconstruindo Ibanhes (Ribeiro, 2011)` },
+      { id: `pl-11`, name: `Bela Vista`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -22.1089, lng: -56.5211, year: `1929–1939`, role: `Primeiro destino no Sul de MT sob o codinome Valdemar Pereira; residência de Zanir (cabeleireira); sede do 10º RCI; epicentro da perseguição às famílias Christoaldo e Ibanhes.`, source: `A Rota; 10º RCI; Ibanhes (2007)` },
+      { id: `pl-12`, name: `Porteiras (atual Caracol)`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -22.0139, lng: -57.0244, year: `1930–1935`, role: `Base rural de trabalho e comércio; refúgio na Fazenda Cervo (Afonso Loureiro) em 1933 e ponto da articulação da ANL em 1935.`, source: `Cronologia; Processo nº 1 TSN` },
+      { id: `pl-13`, name: `Ponta Porã`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -22.5361, lng: -55.7256, year: `1933`, role: `Pronunciado pela justiça local pelo assassinato de Cândido Barbosa Pratt (agosto de 1933); fuga para o Paraguai e Porteiras.`, source: `Ofício Ministério da Justiça (ago. 1933)` },
+      { id: `pl-14`, name: `Porto Murtinho`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -21.6989, lng: -57.8825, year: `1932–1936`, role: `Retirada e defesa legalista na Revolução de 1932 ao lado do 17º BC, Fuzileiros Navais, Brigada Militar e monitor Pernambuco.`, source: `Cronologia 1932; Ribeiro (2011)` },
+      { id: `pl-15`, name: `Rio Perdido / Rio Piripucu`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -21.55, lng: -56.95, year: `1932`, role: `Ação guerrilheira de 1932: queima da ponte para retardar o avanço das tropas constitucionalistas de Bertoldo Klinger.`, source: `A Rota; Cronologia 1932` },
+      { id: `pl-16`, name: `Bonito (Rincão Bonito) & Fazenda Aurora`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -21.1261, lng: -56.4836, year: `19/05/1939`, role: `Cerco final comandado por Orcírio dos Santos na Fazenda Aurora; morte em 19/05/1939. Abriga a “Casa de Memória Raída”.`, source: `Jornal do Commercio (30/05/1939); A Rota` },
+      { id: `pl-17`, name: `Maracaju & Passo Itá`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -21.6144, lng: -55.1683, year: `Anos 1930`, role: `Áreas de deslocamento, refúgio e atuação fronteiriça próxima à divisa com o Paraguai.`, source: `A Rota de Silvino Jacques` },
+      { id: `pl-18`, name: `Miranda`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -20.2406, lng: -56.3783, year: `Anos 1930`, role: `Local onde o ferroviário Gregório da Cruz reconheceu Silvino; coiteiros foram recolhidos à cadeia de Miranda.`, source: `A Rota; Elenco de Personagens` },
+      { id: `pl-19`, name: `Campo Grande`, region: `smt`, regionLabel: `Sul de Mato Grosso (MS)`, lat: -20.4697, lng: -54.6201, year: `1935–1939`, role: `Viagem de articulação revolucionária após Bolicho Seco; sede do QG militar (Nelson Werneck Sodré) e imprensa de 1939.`, source: `A Rota; Cronologia` },
+      { id: `pl-20`, name: `Araguari`, region: `sudeste`, regionLabel: `Minas Gerais`, lat: -18.6472, lng: -48.1872, year: `1930–1937 (provável)`, role: `Refúgio sob outro nome citado em “A Saga de um Bandoleiro”; confronto com 4 policiais mortos; fotos da Polícia de MG (Anexo K).`, source: `A Saga de um Bandoleiro; Anexo K (Ribeiro, 2011)` },
+      { id: `pl-21`, name: `São Paulo (Capital)`, region: `sudeste`, regionLabel: `São Paulo`, lat: -23.5505, lng: -46.6333, year: `Anos 1930 · 1980`, role: `Tropeada de mulas realizada por Silvino; em 1980, edição mimeografada das Décimas Gaúchas a pedido de Ildorilda.`, source: `A Rota; Cronologia 1980` }
+    ];
+
+    const TIMELINE_EVENTS = [
+      { date: `07/10/1905`, phase: `origem`, phaseLabel: `Origem & Formação`, event: `Casamento de Leão Pedro Jacques e Máxima Ferreira de Sant'Anna em Itaroquém, São Borja (RS).`, status: `fato`, statusLabel: `Fato Documental`, source: `Arquivo Silvino Jacques; Notas 31/05/2026` },
+      { date: `17/02/1906`, phase: `origem`, phaseLabel: `Origem & Formação`, event: `Nascimento de Silvino Hermiro (Helmiro) Jacques no distrito de Camaquã/Itaroquém, São Borja (RS).`, status: `fato`, statusLabel: `Fato Documental`, source: `Registro nº 194, Livro A-7, fl. 154` },
+      { date: `08/11/1909`, phase: `origem`, phaseLabel: `Origem & Formação`, event: `Nascimento do irmão Miguel Jacques em Itaroquém (RS).`, status: `fato`, statusLabel: `Fato Documental`, source: `Anexo C (Ribeiro, 2011); Arquivo Digital` },
+      { date: `~1921 (Adolesc.)`, phase: `origem`, phaseLabel: `Origem & Formação`, event: `Estuda até os 15 anos e conclui o ginásio em São Borja; posteriormente serve na Brigada Militar do RS até sargento e atua como fiscal de linha de trem entre Santo Ângelo e Santa Rosa.`, status: `fato`, statusLabel: `Fato Documental`, source: `Cronologia; Ribeiro (2011)` },
+      { date: `25–26/06/1929`, phase: `fuga1929`, phaseLabel: `Fuga 1929`, event: `Confronto na “Pensão do Bolinha” (Santo Ângelo/RS) com mortes (José Cardoso, José Gumercindo Fernandes e cabo Sabino José de Almeida). Silvino alega legítima defesa nas Décimas.`, status: `pendente`, statusLabel: `Conflito Pendente`, source: `Cronologia; Décimas Gaúchas [69]` },
+      { date: `Jun.–Ago. 1929`, phase: `fuga1929`, phaseLabel: `Fuga 1929`, event: `Fuga pelo RS, Santa Catarina (Chapecó/Carneiro), travessia do rio Uruguai para Corrientes (Santo Tomé até 08/08/1929), Posadas e Encarnación (onde aprende Guarani); prisão e evasão.`, status: `fato`, statusLabel: `Fato Documental`, source: `Décimas Gaúchas; Ribeiro (2011)` },
+      { date: `Final de 1929`, phase: `fuga1929`, phaseLabel: `Fuga 1929`, event: `Estabelecimento na fronteira Brasil–Paraguai, no Sul do antigo Mato Grosso (Bela Vista e Porteiras), sob o codinome Valdemar Pereira.`, status: `fato`, statusLabel: `Fato Documental`, source: `Cronologia; Santos (PPGH)` },
+      { date: `1932 (Jul.–Out.)`, phase: `rev32`, phaseLabel: `1932–1933`, event: `Na Revolução Constitucionalista, lidera o 2º batalhão legalista (>100 homens) a favor de Getúlio Vargas, queima a ponte sobre o rio Piripucu/Rio Perdido contra Klinger e atua na retirada a Porto Murtinho.`, status: `fato`, statusLabel: `Fato Documental`, source: `Cronologia 1932; Ribeiro (2011)` },
+      { date: `Agosto de 1933`, phase: `rev32`, phaseLabel: `1932–1933`, event: `Silvino e Argemiro Leão são pronunciados em Ponta Porã pelo assassinato de Cândido Barbosa Pratt; o Ministério da Justiça pede prisão e extradição no Paraguai.`, status: `fato`, statusLabel: `Fato Documental`, source: `Ofício reservado Min. Justiça (ago. 1933)` },
+      { date: `06/08/1935`, phase: `anl35`, phaseLabel: `Levante 1935`, event: `Carta de Luís Carlos Prestes a Agrícola de Azevedo mencionando a articulação revolucionária em Mato Grosso.`, status: `fato`, statusLabel: `Fato Documental`, source: `TSN Processo nº 1, Doc. nº 74` },
+      { date: `24–30/09/1935`, phase: `anl35`, phaseLabel: `Levante 1935`, event: `Data prevista para levante guerrilheiro é adiada; Silvino envia portador ao Dr. Veloso (29/09) e dissolve os grupos sem alarido (30/09), após ter doado mercadorias e vendido gado com prejuízo.`, status: `fato`, statusLabel: `Fato Documental`, source: `TSN Processo nº 1, Doc. nº 23 (Informe Mato Grosso)` },
+      { date: `14/11/1935`, phase: `anl35`, phaseLabel: `Levante 1935`, event: `Detido na Casa de Correção de Porto Alegre (por processos antigos do RS), escreve carta-poesia à esposa Jandira Pinheiro (Zanyr) e à filha Ilda; foge novamente para o Sul de MT.`, status: `fato`, statusLabel: `Fato Documental`, source: `Anexo L (Ribeiro, 2011); Cronologia` },
+      { date: `1937–1938`, phase: `cerco39`, phaseLabel: `Cerco & Morte 1937–39`, event: `Com o Estado Novo, intensifica-se a caçada militar: comunicados do Ten.-Cel. Paulo Nascimento Silva (06/02/1937) e do Ten.-Cel. José Barreto ao 1º Ten. Cancello Santiago (14/04/1938).`, status: `fato`, statusLabel: `Fato Documental`, source: `Anexo M; Arquivos 10º RCI Bela Vista` },
+      { date: `29/04/1939`, phase: `cerco39`, phaseLabel: `Cerco & Morte 1937–39`, event: `Nascimento de Euclides Charão Jacques, filho de Silvino com Elódya Charão de Siqueira, vinte dias antes da morte do pai.`, status: `fato`, statusLabel: `Fato Documental`, source: `Arquivo Silvino Jacques; A Saga de um Bandoleiro` },
+      { date: `03/05/1939`, phase: `cerco39`, phaseLabel: `Cerco & Morte 1937–39`, event: `Após criação da Delegacia Especial do Sul pelo interventor Júlio Strübling Müller, Orcírio dos Santos é nomeado com ordem de eliminar Silvino em até 15 dias.`, status: `fato`, statusLabel: `Fato Documental`, source: `Cronologia (abril–maio 1939)` },
+      { date: `19/05/1939`, phase: `cerco39`, phaseLabel: `Cerco & Morte 1937–39`, event: `Combate final na Fazenda Aurora (região de Bonito / Rincão Bonito); Silvino morre com três tiros de fuzil após disparo de Orcírio dos Santos e tem as orelhas cortadas por Alípio dos Santos. Raída permanece até o fim.`, status: `fato`, statusLabel: `Fato Documental`, source: `Jornal do Commercio (30/05/1939); Ibanhes; Cronologia` },
+      { date: `16/12/1980`, phase: `legado`, phaseLabel: `Pós-1939`, event: `As Décimas Gaúchas são mimeografadas em São Paulo e registradas para direitos autorais na Biblioteca Nacional (MEC) a pedido de Ildorilda Jacques Perrupato.`, status: `fato`, statusLabel: `Fato Documental`, source: `Reg. MEC nº 25.325, fl. 215, Livro nº 18` },
+      { date: `Década de 1990`, phase: `legado`, phaseLabel: `Pós-1939`, event: `Limpeza do local conhecido como “buracão”, associado nos relatos à ocultação de corpos na região.`, status: `suposicao`, statusLabel: `Relato Local`, source: `Cronologia (década de 1990)` }
+    ];
+
+    const POETRY_ITEMS = [
+      {
+        id: `po-1`,
+        theme: `defesa`,
+        themeLabel: `Autodefesa & Exílio`,
+        title: `Décimas Gaúchas — Estrofes [69] e [70]: Defesa e Recusa do Cárcere`,
+        verse: `[69] Mas, remorso eu não tenho, / Nem de que me arrepender, / Briguei em minha defesa, / Matei para não morrer. / Nem que obrigue-me a bandido / Da prisão hei de correr.\n\n[70] A vida que vou levando, / É uma vida desgraçada / Mas muito pior ainda. / Numa cadeia fechada. / Prefiro andar de canto em canto / Sem nunca ter morada.`,
+        note: `Sextilhas preservadas na transcrição histórica (1 coluna), expressando a autoimagem de injustiçado em vez de criminoso comum.`,
+        source: `Décimas Gaúchas [69–70]; Santos (PPGH)`
+      },
+      {
+        id: `po-2`,
+        theme: `defesa`,
+        themeLabel: `Autodefesa & Exílio`,
+        title: `Décimas Gaúchas — Estrofes [71] e [72]: Exílio em Corrientes`,
+        verse: `[71] Estive em terras Argentinas, / Sofrendo mil privação, / Sem me confiar a ninguém, / Inda com perseguição, / Só confiava em minhas armas, / E o bocó de munição.\n\n[72] Numa tarde em que eu passeava / Em Santo Tomé Corrientes, / Visitando alguns amigos, / E também alguns parentes / Soube de uma escolta, / Que preparavam aquelas gentes.`,
+        note: `Registra o trânsito fronteiriço por Santo Tomé (Corrientes) e a vulnerabilidade constante do exílio fora do Brasil.`,
+        source: `Décimas Gaúchas [71–72]`
+      },
+      {
+        id: `po-3`,
+        theme: `confronto`,
+        themeLabel: `Confrontos & Fugas`,
+        title: `Décimas Gaúchas — Estrofes [123]–[126]: O Cerco no Povoado de Carneiro`,
+        verse: `[123] E chamava-se Carneiro / Esse pequeno povoado / Porém, de mim a polícia / Já estava informada, / Ao entrar no povoado / Fui por ela atacado.\n\n[124] Era o sub-delegado, / Com dezesseis companheiros, / Todos com armas nas mãos, / Estavam rindo faceiros / Julgando já certamente, / De me fazer prisioneiro.`,
+        note: `Relato poético da emboscada policial em Santa Catarina após cruzar o rio Uruguai pela região de Chapecó.`,
+        source: `Décimas Gaúchas [123–126] (2 colunas)`
+      },
+      {
+        id: `po-4`,
+        theme: `confronto`,
+        themeLabel: `Confrontos & Fugas`,
+        title: `Décimas Gaúchas — Estrofes [138]–[143]: Ferimento e Solidão na Mata`,
+        verse: `[138] Daquele meu ferimento, / O sangue forte corria, / Meu pingo também ferido, / Mas forte me conduzia, / E todas as minhas armas / Ainda comigo trazia.\n\n[143] Pensando em meu país / E em minha esposa e filhinho, / Em meus queridos irmãos, / Sem saber de seu maninho, / Da forma que me achava, / Baleado, triste e sozinho.`,
+        note: `A estrofe [143] traz menção melancólica a “esposa e filhinho”, base para a observação de Arnor Ribeiro sobre outro possível filho sugerido nos versos.`,
+        source: `Décimas Gaúchas — Versão Parcial Oficial [138–143]`
+      },
+      {
+        id: `po-5`,
+        theme: `rede`,
+        themeLabel: `Rede de Apoio`,
+        title: `Décimas Gaúchas — Estrofes [219]–[222]: A Rede de Camaradas`,
+        verse: `[219] Sou teu amigo Benvindo / Que anda a te procurar, / Monta aqui no meu cavalo / E tratemos de escapar, / Eu sigo junto contigo / Pra aquilo que precisar.\n\n[220] Amigo nunca me falta / E que me dê proteção, / Tenho amigo na cidade, / No campo e no sertão, / E até no estrangeiro / Tenho alguns de estimação.\n\n[221] Em todas as minhas cruzadas / Nunca lesei a ninguém, / Quando estou necessitado / Sempre recorro a alguém, / Amigos ou camaradas / Me servem com o que têm.`,
+        note: `Ilustra a “solidariedade maragata” e a capilaridade de coiteiros, parentes, fazendeiros e contatos no Paraguai e na Argentina.`,
+        source: `Décimas Gaúchas [219–222]; Desconstruindo Ibanhes`
+      },
+      {
+        id: `po-6`,
+        theme: `afeto`,
+        themeLabel: `Cartas & Afetos`,
+        title: `Carta-Poesia a Zanyr Pinheiro e Ildorilda (Casa de Correção, 14/11/1935)`,
+        verse: `“Ó minha esposa querida, / Que sentes também a dor! / E sofres também saudades / De nossas horas de amor, / Onde junto à querida Ilda / Em nosso jardim de flor. / Mas tenho fé em Deus / Que aqui não ficarei, / Que dentro de pouco tempo / De liberdade gozarei, / E contar-te-ei um dia sorrindo / As mágoas que aqui passei.”`,
+        note: `Escrita na penitenciária de Porto Alegre em 14 de novembro de 1935, endereçada à esposa legítima Jandira Pinheiro (Zanir/Zanyr) e à filha Ilda.`,
+        source: `Anexo L (Ribeiro, 2011); Décimas Gaúchas (2 colunas)`
+      },
+      {
+        id: `po-7`,
+        theme: `afeto`,
+        themeLabel: `Cartas & Afetos`,
+        title: `Versos a Almerinda de Góes Falcão (Raída)`,
+        verse: `“Minha querida Almerinda, / Que triste foi o nosso amor, / Tão longe sem ver-te, querida flor; / No peito sinto saudades, / No coração sinto a dor. / … / Como um pássaro engaiolado, / Sem conforto e sem ninho; / Mas tenho esperança de um dia dar-te carinho.”`,
+        note: `Dedicada a Raída, mãe de Juracy e Garibaldi, companheira que o seguiu nas matas até o último combate na Fazenda Aurora.`,
+        source: `Décimas Gaúchas (2 colunas); Arquivo Silvino Jacques`
+      }
+    ];
+
+    const CHARACTERS = [
+      { name: `Silvino Hermiro Jacques`, aliases: `Silvino Helmiro Jacques, Sylvino Jacques, Valdemar Pereira, Capitão Valdemar Pereira, Porojukahá`, cat: `nucleo`, catLabel: `Protagonista & Núcleo Afetivo`, role: `Protagonista (1906–1939)`, desc: `Nascido em São Borja/RS em 17/02/1906; ginasiano, ex-sargento da Brigada Militar e fiscal ferroviário; combatente legalista de 1932, contatado pela ANL em 1935, autor das Décimas Gaúchas e bandoleiro na fronteira Brasil–Paraguai até sua morte em 19/05/1939.`, sources: `Certidão nº 194; TSN; Ribeiro (2011)` },
+      { name: `Jandira Pinheiro (Zanyr)`, aliases: `Zanir, Zanyr Pinheiro Jacques, Dona Jandira`, cat: `nucleo`, catLabel: `Protagonista & Núcleo Afetivo`, role: `Esposa legítima`, desc: `Acompanhou Silvino no período em que adotava o codinome Valdemar Pereira; exerceu a profissão de cabeleireira em Bela Vista (MS), onde está sepultada no Cemitério da Água Doce. Recebeu a carta-poesia de 14/11/1935.`, sources: `Anexo L; Arquivo Digital; A Rota` },
+      { name: `Almerinda de Góes Falcão (Raída)`, aliases: `Raida, Almerinda Goes Falcão`, cat: `nucleo`, catLabel: `Protagonista & Núcleo Afetivo`, role: `Companheira (“Amor no fogo cruzado”)`, desc: `Filha de Luiz da Costa Leite Falcão e Bárbara de Góes Falcão. Aprendeu a atirar, andava armada pelas matas e permaneceu ao lado de Silvino até seu último suspiro na Fazenda Aurora. Em Bonito-MS, a Casa de Memória Raída leva seu nome.`, sources: `Arquivo Digital; Notas; A Rota` },
+      { name: `Elódya Charão de Siqueira`, aliases: `Elodia, Elodya, Elódia Charão de Siqueira, Elódya a Bela`, cat: `nucleo`, catLabel: `Protagonista & Núcleo Afetivo`, role: `Companheira no bando`, desc: `Apontada nos relatos familiares como talvez a mais bela de suas mulheres. Fugiu com Silvino e integrou o bando por menos de um ano, dando à luz Euclides Charão Jacques em 29/04/1939.`, sources: `A Saga de um Bandoleiro; Arquivo Digital` },
+      { name: `Ildorilda Jacques Perrupato (Ilda)`, aliases: `Ilda, Ildorilda Jacques`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Filha com Zanyr`, desc: `Citada na carta-poesia de 1935. Em 16 de dezembro de 1980, requereu na Biblioteca Nacional (MEC) o registro de direitos autorais das Décimas Gaúchas.`, sources: `Anexo D; Anexo L; Cronologia 1980` },
+      { name: `Juracy Jacques`, aliases: `Juracy`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Filha com Raída (nasc. 1936)`, desc: `Filha de Silvino e Almerinda (Raída), nascida em 1936; atuou como escriturária bancária e faleceu na região de Jardim-MS muitos anos após a morte do pai.`, sources: `Arquivo Digital; Notas 31/05/2026` },
+      { name: `Garibaldi Jacques`, aliases: `Garibaldi`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Filho com Raída (nasc. 1938)`, desc: `Filho de Silvino Jacques e Almerinda de Góes Falcão (Raída), nascido em 1938.`, sources: `Ribeiro (2011); Notas 31/05/2026` },
+      { name: `Euclides Charão Jacques`, aliases: `Euclides Jacques Charão, Euclides`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Filho com Elódya (nasc. 29/04/1939)`, desc: `Fruto da relação de Silvino com Elódya Charão de Siqueira, nascido vinte dias antes da morte do pai na Fazenda Aurora; pai de Gerson Pereira Jacques.`, sources: `A Saga de um Bandoleiro; Arquivo Digital` },
+      { name: `Jurandir`, aliases: `Jurandir Jacques`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Filho citado nas notas`, desc: `Mencionado nas notas do elenco como filho de Silvino Jacques que teria ficado intoxicado; as fontes disponíveis não especificam qual das companheiras foi sua mãe.`, sources: `Notas 31/05/2026 (lacuna materna)` },
+      { name: `Leão Pedro Jacques`, aliases: `Leao Pedro Jacques`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Pai (1879–1954)`, desc: `Casou-se com Máxima Ferreira de Sant'Anna em 07/10/1905 em Itaroquém, São Borja (RS).`, sources: `Arquivo Digital; Certidão nº 194` },
+      { name: `Máxima Ferreira de Sant'Anna Jacques`, aliases: `Maxima Sant'Anna, Máxima de Santa-Anna`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Mãe (1884–1964)`, desc: `Nascida em família tradicional gaúcha, mãe de Silvino e Miguel Jacques.`, sources: `Arquivo Digital; Notas` },
+      { name: `Miguel Jacques`, aliases: `Miguel`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Irmão (nasc. 08/11/1909)`, desc: `Nascido em Itaroquém/RS; acompanhou Silvino em trechos iniciais de sua jornada.`, sources: `Anexo C (Ribeiro, 2011); Arquivo Digital` },
+      { name: `Iara Maria de Barros Jacques`, aliases: `Yara Jacques`, cat: `familia`, catLabel: `Família & Descendentes`, role: `Parente e memorialista (Uruguaiana)`, desc: `Relata memórias da infância sobre Silvino treinando tiro ao alvo na chácara dos avós em Uruguaiana/RS (Cláudio e Maria de Conceição Jacques).`, sources: `Notas 31/05/2026; A Rota` },
+      { name: `Gerson Pereira Jacques`, aliases: `Gerson Jacques`, cat: `pesquisa`, catLabel: `Escritores & Pesquisadores`, role: `Neto, roteirista e pesquisador (nasc. 25/06/1970)`, desc: `Filho de Euclides Charão Jacques; nascido em São Paulo; autor de roteiro sobre a saga e articulador do acervo digital de reabilitação humana do avô, com apoio de Gladenir Pereira Jacques em São Borja.`, sources: `Arquivo Digital; Reabilitação Humana` },
+      { name: `Prudente d'Ornellas`, aliases: `Prudente de Ornellas, Prudente Ornelas`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Primo e companheiro fiel`, desc: `Esteve com Silvino desde o confronto no cabaré “Pensão do Bolinha” em Santo Ângelo (1929) e acompanhou-o na travessia até o Mato Grosso.`, sources: `Arquivo Digital; Cronologia` },
+      { name: `Argemiro Araújo Leão`, aliases: `Argemiro Leão`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Amigo e primo de estimação`, desc: `Pronunciado junto a Silvino em Ponta Porã (1933) pela morte de Cândido Barbosa Pratt; refugiou-se no Paraguai e voltou a ser citado nas ordens militares de 1938. Casado com Coralina Miranda (Cota).`, sources: `Min. Justiça 1933; 10º RCI 1938` },
+      { name: `José Sant'Ana`, aliases: `Jose Santana`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Tio`, desc: `Acompanhou Silvino e Prudente no episódio de Santo Ângelo e na fuga inicial, tomando depois outro rumo.`, sources: `Cronologia; Notas` },
+      { name: `Pedro Cruz`, aliases: `Pedro Cruz`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Primo leal`, desc: `Tio de Osvaldo Santana Cabrera; participou de conflitos com Silvino e vingou a morte de seu pai matando o Sargento Valentim.`, sources: `Arquivo Digital; Notas` },
+      { name: `Osvaldo Santana Cabrera`, aliases: `Osvaldo Cabrera`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Tio / Companheiro`, desc: `Envolvido no confronto em Ponta Porã; morreu em um tiroteio.`, sources: `Arquivo Digital; Notas` },
+      { name: `Bernabé Cristaldo`, aliases: `Bernabe Cristaldo`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Músico e companheiro`, desc: `Filho do curandeiro Mateo Cristaldo; artista e músico presente em bailes fronteiriços e combates ao lado de Silvino.`, sources: `Arquivo Digital; Notas` },
+      { name: `Agrícola de Azevedo`, aliases: `Agricola, O Cronista`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Intermediário da ANL (1935)`, desc: `Enviado revolucionário que contatou Silvino em nome de Luís Carlos Prestes; autor provável do “Informe Mato Grosso” (nov. 1935) e interrogado por Frota Aguiar no Rio de Janeiro.`, sources: `TSN Processo nº 1, Docs. 23 e 74` },
+      { name: `Dr. Veloso`, aliases: `Veloso`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Advogado e interlocutor (1935)`, desc: `Amigo de Silvino e do delegado em Bela Vista; recusou receber o emissário de Silvino em 29/09/1935, gerando desconfiança em Agrícola de Azevedo.`, sources: `Cronologia 1935; Arquivo Digital` },
+      { name: `Afonso Loureiro`, aliases: `Afonso Loureiro`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Fazendeiro em Porteiras (Fazenda Cervo)`, desc: `Protegeu Silvino Jacques em sua Fazenda Cervo após a saída apressada de Ponta Porã em 1933.`, sources: `Ribeiro (2011); Notas` },
+      { name: `Gregório da Cruz`, aliases: `Gregorio Cruz`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Ferroviário em Miranda`, desc: `Reconheceu Silvino Jacques em Miranda quando vivia sob disfarce e o alertou sobre o risco de captura.`, sources: `Arquivo Digital; A Rota; Notas` },
+      { name: `Adão Jacques & Nicomedes`, aliases: `Adao Jacques`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Parentes e companheiros`, desc: `Adão (filho de Nicomedes) e seu tio/irmão participaram de ações e deslocamentos com o bando na fronteira.`, sources: `Notas 31/05/2026` },
+      { name: `Pedro Coelho, Manoelito Coelho & Ramón Caá`, aliases: `Pedrito Coelho, Ramon Coxo`, cat: `bando`, catLabel: `Bando & Rede de Apoio`, role: `Alambiqueiro e integrantes do bando`, desc: `Pedro Coelho era proprietário de alambique; Ramón Caá (Coxo) era tido como violento. Manoelito Coelho (filho de Alípio dos Santos) envolveu-se em conflitos e depois se tornou inimigo mortal.`, sources: `Notas 31/05/2026` },
+      { name: `Getúlio Vargas`, aliases: `Getulio Vargas`, cat: `estado`, catLabel: `Autoridades, Política & Militares`, role: `Presidente do Brasil e padrinho`, desc: `Apontado pelas fontes como padrinho de Silvino Jacques; chamou-o de “capitão” em 1932 pelo apoio legalista em Mato Grosso antes do rompimento e perseguição do Estado Novo.`, sources: `Arquivo Digital; Ibanhes (2007); Cronologia` },
+      { name: `Luís Carlos Prestes`, aliases: `Luis Carlos Prestes`, cat: `estado`, catLabel: `Autoridades, Política & Militares`, role: `Líder da ANL / PCB`, desc: `Assinou a carta de 06/08/1935 dirigida a Agrícola orientando a organização de células guerrilheiras em Mato Grosso com apoio de Silvino.`, sources: `TSN Processo nº 1, Doc. nº 74` },
+      { name: `General Bertoldo Klinger`, aliases: `Bertoldo Klinger`, cat: `estado`, catLabel: `Autoridades, Política & Militares`, role: `Comandante constitucionalista (1932)`, desc: `Liderou as tropas rebeldes constitucionalistas em Mato Grosso em 1932, retardadas pela queima da ponte atribuída a Silvino Jacques.`, sources: `Cronologia 1932` },
+      { name: `Major Néri da Fonseca`, aliases: `Major Nery da Fonseca`, cat: `estado`, catLabel: `Autoridades, Política & Militares`, role: `Comandante legalista em Porto Murtinho`, desc: `Comandou a guarnição legalista em Porto Murtinho em 1932 (17º BC, Fuzileiros Navais, Brigada Militar do RS e monitor Pernambuco).`, sources: `Cronologia 1932` },
+      { name: `Júlio Strübling Müller`, aliases: `Julio Muller`, cat: `estado`, catLabel: `Autoridades, Política & Militares`, role: `Interventor do Estado Novo em MT`, desc: `Em abril de 1939 criou a Delegacia Especial do Sul, sediada em Aquidauana, com civis contratados e cavalaria policial para eliminar Silvino.`, sources: `Cronologia 1939` },
+      { name: `Ten.-Cel. Paulo do Nascimento Silva & 1º Ten. José Cancello Santiago`, aliases: `Paulo Nascimento, Cancello Santiago`, cat: `estado`, catLabel: `Autoridades, Política & Militares`, role: `Oficiais do 10º RCI (Bela Vista, 1937–1938)`, desc: `Conduziram diligências militares e pedidos de inteligência sobre o “bandoleiro Sylvino”; Paulo cobrou punição aos soldados que abandonaram a busca em 06/02/1937.`, sources: `Anexo M; Cronologia 1937–1938` },
+      { name: `Nelson Werneck Sodré & Ten.-Cel. José Barreto`, aliases: `Sodre, Jose Barreto`, cat: `estado`, catLabel: `Autoridades, Política & Militares`, role: `Oficiais do Exército em Campo Grande e Bela Vista`, desc: `Sodré integrou o QG de Campo Grande durante a perseguição na segunda metade dos anos 1930; Barreto emitiu ordem contra Silvino e Argemiro em 14/04/1938.`, sources: `Cronologia 1935–1938` },
+      { name: `Orcírio dos Santos`, aliases: `Orcirio dos Santos`, cat: `rivais`, catLabel: `Adversários & Conflitos`, role: `Chefe da captura final (1939)`, desc: `Filho de Alípio dos Santos/Nunes; serviu no 10º RCI (1931) e lutou pelos legalistas em 1932 no grupo de Simão Coelho. Nomeado em 03/05/1939 com ordem de eliminação, chefiou o ataque mortal na Fazenda Aurora em 19/05/1939. Pai do ex-governador Zeca do PT.`, sources: `Cronologia 1939; A Saga de um Bandoleiro` },
+      { name: `Alípio dos Santos (Alípio Nunes)`, aliases: `Alipio dos Santos, Alípio Felipe dos Santos`, cat: `rivais`, catLabel: `Adversários & Conflitos`, role: `Fazendeiro e rival declarado`, desc: `Pai de Orcírio e Manoelito Coelho; após emboscada contratada por seu genro e morte deste por Silvino, travou guerra sangrenta contra o bando e cortou as orelhas de Silvino após o combate final.`, sources: `A Saga de um Bandoleiro; Cronologia 1939` },
+      { name: `Horácio dos Santos`, aliases: `Horacio dos Santos`, cat: `rivais`, catLabel: `Adversários & Conflitos`, role: `Filho de Alípio dos Santos`, desc: `Segundo relato da batalha final, avançou com metralhadora contra Silvino e recebeu um tiro fatal na testa quando este já estava ferido.`, sources: `Arquivo Digital; Capítulos Ibanhes` },
+      { name: `Cândido Barbosa Pratt`, aliases: `Candido Barbosa Prates`, cat: `rivais`, catLabel: `Adversários & Conflitos`, role: `Tenente morto em Ponta Porã (1933)`, desc: `Morto por Silvino Jacques após um deboche em Ponta Porã; o caso motivou o pedido federal de prisão e extradição em agosto de 1933.`, sources: `Ribeiro (2011); Cronologia 1933` },
+      { name: `José Cardoso & Cabo Sabino José de Almeida`, aliases: `Jose Cardoso, Sabino de Almeida, José Gumercindo Fernandes`, cat: `rivais`, catLabel: `Adversários & Conflitos`, role: `Vítimas do conflito de 1929 no RS`, desc: `Escrivão e policiais envolvidos no confronto da “Pensão do Bolinha” e na perseguição de 25–26/06/1929 em Santo Ângelo/RS.`, sources: `Cronologia; Notas` },
+      { name: `Aniceto Ibanhes, Modesta Fleitas & Família Christoaldo`, aliases: `Carai Nachi, Florêncio Ibanhes`, cat: `rivais`, catLabel: `Adversários & Conflitos`, role: `Famílias fronteiriças de Bela Vista`, desc: `Parentes e antepassados de Brígido Ibanhes atingidos pelos conflitos em Bela Vista; o pai do escritor refugiou-se no Paraguai diante da perseguição atribuída a Silvino.`, sources: `Desconstruindo Ibanhes; Notas` },
+      { name: `Brígido Ibanhes`, aliases: `Brigido Ibanhes`, cat: `pesquisa`, catLabel: `Escritores & Pesquisadores`, role: `Escritor e autor de “O último dos bandoleiros”`, desc: `Nascido na fronteira; dedicou mais de 30 anos à obra sobre Silvino (2007), enfrentando processos de apreensão e defendendo a desconstrução do mito como “matador de gente” a partir do trauma familiar.`, sources: `Ibanhes (2007); Santos (PPGH)` },
+      { name: `Maria de Lourdes Gonçalves de Ibanhes`, aliases: `Maria de Lourdes Ibanhes`, cat: `pesquisa`, catLabel: `Escritores & Pesquisadores`, role: `Pesquisadora (UFGD, 2008 e 2013)`, desc: `Autora de dissertação e tese sobre a literatura fronteiriça de Silvino Jacques e Brígido Ibanhes, propondo as categorias de “híbrido duplo” e metaficção historiográfica.`, sources: `Raído/UFGD (2013); Desconstruindo Ibanhes` },
+      { name: `Arnor da Silva Ribeiro`, aliases: `Arnor Ribeiro`, cat: `pesquisa`, catLabel: `Escritores & Pesquisadores`, role: `Historiador (FFLCH/USP, 2011)`, desc: `Autor da dissertação “Mundos de Silvino Jacques”, cruzando arquivos do TSN, Exército, certidões e as Décimas Gaúchas sob a perspectiva da história vista de baixo.`, sources: `Mundos de Silvino Jacques (USP, 2011)` },
+      { name: `Cristiane de Almeida Santos`, aliases: `Cristiane Santos`, cat: `pesquisa`, catLabel: `Escritores & Pesquisadores`, role: `Historiadora (PPGH)`, desc: `Analisou o embate entre a voz de Brígido Ibanhes e suas fontes, demonstrando que a busca pela “história verdadeira” única oculta construções situadas de vítima e justiça.`, sources: `Dissertação PPGH` },
+      { name: `Theodorico de Góes Falcão & Antônio Lopes Lins`, aliases: `Theodorico Falcao, Antonio Lopes Lins`, cat: `pesquisa`, catLabel: `Escritores & Pesquisadores`, role: `Cronista de Bonito (1978) & Acadêmico (2007)`, desc: `Falcão transcreveu integralmente a Décima Gaúcha em “Crônicas históricas do município de Bonito” (1978, p. 15–30); Lopes Lins assinou a apresentação da obra de Ibanhes pela Academia Sul-Mato-Grossense de Letras.`, sources: `Desconstruindo Ibanhes; Saga Romanesca` },
+      { name: `Carla Villamaina Centeno & Umberto Puiggari`, aliases: `Centeno, Puiggari`, cat: `pesquisa`, catLabel: `Escritores & Pesquisadores`, role: `Historiadora (2009) & Jornalista (1932)`, desc: `Puiggari denunciou a violência dos poderosos e o abandono estatal na fronteira nos anos 1930; Centeno analisou sua obra e o monopólio da Matte Larangeira.`, sources: `Projeto História nº 39 (2009)` }
+    ];
+
+    const SOURCES_CATALOG = [
+      { title: `Registro de Nascimento de Silvino Hermiro Jacques`, author: `Extinto Cartório do Itaroquém (São Borja/RS)`, type: `primaria`, typeLabel: `Arquivo Primário`, scope: `Registro nº 194, Livro A-7, fl. 154 (17/02/1906). Anexos A, B e C (certidão de Miguel Jacques) em Arnor Ribeiro (2011).` },
+      { title: `Processo nº 1 do Tribunal de Segurança Nacional (TSN) — Docs. nº 23 e nº 74`, author: `Tribunal de Segurança Nacional / ANL (1935)`, type: `primaria`, typeLabel: `Arquivo Primário`, scope: `Doc. nº 74: Carta de Luís Carlos Prestes a Agrícola (06/08/1935). Doc. nº 23: “Informe Mato Grosso” (nov. 1935), comprovando venda de gado e doação de estoques por Silvino.` },
+      { title: `Ofícios do Ministério da Justiça e do 10º RCI (Bela Vista)`, author: `Governo Federal / Exército Brasileiro (1933–1938)`, type: `primaria`, typeLabel: `Arquivo Primário`, scope: `Pedido de extradição por Ponta Porã (ago. 1933); comunicado do Ten.-Cel. Paulo Nascimento Silva (06/02/1937, Anexo M); ordem do Ten.-Cel. José Barreto (14/04/1938).` },
+      { title: `Jornal do Commercio de Campo Grande (30/05/1939)`, author: `Imprensa Regional de Mato Grosso`, type: `primaria`, typeLabel: `Arquivo Primário`, scope: `Notícia de identificação do cadáver de Silvino Jacques após o combate da Fazenda Aurora (19/05/1939).` },
+      { title: `Décimas Gaúchas & Carta-Poesia a Zanyr (14/11/1935)`, author: `Silvino Jacques`, type: `literaria`, typeLabel: `Poética & Memorialística`, scope: `~240 estrofes em sextilhas (Anexos E e L em Ribeiro, 2011); transcrita por Theodorico de Góes Falcão (1978, p. 15–30) e registrada no MEC sob nº 25.325 (16/12/1980).` },
+      { title: `Silvino Jacques: O último dos bandoleiros`, author: `Brígido Ibanhes (ed. 2007 e anteriores)`, type: `literaria`, typeLabel: `Poética & Memorialística`, scope: `Romance-reportagem de colagem de testemunhos, autos judiciais, processos de apreensão e memória familiar (apresentação de Antônio Lopes Lins, p. 13).` },
+      { title: `Mundos de Silvino Jacques`, author: `Arnor da Silva Ribeiro (FFLCH/USP, 2011)`, type: `academica`, typeLabel: `Tese / Artigo`, scope: `Dissertação de mestrado em História Social; abordagem “vista de baixo” confrontando o banditismo social, a Matte Larangeira e o arquivo estatal.` },
+      { title: `Silvino Jacques: Entre fronteiras reais e imaginadas / A Saga Romanesca`, author: `Maria de Lourdes Gonçalves de Ibanhes (2008; Raído/UFGD, 2013)`, type: `academica`, typeLabel: `Tese / Artigo`, scope: `Estudo literário e cultural propondo o conceito de “híbrido duplo”, faction e metaficção historiográfica no locus fronteiriço.` },
+      { title: `Dissertação sobre Silvino Jacques e a narrativa de Ibanhes`, author: `Cristiane de Almeida Santos (PPGH)`, type: `academica`, typeLabel: `Tese / Artigo`, scope: `Análise historiográfica das disputas de memória e da impossibilidade de uma “história verdadeira” única.` },
+      { title: `A fronteira como domínio da violência: reportagens sobre o sul de Mato Grosso (1932)`, author: `Carla Villamaina Centeno (Projeto História nº 39, 2009, p. 139–157)`, type: `academica`, typeLabel: `Tese / Artigo`, scope: `Análise da obra de Umberto Puiggari, Valmir Batista Corrêa e da Companhia Matte Larangeira.` },
+      { title: `Arquivo Silvino Jacques & Roteiro “A Saga de um Bandoleiro”`, author: `Gerson Pereira Jacques / Acervo Digital`, type: `digital`, typeLabel: `Acervo & Roteiro`, scope: `Genealogia em 4 gerações, depoimentos de descendentes, cronologia editorial e “Acordo Editorial de Reabilitação Humana”.` }
+    ];
+
+    // =========================================================================
+    // GLOBAL STATE
+    // =========================================================================
+    const state = {
+      searchQuery: ``,
+      epStatus: `todos`,
+      epLens: `todas`,
+      routeRegion: `todas`,
+      selectedPlaceId: `pl-1`,
+      timelinePhase: `todas`,
+      poemTheme: `todos`,
+      charCat: `todos`,
+      charView: `cards`,
+      sourceType: `todos`
+    };
+
+    let routeMap = null;
+    let routeLayersGroup = null;
+    let markersById = {};
+    let chartRevenueInstance = null;
+    let chartLandInstance = null;
+
+    // =========================================================================
+    // HELPERS DE BUSCA E HIGHLIGHT
+    // =========================================================================
+    function matchesSearch(fieldsArray) {
+      const q = normalizeText(state.searchQuery);
+      if (!q) return true;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const haystack = normalizeText(fieldsArray.join(` `));
+      return tokens.every(t => haystack.includes(t));
+    }
+
+    function highlightMatch(text) {
+      const safe = escapeHtml(text);
+      const q = normalizeText(state.searchQuery);
+      if (!q || q.length < 2) return safe;
+      const rawTokens = state.searchQuery.trim().split(/\s+/).filter(t => t.length >= 2);
+      if (!rawTokens.length) return safe;
+
+      // Accent-insensitive span matching on plain text
+      const normStr = normalizeText(text);
+      let firstIdx = -1;
+      let matchLen = 0;
+      for (const tk of rawTokens) {
+        const ntk = normalizeText(tk);
+        const idx = normStr.indexOf(ntk);
+        if (idx !== -1 && (firstIdx === -1 || idx < firstIdx)) {
+          firstIdx = idx;
+          matchLen = ntk.length;
+        }
+      }
+      if (firstIdx === -1) return safe;
+
+      // Map normalized offset back conservatively when length matches original characters
+      const chars = Array.from(text);
+      let normAcc = ``;
+      let startOrig = -1;
+      let endOrig = -1;
+      for (let i = 0; i < chars.length; i++) {
+        const nChar = normalizeText(chars[i]);
+        if (startOrig === -1 && normAcc.length >= firstIdx) {
+          startOrig = i;
+        }
+        normAcc += nChar;
+        if (startOrig !== -1 && normAcc.length >= firstIdx + matchLen) {
+          endOrig = i + 1;
+          break;
+        }
+      }
+      if (startOrig === -1 || endOrig === -1) return safe;
+      const before = escapeHtml(chars.slice(0, startOrig).join(``));
+      const mid = escapeHtml(chars.slice(startOrig, endOrig).join(``));
+      const after = escapeHtml(chars.slice(endOrig).join(``));
+      return `${before}<mark class="hl">${mid}</mark>${after}`;
+    }
+
+    // =========================================================================
+    // RENDER: CRITERIO EPISTEMICO
+    // =========================================================================
+    function renderEpistemic() {
+      const container = document.getElementById(`epistemic-container`);
+      if (!container) return;
+
+      // Update counts (accounting for searchQuery + active lens)
+      const baseForCounts = EPISTEMIC_ITEMS.filter(item =>
+        matchesSearch([item.topic, item.claimA, item.claimB, item.evidence, item.resolution, item.statusLabel]) &&
+        (state.epLens === `todas` || item.lenses.includes(state.epLens))
+      );
+      const countMap = { todos: baseForCounts.length, fato: 0, estimativa: 0, suposicao: 0, pendente: 0 };
+      baseForCounts.forEach(it => { if (countMap[it.status] !== undefined) countMap[it.status]++; });
+      Object.keys(countMap).forEach(k => {
+        const el = document.getElementById(`cnt-ep-${k}`);
+        if (el) el.textContent = `(${countMap[k]})`;
+      });
+
+      const filtered = baseForCounts.filter(item =>
+        state.epStatus === `todos` || item.status === state.epStatus
+      );
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state"><strong>Nenhum registro epistêmico corresponde aos filtros atuais.</strong><p style="margin-top: var(--space-xs);">Limpe a busca ou selecione “Todos” no estatuto probatório para restaurar o confronto de evidências.</p></div>`;
+        return 0;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <article class="epistemic-item">
+          <div class="epistemic-item-head">
+            <h3>${highlightMatch(item.topic)}</h3>
+            <span class="badge badge-${item.status}">${escapeHtml(item.statusLabel)}</span>
+          </div>
+          <div class="epistemic-cols">
+            <div class="epistemic-col">
+              <div class="label-voice epistemic-col-title">Versão / Tese Acusatória ou Redutora</div>
+              <p>${highlightMatch(item.claimA)}</p>
+            </div>
+            <div class="epistemic-col">
+              <div class="label-voice epistemic-col-title">Contraponto Documental / Poético</div>
+              <p>${highlightMatch(item.claimB)}</p>
+            </div>
+            <div class="epistemic-col">
+              <div class="label-voice epistemic-col-title">Síntese &amp; Lastro</div>
+              <p>${highlightMatch(item.resolution)}</p>
+              <div class="source-line">Fontes: ${highlightMatch(item.evidence)}</div>
+            </div>
+          </div>
+        </article>
+      `).join(``);
+
+      return filtered.length;
+    }
+
+    // =========================================================================
+    // RENDER: ROTA & MAPA VETORIAL (LEAFLET + NATURAL EARTH 50M)
+    // =========================================================================
+    function initRouteMap() {
+      const mapEl = document.getElementById(`route-map`);
+      if (!mapEl || typeof L === `undefined`) {
+        renderMapFallbackNotice();
+        return;
+      }
+
+      const cs = getComputedStyle(document.documentElement);
+      const colLand = cs.getPropertyValue(`--map-land`).trim() || `#efe8da`;
+      const colBorder = cs.getPropertyValue(`--map-border`).trim() || `#8b8275`;
+
+      routeMap = L.map(`route-map`, {
+        center: [-25.5, -55.0],
+        zoom: 5,
+        minZoom: 4,
+        maxZoom: 8,
+        scrollWheelZoom: false
+      });
+      routeMap.attributionControl.addAttribution(`Fronteiras: Natural Earth 50m (domínio público)`);
+      routeLayersGroup = L.layerGroup().addTo(routeMap);
+
+      fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json`)
+        .then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .then(topo => {
+          if (typeof topojson === `undefined`) throw new Error(`TopoJSON unavailable`);
+          const geo = topojson.feature(topo, topo.objects.countries);
+          L.geoJSON(geo, {
+            style: {
+              fillColor: colLand,
+              fillOpacity: 1,
+              color: colBorder,
+              weight: 1.1
+            }
+          }).addTo(routeMap);
+          updateRouteMapMarkers();
+          setTimeout(() => { if (routeMap) routeMap.invalidateSize(); }, 150);
+        })
+        .catch(() => {
+          // Even if offline, keep markers & schematic coordinate grid functional
+          mapEl.style.backgroundImage = `linear-gradient(rgba(51,48,46,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(51,48,46,0.08) 1px, transparent 1px)`;
+          mapEl.style.backgroundSize = `36px 36px`;
+          updateRouteMapMarkers();
+        });
+    }
+
+    function renderMapFallbackNotice() {
+      const mapEl = document.getElementById(`route-map`);
+      if (!mapEl) return;
+      mapEl.innerHTML = `<div style="padding: var(--space-lg);"><strong>Mapa vetorial indisponível neste ambiente.</strong><p>Utilize a lista interativa de localidades ao lado para percorrer todas as etapas da travessia (São Borja a Bonito).</p></div>`;
+    }
+
+    function updateRouteMapMarkers(placesToRender) {
+      if (!routeMap || !routeLayersGroup) return;
+      routeLayersGroup.clearLayers();
+      markersById = {};
+
+      const list = placesToRender || ROUTE_PLACES;
+      if (!list.length) return;
+
+      const cs = getComputedStyle(document.documentElement);
+      const colPrimary = cs.getPropertyValue(`--primary`).trim() || `#990f3d`;
+      const colTeal = cs.getPropertyValue(`--secondary`).trim() || `#0d7680`;
+      const colInk = cs.getPropertyValue(`--on-surface`).trim() || `#1a1817`;
+
+      // Route polyline across filtered points
+      if (list.length > 1) {
+        L.polyline(list.map(p => [p.lat, p.lng]), {
+          color: colPrimary,
+          weight: 2.2,
+          dashArray: `5 4`,
+          opacity: 0.85
+        }).addTo(routeLayersGroup);
+      }
+
+      list.forEach(p => {
+        const isSel = p.id === state.selectedPlaceId;
+        const marker = L.circleMarker([p.lat, p.lng], {
+          radius: isSel ? 9 : 6,
+          color: colInk,
+          fillColor: isSel ? colPrimary : colTeal,
+          fillOpacity: 0.95,
+          weight: isSel ? 2.5 : 1.5
+        });
+        marker.bindPopup(
+          `<strong>${escapeHtml(p.name)}</strong><br>` +
+          `<span style="font-size:0.85em;">${escapeHtml(p.regionLabel)} · ${escapeHtml(p.year)}</span><br>` +
+          `<p style="margin:6px 0 0 0;font-size:0.9em;">${escapeHtml(p.role)}</p>`
+        );
+        marker.on(`click`, () => {
+          selectRoutePlace(p.id, false);
+        });
+        marker.addTo(routeLayersGroup);
+        markersById[p.id] = marker;
+      });
+    }
+
+    function renderRoute() {
+      const listEl = document.getElementById(`route-places-list`);
+      if (!listEl) return 0;
+
+      const searched = ROUTE_PLACES.filter(p =>
+        matchesSearch([p.name, p.regionLabel, p.year, p.role, p.source])
+      );
+
+      const regCounts = { todas: searched.length, rs: 0, sc: 0, prata: 0, smt: 0, sudeste: 0 };
+      searched.forEach(p => { if (regCounts[p.region] !== undefined) regCounts[p.region]++; });
+      Object.keys(regCounts).forEach(k => {
+        const el = document.getElementById(`cnt-reg-${k}`);
+        if (el) el.textContent = `(${regCounts[k]})`;
+      });
+
+      const filtered = searched.filter(p =>
+        state.routeRegion === `todas` || p.region === state.routeRegion
+      );
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state"><strong>Nenhuma localidade encontrada.</strong><p>Ajuste o termo de busca ou o filtro regional.</p></div>`;
+        updateRouteMapMarkers([]);
+        return 0;
+      }
+
+      if (!filtered.some(p => p.id === state.selectedPlaceId)) {
+        state.selectedPlaceId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map(p => `
+        <button
+          type="button"
+          class="place-row ${p.id === state.selectedPlaceId ? `is-active` : ``}"
+          onclick="selectRoutePlace('${p.id}', true)"
+        >
+          <div class="place-row-top">
+            <span class="place-name">${highlightMatch(p.name)}</span>
+            <span class="tag">${escapeHtml(p.year)}</span>
+          </div>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">${highlightMatch(p.role)}</span>
+          <span class="source-line">Fonte: ${highlightMatch(p.source)}</span>
+        </button>
+      `).join(``);
+
+      updateRouteMapMarkers(filtered);
+      const activePlace = filtered.find(p => p.id === state.selectedPlaceId);
+      const stopLabel = document.getElementById(`map-active-stop`);
+      if (stopLabel && activePlace) {
+        stopLabel.textContent = `Selecionado: ${activePlace.name} (${activePlace.regionLabel})`;
+      }
+      return filtered.length;
+    }
+
+    function selectRoutePlace(placeId, panMap) {
+      state.selectedPlaceId = placeId;
+      renderRoute();
+      const place = ROUTE_PLACES.find(p => p.id === placeId);
+      if (place && routeMap && panMap) {
+        routeMap.setView([place.lat, place.lng], 6, { animate: true });
+      }
+      if (markersById[placeId]) {
+        markersById[placeId].openPopup();
+      }
+    }
+
+    // =========================================================================
+    // RENDER: CRONOLOGIA
+    // =========================================================================
+    function renderTimeline() {
+      const tbody = document.getElementById(`timeline-tbody`);
+      if (!tbody) return 0;
+
+      const searched = TIMELINE_EVENTS.filter(ev =>
+        matchesSearch([ev.date, ev.phaseLabel, ev.event, ev.statusLabel, ev.source])
+      );
+
+      const phCounts = { todas: searched.length, origem: 0, fuga1929: 0, rev32: 0, anl35: 0, cerco39: 0, legado: 0 };
+      searched.forEach(ev => { if (phCounts[ev.phase] !== undefined) phCounts[ev.phase]++; });
+      Object.keys(phCounts).forEach(k => {
+        const el = document.getElementById(`cnt-ph-${k}`);
+        if (el) el.textContent = `(${phCounts[k]})`;
+      });
+
+      const filtered = searched.filter(ev =>
+        state.timelinePhase === `todas` || ev.phase === state.timelinePhase
+      );
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><strong>Nenhum marco cronológico corresponde aos filtros ativos.</strong></div></td></tr>`;
+        return 0;
+      }
+
+      tbody.innerHTML = filtered.map(ev => `
+        <tr>
+          <td class="num-col"><strong>${highlightMatch(ev.date)}</strong></td>
+          <td><span class="tag">${escapeHtml(ev.phaseLabel)}</span></td>
+          <td>${highlightMatch(ev.event)}</td>
+          <td><span class="badge badge-${ev.status}">${escapeHtml(ev.statusLabel)}</span></td>
+          <td class="source-line">${highlightMatch(ev.source)}</td>
+        </tr>
+      `).join(``);
+
+      return filtered.length;
+    }
+
+    // =========================================================================
+    // RENDER: POESIA & CARTAS
+    // =========================================================================
+    function renderPoetry() {
+      const grid = document.getElementById(`poetry-grid`);
+      if (!grid) return 0;
+
+      const searched = POETRY_ITEMS.filter(po =>
+        matchesSearch([po.title, po.themeLabel, po.verse, po.note, po.source])
+      );
+
+      const pCounts = { todos: searched.length, defesa: 0, confronto: 0, rede: 0, afeto: 0 };
+      searched.forEach(po => { if (pCounts[po.theme] !== undefined) pCounts[po.theme]++; });
+      Object.keys(pCounts).forEach(k => {
+        const el = document.getElementById(`cnt-poem-${k}`);
+        if (el) el.textContent = `(${pCounts[k]})`;
+      });
+
+      const filtered = searched.filter(po =>
+        state.poemTheme === `todos` || po.theme === state.poemTheme
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state"><strong>Nenhum verso ou carta corresponde à pesquisa.</strong></div>`;
+        return 0;
+      }
+
+      grid.innerHTML = filtered.map(po => `
+        <article class="stanza-card">
+          <span class="tag">${escapeHtml(po.themeLabel)}</span>
+          <h3>${highlightMatch(po.title)}</h3>
+          <div class="stanza-verse">${highlightMatch(po.verse)}</div>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">${highlightMatch(po.note)}</p>
+          <div class="source-line">Fonte: ${highlightMatch(po.source)}</div>
+        </article>
+      `).join(``);
+
+      return filtered.length;
+    }
+
+    // =========================================================================
+    // RENDER: DIRETORIO DE PERSONAGENS
+    // =========================================================================
+    function renderCharacters() {
+      const cardsEl = document.getElementById(`characters-cards-view`);
+      const tableWrap = document.getElementById(`characters-table-view`);
+      const tbodyEl = document.getElementById(`characters-tbody`);
+      const countEl = document.getElementById(`char-result-count`);
+      if (!cardsEl || !tableWrap || !tbodyEl) return 0;
+
+      const searched = CHARACTERS.filter(ch =>
+        matchesSearch([ch.name, ch.aliases, ch.catLabel, ch.role, ch.desc, ch.sources])
+      );
+
+      const cCounts = { todos: searched.length, nucleo: 0, familia: 0, bando: 0, estado: 0, rivais: 0, pesquisa: 0 };
+      searched.forEach(ch => { if (cCounts[ch.cat] !== undefined) cCounts[ch.cat]++; });
+      Object.keys(cCounts).forEach(k => {
+        const el = document.getElementById(`cnt-ch-${k}`);
+        if (el) el.textContent = `(${cCounts[k]})`;
+      });
+
+      const filtered = searched.filter(ch =>
+        state.charCat === `todos` || ch.cat === state.charCat
+      );
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} de ${CHARACTERS.length} registros prosopográficos exibidos`;
+      }
+
+      if (state.charView === `cards`) {
+        cardsEl.style.display = `grid`;
+        tableWrap.style.display = `none`;
+        if (!filtered.length) {
+          cardsEl.innerHTML = `<div class="empty-state"><strong>Nenhum personagem localizado.</strong><p>Tente buscar sem acentos (ex.: “Elodya”, “Candido”, “Ornellas”) ou selecione outra categoria.</p></div>`;
+          return 0;
+        }
+        cardsEl.innerHTML = filtered.map(ch => `
+          <article class="char-card">
+            <div class="char-card-head">
+              <span class="tag">${escapeHtml(ch.catLabel)}</span>
+            </div>
+            <h3>${highlightMatch(ch.name)}</h3>
+            <div class="char-alias">Grafias / Codinomes: ${highlightMatch(ch.aliases)}</div>
+            <div class="label-voice" style="color: var(--primary); margin-top: 2px;">${highlightMatch(ch.role)}</div>
+            <p style="font-size: 0.94rem; margin-top: var(--space-xs);">${highlightMatch(ch.desc)}</p>
+            <div class="source-line">Fontes: ${highlightMatch(ch.sources)}</div>
+          </article>
+        `).join(``);
+      } else {
+        cardsEl.style.display = `none`;
+        tableWrap.style.display = `block`;
+        if (!filtered.length) {
+          tbodyEl.innerHTML = `<tr><td colspan="5"><div class="empty-state"><strong>Nenhum personagem localizado.</strong></div></td></tr>`;
+          return 0;
+        }
+        tbodyEl.innerHTML = filtered.map(ch => `
+          <tr>
+            <td><strong>${highlightMatch(ch.name)}</strong><div class="char-alias">${highlightMatch(ch.aliases)}</div></td>
+            <td><span class="tag">${escapeHtml(ch.catLabel)}</span></td>
+            <td>${highlightMatch(ch.role)}</td>
+            <td>${highlightMatch(ch.desc)}</td>
+            <td class="source-line">${highlightMatch(ch.sources)}</td>
+          </tr>
+        `).join(``);
+      }
+
+      return filtered.length;
+    }
+
+    // =========================================================================
+    // RENDER: CORPUS DE FONTES
+    // =========================================================================
+    function renderSources() {
+      const tbody = document.getElementById(`sources-tbody`);
+      if (!tbody) return 0;
+
+      const searched = SOURCES_CATALOG.filter(src =>
+        matchesSearch([src.title, src.author, src.typeLabel, src.scope])
+      );
+
+      const sCounts = { todos: searched.length, primaria: 0, literaria: 0, academica: 0, digital: 0 };
+      searched.forEach(s => { if (sCounts[s.type] !== undefined) sCounts[s.type]++; });
+      Object.keys(sCounts).forEach(k => {
+        const el = document.getElementById(`cnt-src-${k}`);
+        if (el) el.textContent = `(${sCounts[k]})`;
+      });
+
+      const filtered = searched.filter(s =>
+        state.sourceType === `todos` || s.type === state.sourceType
+      );
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state"><strong>Nenhuma fonte catalogada corresponde ao filtro.</strong></div></td></tr>`;
+        return 0;
+      }
+
+      tbody.innerHTML = filtered.map(s => `
+        <tr>
+          <td><strong>${highlightMatch(s.title)}</strong></td>
+          <td>${highlightMatch(s.author)}</td>
+          <td><span class="tag">${escapeHtml(s.typeLabel)}</span></td>
+          <td>${highlightMatch(s.scope)}</td>
+        </tr>
+      `).join(``);
+
+      return filtered.length;
+    }
+
+    // =========================================================================
+    // RENDER: BLOCOS TEXTUAIS ESTATICOS COM DESTAQUE DE BUSCA
+    // =========================================================================
+    function filterStaticBlocks() {
+      const blocks = document.querySelectorAll(`.searchable-block`);
+      let count = 0;
+      blocks.forEach(b => {
+        const ok = matchesSearch([b.textContent]);
+        b.style.opacity = ok ? `1` : `0.28`;
+        if (ok) count++;
+      });
+      return count;
+    }
+
+    // =========================================================================
+    // MASTER RENDER & SEARCH STATUS
+    // =========================================================================
+    function renderAll() {
+      const epN = renderEpistemic();
+      const rtN = renderRoute();
+      const tlN = renderTimeline();
+      const poN = renderPoetry();
+      const chN = renderCharacters();
+      const srN = renderSources();
+      filterStaticBlocks();
+
+      const summaryEl = document.getElementById(`search-summary-text`);
+      const badgeEl = document.getElementById(`active-filter-badge`);
+      const q = state.searchQuery.trim();
+
+      const hasSubFilters =
+        state.epStatus !== `todos` ||
+        state.epLens !== `todas` ||
+        state.routeRegion !== `todas` ||
+        state.timelinePhase !== `todas` ||
+        state.poemTheme !== `todos` ||
+        state.charCat !== `todos` ||
+        state.sourceType !== `todos`;
+
+      if (summaryEl) {
+        if (q) {
+          summaryEl.textContent = `Resultados para “${q}” (sem acentos): ${epN} confrontos epistêmicos · ${rtN} localidades · ${tlN} marcos cronológicos · ${poN} versos/cartas · ${chN} personagens · ${srN} fontes.`;
+        } else {
+          summaryEl.textContent = `Acervo integral ativo: ${epN} confrontos · ${rtN} localidades · ${tlN} marcos · ${poN} versos/cartas · ${chN} personagens · ${srN} fontes.`;
+        }
+      }
+
+      if (badgeEl) {
+        if (q || hasSubFilters) {
+          badgeEl.style.display = `inline-flex`;
+          badgeEl.textContent = q ? `Filtro ativo: “${q}”` : `Filtros de categoria ativos`;
+        } else {
+          badgeEl.style.display = `none`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================================
+    function handleGlobalSearch(val) {
+      state.searchQuery = val || ``;
+      renderAll();
+    }
+
+    function clearGlobalSearch() {
+      state.searchQuery = ``;
+      const input = document.getElementById(`global-search`);
+      if (input) input.value = ``;
+      renderAll();
+      if (input) input.focus();
+    }
+
+    function resetAllFilters() {
+      state.searchQuery = ``;
+      state.epStatus = `todos`;
+      state.epLens = `todas`;
+      state.routeRegion = `todas`;
+      state.timelinePhase = `todas`;
+      state.poemTheme = `todos`;
+      state.charCat = `todos`;
+      state.sourceType = `todos`;
+
+      const input = document.getElementById(`global-search`);
+      if (input) input.value = ``;
+
+      syncFilterButtons(`[data-ep-status]`, `epStatus`, `todos`);
+      syncFilterButtons(`[data-ep-lens]`, `epLens`, `todas`);
+      syncFilterButtons(`[data-region]`, `region`, `todas`);
+      syncFilterButtons(`[data-phase]`, `phase`, `todas`);
+      syncFilterButtons(`[data-poem-theme]`, `poemTheme`, `todos`);
+      syncFilterButtons(`[data-char-cat]`, `charCat`, `todos`);
+      syncFilterButtons(`[data-src-type]`, `srcType`, `todos`);
+
+      renderAll();
+    }
+
+    function syncFilterButtons(selector, datasetKey, activeValue) {
+      document.querySelectorAll(selector).forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.dataset[datasetKey] === activeValue);
+      });
+    }
+
+    function setEpistemicStatusFilter(val) {
+      state.epStatus = val;
+      syncFilterButtons(`[data-ep-status]`, `epStatus`, val);
+      renderAll();
+    }
+
+    function setEpistemicLensFilter(val) {
+      state.epLens = val;
+      syncFilterButtons(`[data-ep-lens]`, `epLens`, val);
+      renderAll();
+    }
+
+    function setRouteRegionFilter(val) {
+      state.routeRegion = val;
+      syncFilterButtons(`[data-region]`, `region`, val);
+      renderAll();
+    }
+
+    function setTimelinePhaseFilter(val) {
+      state.timelinePhase = val;
+      syncFilterButtons(`[data-phase]`, `phase`, val);
+      renderAll();
+    }
+
+    function setPoemThemeFilter(val) {
+      state.poemTheme = val;
+      syncFilterButtons(`[data-poem-theme]`, `poemTheme`, val);
+      renderAll();
+    }
+
+    function setCharCategoryFilter(val) {
+      state.charCat = val;
+      syncFilterButtons(`[data-char-cat]`, `charCat`, val);
+      renderAll();
+    }
+
+    function setCharViewMode(mode) {
+      state.charView = mode;
+      const btnC = document.getElementById(`view-cards-btn`);
+      const btnT = document.getElementById(`view-table-btn`);
+      if (btnC) {
+        btnC.classList.toggle(`btn-primary`, mode === `cards`);
+      }
+      if (btnT) {
+        btnT.classList.toggle(`btn-primary`, mode === `table`);
+      }
+      renderCharacters();
+    }
+
+    function setSourceTypeFilter(val) {
+      state.sourceType = val;
+      syncFilterButtons(`[data-src-type]`, `srcType`, val);
+      renderAll();
+    }
+
+    function jumpToFirstResult() {
+      const mark = document.querySelector(`mark.hl`);
+      if (mark) {
+        mark.scrollIntoView({ behavior: `smooth`, block: `center` });
+      } else {
+        const sec = document.getElementById(`personagens`);
+        if (sec) sec.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    // =========================================================================
+    // CHARTS (BROADSHEET PALETTE & RULES)
+    // =========================================================================
+    function initCharts() {
+      if (typeof Chart === `undefined`) return;
+
+      const cs = getComputedStyle(document.documentElement);
+      const col1 = cs.getPropertyValue(`--data-1`).trim() || `#990f3d`;
+      const col2 = cs.getPropertyValue(`--data-2`).trim() || `#0d7680`;
+      const col3 = cs.getPropertyValue(`--data-3`).trim() || `#0f5499`;
+      const colCtx = cs.getPropertyValue(`--data-context`).trim() || `#bfb5a4`;
+      const colGrid = cs.getPropertyValue(`--outline-variant`).trim() || `#cdc3b2`;
+      const colInk = cs.getPropertyValue(`--on-surface`).trim() || `#1a1817`;
+      const colMuted = cs.getPropertyValue(`--on-surface-variant`).trim() || `#4d4845`;
+      const fontLabel = cs.getPropertyValue(`--font-label`).trim() || `sans-serif`;
+
+      const revCanvas = document.getElementById(`chart-revenue`);
+      if (revCanvas) {
+        chartRevenueInstance = new Chart(revCanvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: [`Cia. Matte Larangeira (1924)`, `Orçamento de Mato Grosso (1924)`],
+            datasets: [{
+              label: `Milhares de contos de réis`,
+              data: [30, 5],
+              backgroundColor: [col1, colCtx],
+              borderWidth: 0,
+              borderRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.parsed.y}.000 contos de réis`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                border: { color: colInk, width: 1 },
+                ticks: { color: colInk, font: { family: fontLabel, size: 12, weight: `700` } }
+              },
+              y: {
+                beginAtZero: true,
+                suggestedMax: 35,
+                grid: { color: colGrid },
+                border: { display: false },
+                ticks: {
+                  color: colMuted,
+                  font: { family: fontLabel, size: 12 },
+                  callback: v => `${v} mil`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      const landCanvas = document.getElementById(`chart-land`);
+      if (landCanvas) {
+        chartLandInstance = new Chart(landCanvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: [`Arrendamento inicial (~1891–1916)`, `Área após redução (pós-1916)`],
+            datasets: [{
+              label: `Milhões de hectares`,
+              data: [5.0, 2.0],
+              backgroundColor: [col2, col3],
+              borderWidth: 0,
+              borderRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => ctx.dataIndex === 1 ? `Menos de 2 milhões de hectares` : `Cerca de 5 milhões de hectares`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                border: { color: colInk, width: 1 },
+                ticks: { color: colInk, font: { family: fontLabel, size: 12, weight: `700` } }
+              },
+              y: {
+                beginAtZero: true,
+                suggestedMax: 6,
+                grid: { color: colGrid },
+                border: { display: false },
+                ticks: {
+                  color: colMuted,
+                  font: { family: fontLabel, size: 12 },
+                  callback: v => `${v} mi ha`
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // SCROLL-SPY PARA SUMARIO ATIVO
+    // =========================================================================
+    function initScrollSpy() {
+      const sections = document.querySelectorAll(`.dossier-section`);
+      const tocLinks = document.querySelectorAll(`.toc-link, .mobile-toc a`);
+      if (!sections.length || !(`IntersectionObserver` in window)) return;
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute(`id`);
+            tocLinks.forEach(link => {
+              const href = link.getAttribute(`href`);
+              link.classList.toggle(`is-active`, href === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: `-15% 0px -70% 0px`, threshold: 0.05 });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderAll();
+      initRouteMap();
+      initCharts();
+      initScrollSpy();
+    });
+  </script>
+  <div id="dossie-auth-gate" role="dialog" aria-modal="true" aria-labelledby="dossie-auth-title">
+    <div class="dossie-auth-card">
+      <h1 id="dossie-auth-title">Dossiê Unificado</h1>
+      <p>Acesso restrito para pesquisa. Entre com suas credenciais de administrador.</p>
+      <form id="dossie-auth-form">
+        <div class="dossie-auth-field">
+          <label for="dossie-email">E-mail</label>
+          <input id="dossie-email" type="email" required autocomplete="email" placeholder="seu@email.com" />
+        </div>
+        <div class="dossie-auth-field">
+          <label for="dossie-password">Senha</label>
+          <input id="dossie-password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button id="dossie-submit" class="dossie-auth-btn" type="submit">Entrar</button>
+        <div id="dossie-auth-error" class="dossie-auth-error" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+  <button id="dossie-logout-btn" type="button" title="Encerrar sessão">Sair</button>
+  <script>
+    (function () {
+      document.body.classList.add('dossie-locked');
+
+      const SUPABASE_URL = 'https://hdntegflksofsbksrwlo.supabase.co';
+      const SUPABASE_ANON_KEY =
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhkbnRlZ2Zsa3NvZnNia3Nyd2xvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI0NzkzMjEsImV4cCI6MjA4ODA1NTMyMX0.mN71wANSbJ_ycfqsa0QQeS1_Zb2lxCyOrj--c_yCuyg';
+
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const form = document.getElementById('dossie-auth-form');
+      const emailInput = document.getElementById('dossie-email');
+      const passwordInput = document.getElementById('dossie-password');
+      const submitBtn = document.getElementById('dossie-submit');
+      const errorBox = document.getElementById('dossie-auth-error');
+      const logoutBtn = document.getElementById('dossie-logout-btn');
+
+      function setUnlocked(unlocked) {
+        if (unlocked) {
+          document.body.classList.remove('dossie-locked');
+          setTimeout(() => {
+            window.dispatchEvent(new Event('resize'));
+          }, 120);
+        } else {
+          document.body.classList.add('dossie-locked');
+        }
+      }
+
+      sb.auth.getSession().then(({ data }) => {
+        setUnlocked(Boolean(data && data.session));
+      });
+
+      sb.auth.onAuthStateChange((_event, session) => {
+        setUnlocked(Boolean(session));
+      });
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errorBox.textContent = '';
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Verificando...';
+
+          try {
+            const { error } = await sb.auth.signInWithPassword({
+              email: emailInput.value.trim(),
+              password: passwordInput.value,
+            });
+            if (error) {
+              errorBox.textContent = 'E-mail ou senha inválidos.';
+            }
+          } catch (_) {
+            errorBox.textContent = 'Erro ao conectar com a autenticação.';
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Entrar';
+          }
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          await sb.auth.signOut();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
