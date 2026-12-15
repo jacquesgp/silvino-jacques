@@ -1,0 +1,331 @@
+:root {
+  --color-paper: #f0ead6;
+  --color-paper-light: #f8f4e8;
+  --color-blood: #5c1b1b;
+  --color-wine: #4a0e0e;
+  --color-gold: #c5a059;
+  --color-ink: #1a1a1a;
+  --color-muted: #5b5247;
+  --color-border: rgba(92, 27, 27, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: 'Lora', Georgia, serif;
+  line-height: 1.5;
+}
+
+body {
+  background-image: radial-gradient(circle at top right, rgba(197, 160, 89, 0.14), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(92, 27, 27, 0.08), transparent 50%);
+}
+
+.lp-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+}
+
+.lp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.lp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-blood);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.lp-back:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.lp-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+  background: rgba(197, 160, 89, 0.25);
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.lp-header {
+  margin-bottom: 18px;
+}
+
+.lp-decimas {
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-blood);
+  margin: 0 0 6px;
+}
+
+.lp-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1.22;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.lp-player-card {
+  background: linear-gradient(160deg, #3b0d0d 0%, #5c1b1b 100%);
+  color: #f8f4e8;
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 14px 32px rgba(59, 13, 13, 0.24);
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  margin-bottom: 18px;
+}
+
+.lp-now-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin: 0 0 4px;
+}
+
+.lp-now-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+  min-height: 1.5em;
+}
+
+.lp-progress-wrap {
+  margin-bottom: 14px;
+}
+
+.lp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(248, 244, 232, 0.25);
+  outline: none;
+  cursor: pointer;
+}
+
+.lp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+.lp-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+.lp-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(248, 244, 232, 0.8);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lp-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lp-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8f4e8;
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.lp-btn:active {
+  transform: scale(0.95);
+}
+
+.lp-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.lp-btn-play {
+  width: 58px;
+  height: 58px;
+  background: var(--color-gold);
+  color: #240808;
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.lp-speed {
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--color-gold);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 56px;
+}
+
+.lp-playlist-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-blood);
+  margin: 0 0 10px;
+}
+
+.lp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lp-track {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.lp-track.is-active {
+  border-color: var(--color-blood);
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(92, 27, 27, 0.1);
+}
+
+.lp-track-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(92, 27, 27, 0.1);
+  color: var(--color-blood);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lp-track.is-active .lp-track-num {
+  background: var(--color-blood);
+  color: #f8f4e8;
+}
+
+.lp-track-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+.lp-track-state {
+  font-size: 0.8rem;
+  color: var(--color-blood);
+  font-weight: 700;
+}
+
+.lp-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.lp-nav a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-blood);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.lp-nav a.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.lp-status {
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  text-align: center;
+}
