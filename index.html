@@ -3331,8 +3331,14 @@ Hoje vivo separado.`
           .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
           .toLowerCase().replace(/[^a-z0-9.\-_]/g, '-');
         const path = `radio-fronteira/${cleanName}`;
-        statusEl.textContent = 'Enviando MP3 para o Storage...';
+        statusEl.textContent = 'Verificando sessão...';
         try {
+          const { data: sessionData } = await supabaseClient.auth.getSession();
+          if (!sessionData || !sessionData.session) {
+            statusEl.textContent = 'Sessão expirada ou não autenticada. Faça login novamente como administrador.';
+            return;
+          }
+          statusEl.textContent = 'Enviando MP3 para o Storage...';
           const { error } = await supabaseClient.storage
             .from('audios-livro')
             .upload(path, file, { upsert: true, contentType: 'audio/mpeg' });
