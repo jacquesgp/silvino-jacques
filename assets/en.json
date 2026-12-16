@@ -2,15 +2,15 @@
   "nav": {
     "inicio": "Home",
     "biografia": "Biography",
-    "preserve": "Audios & Voices",
+    "timeline": "Trajectory",
     "conexoes": "Connections",
-    "documentos": "Documents Room",
-    "timeline": "Timeline",
-    "mapa": "Pathways",
-    "midia": "Multimedia Archive",
-    "mitos": "Legend vs History",
-    "genealogia": "Family Tree",
-    "admin": "Research"
+    "documentos": "Documents",
+    "mapa": "Paths",
+    "vozes": "Radio",
+    "galeria": "Photos",
+    "academia": "Academy",
+    "genealogia": "Genealogy",
+    "mural": "Guestbook"
   },
   "hero": {
     "title_logo": "SILVINO ARCHIVE",

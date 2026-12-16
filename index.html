@@ -236,58 +236,95 @@
             opacity: 1;
             visibility: visible;
         }
+
+        section[id] {
+            scroll-margin-top: 96px;
+        }
+
+        .editorial-nav-link {
+            position: relative;
+            color: #F4ECD8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            padding: 6px 2px;
+            transition: color 0.2s ease;
+        }
+        .editorial-nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background-color: #C5A059;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.2s ease;
+        }
+        .editorial-nav-link:hover,
+        .editorial-nav-link.is-active {
+            color: #C5A059;
+        }
+        .editorial-nav-link:hover::after,
+        .editorial-nav-link.is-active::after {
+            transform: scaleX(1);
+        }
     </style>
 </head>
 <body class="selection:bg-[#0038A8] selection:text-white overflow-x-hidden">
 
     <header class="fixed top-0 left-0 w-full z-[100] bg-[#4A0E0E] shadow-xl border-b border-[#C5A059]/20">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center h-[90px] md:h-[110px]">
-            <a href="#home" class="flex flex-col no-underline text-[#F4ECD8] hover:opacity-90 transition-opacity">
-                <span data-i18n="hero.title_logo" class="font-monument text-[10px] md:text-sm tracking-[0.2em] uppercase leading-tight">ARQUIVO SILVINO</span>
-                <span class="font-display text-2xl md:text-4xl font-black tracking-widest uppercase leading-none mt-1">JACQUES</span>
+        <div class="container mx-auto px-4 lg:px-6 flex justify-between items-center h-[76px] lg:h-[88px] gap-4">
+            <a href="#home" class="flex flex-col no-underline text-[#F4ECD8] hover:opacity-90 transition-opacity shrink-0">
+                <span data-i18n="hero.title_logo" class="font-monument text-[9px] lg:text-[11px] tracking-[0.2em] uppercase leading-tight">ARQUIVO SILVINO</span>
+                <span class="font-display text-xl lg:text-2xl font-black tracking-widest uppercase leading-none mt-0.5">JACQUES</span>
             </a>
             
-            <nav class="hidden xl:flex gap-2 items-center">
-                <a href="#biografia" data-i18n="nav.biografia" class="bg-[#0038A8] text-white px-3 py-2 text-[10px] font-black tracking-widest hover:brightness-110 transition-all rounded-sm font-display nav-link-special">BIOGRAFIA</a>
-                <a href="#timeline" data-i18n="nav.timeline" class="bg-[#0038A8] text-white px-3 py-2 text-[10px] font-black tracking-widest hover:brightness-110 transition-all rounded-sm font-display nav-link-special">LINHA DO TEMPO</a>
-                <a href="#documentos" data-i18n="nav.documentos" class="bg-[#5C1B1B] text-white px-3 py-2 text-[10px] font-black tracking-widest hover:brightness-110 transition-all rounded-sm font-display nav-link-special">DOCUMENTOS</a>
-                <a href="#mitos" data-i18n="nav.mitos" class="bg-[#0038A8] text-white px-3 py-2 text-[10px] font-black tracking-widest hover:brightness-110 transition-all rounded-sm font-display nav-link-special">MITOS</a>
-                <a href="#mapa" data-i18n="nav.mapa" class="bg-[#0038A8] text-white px-3 py-2 text-[10px] font-black tracking-widest hover:brightness-110 transition-all rounded-sm font-display nav-link-special">MAPA</a>
-                <a href="#galeria" data-i18n="nav.midia" class="bg-[#0038A8] text-white px-3 py-2 text-[10px] font-black tracking-widest hover:brightness-110 transition-all rounded-sm font-display nav-link-special">GALERIA</a>
+            <nav class="hidden lg:flex items-center justify-center gap-3 xl:gap-5 flex-1 min-w-0" aria-label="Navegação principal">
+                <a href="#biografia" data-i18n="nav.biografia" class="font-display editorial-nav-link">Biografia</a>
+                <a href="#timeline" data-i18n="nav.timeline" class="font-display editorial-nav-link">Trajetória</a>
+                <a href="#conexoes" data-i18n="nav.conexoes" class="font-display editorial-nav-link">Conexões</a>
+                <a href="#documentos" data-i18n="nav.documentos" class="font-display editorial-nav-link">Documentos</a>
+                <a href="#mapa" data-i18n="nav.mapa" class="font-display editorial-nav-link">Caminhos</a>
+                <a href="#vozes" data-i18n="nav.vozes" class="font-display editorial-nav-link">Rádio</a>
+                <a href="#galeria" data-i18n="nav.galeria" class="font-display editorial-nav-link">Fotos</a>
+                <a href="#academia" data-i18n="nav.academia" class="font-display editorial-nav-link">Academia</a>
+                <a href="#genealogia" data-i18n="nav.genealogia" class="font-display editorial-nav-link">Genealogia</a>
+                <a href="#preserve" data-i18n="nav.mural" class="font-display editorial-nav-link">Mural</a>
             </nav>
             
-            <!-- Language Switcher -->
-            <div class="hidden xl:flex items-center gap-1.5 ml-4 border-l border-white/20 pl-4">
-                <button onclick="setLanguage('pt')" class="lang-btn px-2 py-1 text-[10px] font-black tracking-wider rounded bg-[#C5A059] text-black">PT</button>
-                <button onclick="setLanguage('en')" class="lang-btn px-2 py-1 text-[10px] font-black tracking-wider rounded hover:bg-white/10 text-white">EN</button>
-                <button onclick="setLanguage('es')" class="lang-btn px-2 py-1 text-[10px] font-black tracking-wider rounded hover:bg-white/10 text-white">ES</button>
-            </div>
+            <!-- Language Switcher (Desktop & Mobile) -->
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1 lg:border-l lg:border-white/20 lg:pl-3">
+                    <button onclick="setLanguage('pt')" class="lang-btn px-2 py-1 text-[10px] font-black tracking-wider rounded bg-[#C5A059] text-black">PT</button>
+                    <button onclick="setLanguage('en')" class="lang-btn px-2 py-1 text-[10px] font-black tracking-wider rounded hover:bg-white/10 text-white">EN</button>
+                    <button onclick="setLanguage('es')" class="lang-btn px-2 py-1 text-[10px] font-black tracking-wider rounded hover:bg-white/10 text-white">ES</button>
+                </div>
 
-            <button id="mobile-menu-btn" class="xl:hidden text-[#F4ECD8] focus:outline-none" onclick="toggleMobileMenu()">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-            </button>
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden text-[#F4ECD8] focus:outline-none p-1.5" onclick="toggleMobileMenu()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-[#4A0E0E] z-[90] flex flex-col justify-center items-center gap-6 closed xl:hidden overflow-y-auto py-10 pt-[120px]">
-        <a href="#biografia" onclick="toggleMobileMenu()" data-i18n="nav.biografia" class="text-[#F4ECD8] text-xl font-black tracking-widest font-display">BIOGRAFIA</a>
-        <a href="#timeline" onclick="toggleMobileMenu()" data-i18n="nav.timeline" class="text-[#F4ECD8] text-xl font-black tracking-widest font-display">LINHA DO TEMPO</a>
-        <a href="#documentos" onclick="toggleMobileMenu()" data-i18n="nav.documentos" class="text-[#C5A059] text-xl font-black tracking-widest font-display">DOCUMENTOS</a>
-        <a href="#vozes" onclick="toggleMobileMenu()" data-i18n="nav.preserve" class="text-[#F4ECD8] text-xl font-black tracking-widest font-display">ÁUDIOS & VOZES</a>
-        <a href="#mitos" onclick="toggleMobileMenu()" data-i18n="nav.mitos" class="text-[#F4ECD8] text-xl font-black tracking-widest font-display">MITOS vs FATOS</a>
-        <a href="#mapa" onclick="toggleMobileMenu()" data-i18n="nav.mapa" class="text-[#F4ECD8] text-xl font-black tracking-widest font-display">MAPA</a>
-        <a href="#galeria" onclick="toggleMobileMenu()" data-i18n="nav.midia" class="text-[#F4ECD8] text-xl font-black tracking-widest font-display">GALERIA</a>
-        <a href="#academia" onclick="toggleMobileMenu()" data-i18n="nav.admin" class="text-[#F4ECD8] text-xl font-black tracking-widest font-display">PESQUISA</a>
-        <a href="#genealogia" onclick="toggleMobileMenu()" data-i18n="nav.genealogia" class="text-[#F4ECD8] text-xl font-black tracking-widest font-display">GENEALOGIA</a>
-        
-        <div class="flex items-center gap-3 mt-4 text-sm font-black tracking-wider border-t border-white/10 pt-4 w-1/2 justify-center">
-            <button onclick="setLanguage('pt')" class="lang-btn px-3 py-1.5 rounded bg-[#C5A059] text-black">PT</button>
-            <button onclick="setLanguage('en')" class="lang-btn px-3 py-1.5 rounded hover:bg-white/10 text-white">EN</button>
-            <button onclick="setLanguage('es')" class="lang-btn px-3 py-1.5 rounded hover:bg-white/10 text-white">ES</button>
-        </div>
-        <button onclick="toggleMobileMenu()" class="mt-8 text-white/50 text-sm uppercase tracking-widest">Fechar</button>
+    <div id="mobile-menu" class="fixed inset-0 bg-[#4A0E0E] z-[90] flex flex-col justify-start items-center gap-1 closed lg:hidden overflow-y-auto pt-[92px] pb-10 px-6">
+        <a href="#biografia" onclick="toggleMobileMenu()" data-i18n="nav.biografia" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Biografia</a>
+        <a href="#timeline" onclick="toggleMobileMenu()" data-i18n="nav.timeline" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Trajetória</a>
+        <a href="#conexoes" onclick="toggleMobileMenu()" data-i18n="nav.conexoes" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Conexões</a>
+        <a href="#documentos" onclick="toggleMobileMenu()" data-i18n="nav.documentos" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Documentos</a>
+        <a href="#mapa" onclick="toggleMobileMenu()" data-i18n="nav.mapa" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Caminhos</a>
+        <a href="#vozes" onclick="toggleMobileMenu()" data-i18n="nav.vozes" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Rádio</a>
+        <a href="#galeria" onclick="toggleMobileMenu()" data-i18n="nav.galeria" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Fotos</a>
+        <a href="#academia" onclick="toggleMobileMenu()" data-i18n="nav.academia" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Academia</a>
+        <a href="#genealogia" onclick="toggleMobileMenu()" data-i18n="nav.genealogia" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display border-b border-white/10">Genealogia</a>
+        <a href="#preserve" onclick="toggleMobileMenu()" data-i18n="nav.mural" class="w-full max-w-xs text-center min-h-[44px] flex items-center justify-center text-[#F4ECD8] hover:text-[#C5A059] text-base font-black tracking-widest uppercase font-display">Mural</a>
+        <button onclick="toggleMobileMenu()" class="mt-6 text-white/60 hover:text-white text-xs uppercase tracking-widest min-h-[44px] px-6">Fechar</button>
     </div>
 
     <section id="home" class="relative min-h-screen w-full flex items-center overflow-hidden bg-black reveal-section -mt-[100px] pt-[200px] pb-16">
@@ -3352,6 +3389,25 @@ Hoje vivo separado.`
       document.addEventListener('DOMContentLoaded', window.loadVozesAudios);
     } else {
       window.loadVozesAudios();
+    }
+
+    // ScrollSpy para o cabeçalho editorial
+    const spySections = ['biografia', 'timeline', 'conexoes', 'documentos', 'mapa', 'vozes', 'galeria', 'academia', 'genealogia', 'preserve']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    const spyLinks = document.querySelectorAll('.editorial-nav-link');
+    if (spySections.length && 'IntersectionObserver' in window) {
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            spyLinks.forEach(link => {
+              link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+      spySections.forEach(sec => spyObserver.observe(sec));
     }
   })();
 </script>

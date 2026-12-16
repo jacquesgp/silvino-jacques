@@ -2,15 +2,15 @@
   "nav": {
     "inicio": "Inicio",
     "biografia": "Biografía",
-    "preserve": "Audios & Voces",
-    "conexoes": "Conexiones",
-    "documentos": "Sala de Documentos",
     "timeline": "Trayectoria",
+    "conexoes": "Conexiones",
+    "documentos": "Documentos",
     "mapa": "Caminos",
-    "midia": "Acervo Multimedia",
-    "mitos": "La Leyenda vs La Historia",
-    "genealogia": "Árbol Genealógico",
-    "admin": "Investigación"
+    "vozes": "Radio",
+    "galeria": "Fotos",
+    "academia": "Academia",
+    "genealogia": "Genealogía",
+    "mural": "Mural"
   },
   "hero": {
     "title_logo": "ARCHIVO SILVINO",
