@@ -388,25 +388,14 @@
                 <div class="audio-player-container p-8 rounded-lg reveal-item">
                     <div class="flex items-center justify-between mb-6 border-b border-[#C5A059]/30 pb-4">
                         <div data-i18n="vozes.radio" class="text-[#C5A059] font-black tracking-widest text-xs uppercase">Rádio Fronteira</div>
-                        <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_red]"></div>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="openVozesModal()" class="admin-only hidden bg-[#5C1B1B] text-[#F4ECD8] border border-[#C5A059]/60 px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider hover:bg-[#4A0E0E] transition-colors">+ Adicionar Áudio</button>
+                            <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_red]"></div>
+                        </div>
                     </div>
                     
-                    <div class="space-y-6">
-                        <div id="track-decimas" class="group cursor-pointer" onclick="playAudio('audio/decimas-silvino.mp3', 'track-decimas')">
-                            <h4 id="track-decimas-icon" data-i18n="vozes.track1" class="font-display text-xl text-white group-hover:text-[#C5A059] transition-colors">▶ "Décimas de Silvino" (Declamação)</h4>
-                            <p data-i18n="vozes.track1_sub" class="text-xs text-gray-500 uppercase tracking-widest mt-1 ml-6">Voz: Gerson Jacques</p>
-                            <div class="w-full bg-gray-700 h-1 mt-3 rounded-full overflow-hidden">
-                                <div class="bg-[#C5A059] w-[45%] h-full"></div>
-                            </div>
-                        </div>
-                        <div class="group cursor-pointer" onclick="alert('Este áudio está em produção e será adicionado em breve!')">
-                            <h4 data-i18n="vozes.track2" class="font-display text-xl text-white/60 group-hover:text-[#C5A059] transition-colors">▶ Relato Popular: O Corpo Fechado</h4>
-                            <p data-i18n="vozes.track2_sub" class="text-xs text-gray-500 uppercase tracking-widest mt-1 ml-6">Entrevista Oral (1992)</p>
-                        </div>
-                        <div class="group cursor-pointer" onclick="alert('Este áudio está em produção e será adicionado em breve!')">
-                            <h4 data-i18n="vozes.track3" class="font-display text-xl text-white/60 group-hover:text-[#C5A059] transition-colors">▶ Canção: O Último Gaudério</h4>
-                            <p data-i18n="vozes.track3_sub" class="text-xs text-gray-500 uppercase tracking-widest mt-1 ml-6">Música Regional</p>
-                        </div>
+                    <div id="vozes-track-list" class="space-y-6">
+                        <div class="text-sm text-gray-400">Carregando faixas da Rádio Fronteira...</div>
                     </div>
 
                     <div class="mt-8 flex justify-center gap-6">
@@ -3088,5 +3077,283 @@ Hoje vivo separado.`
 <a href="/dossie/" target="_blank" rel="noopener noreferrer" class="admin-only hidden fixed bottom-4 left-4 z-50 bg-[#5C1B1B] text-[#F4ECD8] border border-[#C5A059] px-3 py-1.5 rounded-full text-xs font-bold shadow-lg hover:bg-[#4A0E0E] transition-colors">
   Dossiê de Pesquisa ↗
 </a>
+
+<!-- Modal Admin: Vozes & Ecos (Rádio Fronteira) -->
+<div id="vozes-admin-modal" class="fixed inset-0 z-[100] hidden bg-black/75 flex items-center justify-center p-4">
+  <div class="bg-[#F4ECD8] text-[#1A1A1A] border-2 border-[#5C1B1B] rounded-lg max-w-md w-full p-6 shadow-2xl">
+    <div class="flex items-center justify-between mb-4 border-b border-[#5C1B1B]/20 pb-3">
+      <h3 id="vozes-modal-title" class="font-display text-xl font-bold text-[#5C1B1B]">Adicionar Áudio — Rádio Fronteira</h3>
+      <button type="button" onclick="closeVozesModal()" class="text-gray-600 hover:text-black font-bold text-lg">✕</button>
+    </div>
+    <form id="vozes-admin-form" class="space-y-4">
+      <input type="hidden" id="vozes-edit-id" value="" />
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider mb-1" for="vozes-titulo">Título</label>
+        <input id="vozes-titulo" type="text" required class="w-full px-3 py-2 bg-white border border-gray-400 rounded text-sm" placeholder='Ex.: "Décimas de Silvino"' />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider mb-1" for="vozes-subtitulo">Subtítulo</label>
+        <input id="vozes-subtitulo" type="text" class="w-full px-3 py-2 bg-white border border-gray-400 rounded text-sm" placeholder="Ex.: CANÇÃO ORIGINAL" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1" for="vozes-ordem">Ordem</label>
+          <input id="vozes-ordem" type="number" min="1" value="1" required class="w-full px-3 py-2 bg-white border border-gray-400 rounded text-sm" />
+        </div>
+        <div class="flex items-end pb-2">
+          <label class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider cursor-pointer">
+            <input id="vozes-ativo" type="checkbox" checked class="w-4 h-4" />
+            Ativo no player
+          </label>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider mb-1" for="vozes-file">Upload de arquivo .mp3 (opcional se já tiver URL)</label>
+        <input id="vozes-file" type="file" accept=".mp3,audio/mpeg" class="w-full text-xs" />
+        <p id="vozes-upload-status" class="text-xs text-[#5C1B1B] mt-1"></p>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider mb-1" for="vozes-url">URL do MP3</label>
+        <input id="vozes-url" type="url" required class="w-full px-3 py-2 bg-white border border-gray-400 rounded text-xs" placeholder="https://..." />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeVozesModal()" class="px-4 py-2 border border-gray-400 rounded text-xs font-bold uppercase">Cancelar</button>
+        <button type="submit" id="vozes-save-btn" class="px-4 py-2 bg-[#5C1B1B] text-white rounded text-xs font-bold uppercase hover:bg-black">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    let vozesTracks = [];
+    let currentVozesIdx = 0;
+    const vozesAudio = new Audio();
+    vozesAudio.preload = 'metadata';
+
+    function escapeVozes(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateMainPlayIcon() {
+      const icon = document.getElementById('main-play-icon');
+      if (!icon) return;
+      icon.innerHTML = vozesAudio.paused
+        ? '<path d="M8 5v14l11-7z"/>'
+        : '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+    }
+
+    function renderVozesTracks() {
+      const list = document.getElementById('vozes-track-list');
+      if (!list) return;
+      if (!vozesTracks.length) {
+        list.innerHTML = '<div class="text-sm text-gray-400">Nenhuma faixa ativa no momento.</div>';
+        return;
+      }
+
+      list.innerHTML = vozesTracks.map((t, idx) => {
+        const isCurrent = idx === currentVozesIdx;
+        const isPlaying = isCurrent && !vozesAudio.paused;
+        const titleColor = isCurrent ? 'text-white' : 'text-white/70';
+        const iconChar = isPlaying ? '⏸' : '▶';
+        const progress = isCurrent && vozesAudio.duration > 0
+          ? Math.min(100, Math.round((vozesAudio.currentTime / vozesAudio.duration) * 100))
+          : 0;
+
+        return `
+          <div class="group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="cursor-pointer flex-1" onclick="playVozesTrack(${idx})">
+                <h4 class="font-display text-xl ${titleColor} group-hover:text-[#C5A059] transition-colors">${iconChar} ${escapeVozes(t.titulo)}</h4>
+                <p class="text-xs text-gray-400 uppercase tracking-widest mt-1 ml-6">${escapeVozes(t.subtitulo || '')}</p>
+              </div>
+              <div class="admin-only hidden flex items-center gap-1.5 shrink-0 pt-1">
+                <button type="button" onclick="openVozesModal('${t.id}')" class="text-[10px] uppercase font-bold px-2 py-0.5 rounded border border-[#C5A059]/50 text-[#C5A059] hover:bg-[#C5A059] hover:text-black">Editar</button>
+                <button type="button" onclick="deleteVozesTrack('${t.id}')" class="text-[10px] uppercase font-bold px-2 py-0.5 rounded border border-red-400/50 text-red-300 hover:bg-red-600 hover:text-white">Excluir</button>
+              </div>
+            </div>
+            ${isCurrent ? `<div class="w-full bg-gray-700 h-1 mt-3 rounded-full overflow-hidden"><div id="vozes-progress-bar" class="bg-[#C5A059] h-full transition-all" style="width:${progress}%"></div></div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      if (typeof checkAdminUI === 'function') checkAdminUI();
+    }
+
+    window.loadVozesAudios = async function () {
+      try {
+        const { data, error } = await supabaseClient
+          .from('vozes_ecos_audios')
+          .select('*')
+          .eq('ativo', true)
+          .order('ordem', { ascending: true });
+        if (error) throw error;
+        vozesTracks = data || [];
+        renderVozesTracks();
+      } catch (err) {
+        const list = document.getElementById('vozes-track-list');
+        if (list) list.innerHTML = '<div class="text-sm text-red-300">Erro ao carregar faixas.</div>';
+      }
+    };
+
+    window.playVozesTrack = function (idx) {
+      const track = vozesTracks[idx];
+      if (!track) return;
+      if (currentVozesIdx === idx && vozesAudio.src) {
+        if (vozesAudio.paused) vozesAudio.play().catch(() => {});
+        else vozesAudio.pause();
+      } else {
+        currentVozesIdx = idx;
+        vozesAudio.src = track.url_mp3;
+        vozesAudio.play().catch(() => {});
+      }
+      renderVozesTracks();
+      updateMainPlayIcon();
+    };
+
+    window.toggleMainPlayer = function () {
+      if (!vozesTracks.length) return;
+      if (!vozesAudio.src) {
+        window.playVozesTrack(0);
+      } else if (vozesAudio.paused) {
+        vozesAudio.play().catch(() => {});
+      } else {
+        vozesAudio.pause();
+      }
+    };
+
+    vozesAudio.addEventListener('play', () => { renderVozesTracks(); updateMainPlayIcon(); });
+    vozesAudio.addEventListener('pause', () => { renderVozesTracks(); updateMainPlayIcon(); });
+    vozesAudio.addEventListener('timeupdate', () => {
+      const bar = document.getElementById('vozes-progress-bar');
+      if (bar && vozesAudio.duration > 0) {
+        bar.style.width = `${Math.min(100, (vozesAudio.currentTime / vozesAudio.duration) * 100)}%`;
+      }
+    });
+    vozesAudio.addEventListener('ended', () => {
+      if (currentVozesIdx < vozesTracks.length - 1) {
+        window.playVozesTrack(currentVozesIdx + 1);
+      } else {
+        updateMainPlayIcon();
+      }
+    });
+
+    window.openVozesModal = function (trackId) {
+      const modal = document.getElementById('vozes-admin-modal');
+      const titleEl = document.getElementById('vozes-modal-title');
+      const idEl = document.getElementById('vozes-edit-id');
+      const tituloEl = document.getElementById('vozes-titulo');
+      const subEl = document.getElementById('vozes-subtitulo');
+      const ordemEl = document.getElementById('vozes-ordem');
+      const ativoEl = document.getElementById('vozes-ativo');
+      const urlEl = document.getElementById('vozes-url');
+      const fileEl = document.getElementById('vozes-file');
+      const statusEl = document.getElementById('vozes-upload-status');
+
+      if (fileEl) fileEl.value = '';
+      if (statusEl) statusEl.textContent = '';
+
+      if (trackId) {
+        const t = vozesTracks.find(x => x.id === trackId);
+        if (!t) return;
+        titleEl.textContent = 'Editar Áudio — Rádio Fronteira';
+        idEl.value = t.id;
+        tituloEl.value = t.titulo || '';
+        subEl.value = t.subtitulo || '';
+        ordemEl.value = t.ordem || 1;
+        ativoEl.checked = t.ativo !== false;
+        urlEl.value = t.url_mp3 || '';
+      } else {
+        titleEl.textContent = 'Adicionar Áudio — Rádio Fronteira';
+        idEl.value = '';
+        tituloEl.value = '';
+        subEl.value = '';
+        ordemEl.value = vozesTracks.length + 1;
+        ativoEl.checked = true;
+        urlEl.value = '';
+      }
+      modal.classList.remove('hidden');
+    };
+
+    window.closeVozesModal = function () {
+      document.getElementById('vozes-admin-modal').classList.add('hidden');
+    };
+
+    const fileInput = document.getElementById('vozes-file');
+    if (fileInput) {
+      fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const statusEl = document.getElementById('vozes-upload-status');
+        const urlEl = document.getElementById('vozes-url');
+        const cleanName = file.name
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase().replace(/[^a-z0-9.\-_]/g, '-');
+        const path = `radio-fronteira/${cleanName}`;
+        statusEl.textContent = 'Enviando MP3 para o Storage...';
+        try {
+          const { error } = await supabaseClient.storage
+            .from('audios-livro')
+            .upload(path, file, { upsert: true, contentType: 'audio/mpeg' });
+          if (error) throw error;
+          const { data } = supabaseClient.storage.from('audios-livro').getPublicUrl(path);
+          urlEl.value = data.publicUrl;
+          statusEl.textContent = 'Upload concluído!';
+        } catch (err) {
+          statusEl.textContent = 'Erro no upload: ' + (err.message || err);
+        }
+      });
+    }
+
+    const form = document.getElementById('vozes-admin-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('vozes-edit-id').value;
+        const payload = {
+          titulo: document.getElementById('vozes-titulo').value.trim(),
+          subtitulo: document.getElementById('vozes-subtitulo').value.trim(),
+          ordem: parseInt(document.getElementById('vozes-ordem').value, 10) || 1,
+          ativo: document.getElementById('vozes-ativo').checked,
+          url_mp3: document.getElementById('vozes-url').value.trim()
+        };
+        try {
+          if (id) {
+            const { error } = await supabaseClient.from('vozes_ecos_audios').update(payload).eq('id', id);
+            if (error) throw error;
+          } else {
+            const { error } = await supabaseClient.from('vozes_ecos_audios').insert([payload]);
+            if (error) throw error;
+          }
+          window.closeVozesModal();
+          await window.loadVozesAudios();
+        } catch (err) {
+          alert('Erro ao salvar áudio: ' + (err.message || err));
+        }
+      });
+    }
+
+    window.deleteVozesTrack = async function (trackId) {
+      if (!confirm('Deseja excluir esta faixa da Rádio Fronteira?')) return;
+      try {
+        const { error } = await supabaseClient.from('vozes_ecos_audios').delete().eq('id', trackId);
+        if (error) throw error;
+        await window.loadVozesAudios();
+      } catch (err) {
+        alert('Erro ao excluir: ' + (err.message || err));
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', window.loadVozesAudios);
+    } else {
+      window.loadVozesAudios();
+    }
+  })();
+</script>
 </body>
 </html>
