@@ -2776,14 +2776,17 @@
     }
 
     // =========================================================================
-    // BOOTSTRAP
+    // BOOTSTRAP (chamado apenas após login confirmado e desbloqueio do DOM)
     // =========================================================================
-    document.addEventListener(`DOMContentLoaded`, () => {
+    let dossieInitialized = false;
+    window.initDossieApp = function () {
+      if (dossieInitialized) return;
+      dossieInitialized = true;
       renderAll();
       initRouteMap();
       initCharts();
       initScrollSpy();
-    });
+    };
   </script>
   <div id="dossie-auth-gate" role="dialog" aria-modal="true" aria-labelledby="dossie-auth-title">
     <div class="dossie-auth-card">
@@ -2823,9 +2826,14 @@
       function setUnlocked(unlocked) {
         if (unlocked) {
           document.body.classList.remove('dossie-locked');
-          setTimeout(() => {
-            window.dispatchEvent(new Event('resize'));
-          }, 120);
+          requestAnimationFrame(() => {
+            if (typeof window.initDossieApp === 'function') {
+              window.initDossieApp();
+            }
+            setTimeout(() => {
+              window.dispatchEvent(new Event('resize'));
+            }, 150);
+          });
         } else {
           document.body.classList.add('dossie-locked');
         }
