@@ -81,7 +81,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 0px;
     }
     .book-cover-img {
       flex: 0 1 640px;
@@ -90,10 +90,16 @@
       height: auto;
       object-fit: contain;
       display: block;
+      margin-left: auto;
+      margin-right: 0;
       filter: drop-shadow(0 24px 36px rgba(26, 26, 26, 0.25));
     }
     .book-info {
       flex: 0 1 420px;
+      margin-left: -40px;
+      position: relative;
+      z-index: 2;
+      text-align: left;
     }
     .livro-callout {
       font-family: 'Playfair Display', Georgia, serif;
@@ -396,7 +402,7 @@
       .book-hero-row {
         flex-direction: column;
         text-align: center;
-        gap: 14px;
+        gap: 12px;
       }
       .book-cover-img {
         flex: none;
@@ -407,6 +413,8 @@
       .book-info {
         flex: none;
         width: 100%;
+        margin-left: 0;
+        text-align: center;
       }
       .archive-grid {
         grid-template-columns: 1fr;
