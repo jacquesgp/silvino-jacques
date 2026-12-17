@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal oficial de mídias, redes sociais, Rádio da Fronteira e contato do Arquivo Silvino Jacques." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.silvinojacques.com.br/conexoes/" />
+  <meta property="og:title" content="Silvino Jacques • O Mito da Fronteira | Mídias e Conexões" />
+  <meta property="og:description" content="Acesse as redes oficiais, a Rádio da Fronteira e o acervo digital de Silvino Jacques." />
+  <meta property="og:image" content="https://hdntegflksofsbksrwlo.supabase.co/storage/v1/object/public/acervo/silvino-1200-600-whatsapp2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="600" />
+  <title>Silvino Jacques • O Mito da Fronteira | Conexões</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F4ECD8;
+      --wine: #4A0E0E;
+      --blood: #5C1B1B;
+      --gold: #C5A059;
+      --ink: #1A1A1A;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+    }
+    body {
+      background-image:
+        radial-gradient(circle at top right, rgba(197, 160, 89, 0.16), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(92, 27, 27, 0.08), transparent 50%);
+    }
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--blood);
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(92, 27, 27, 0.28);
+      background: rgba(255, 255, 255, 0.5);
+      transition: background 0.15s ease;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.85); }
+    .profile-card {
+      background: var(--wine);
+      color: #F4ECD8;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      box-shadow: 0 18px 40px rgba(74, 14, 14, 0.22);
+      margin-bottom: 22px;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      border-bottom: 2px solid var(--gold);
+    }
+    .profile-body {
+      padding: 20px 20px 22px;
+      text-align: center;
+    }
+    .kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 6px;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.18;
+      margin: 0 0 10px;
+      color: #fff;
+    }
+    .bio {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: rgba(244, 236, 216, 0.9);
+      margin: 0;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid rgba(92, 27, 27, 0.22);
+      box-shadow: 0 6px 16px rgba(26, 26, 26, 0.06);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--blood);
+      box-shadow: 0 10px 22px rgba(92, 27, 27, 0.14);
+    }
+    .link-btn.is-featured {
+      background: linear-gradient(135deg, var(--wine) 0%, var(--blood) 100%);
+      color: #F4ECD8;
+      border-color: var(--gold);
+    }
+    .link-btn.is-whatsapp {
+      background: #155E3A;
+      color: #fff;
+      border-color: #1F7A4D;
+    }
+    .link-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: block;
+    }
+    .link-sub {
+      font-size: 0.8rem;
+      opacity: 0.78;
+      display: block;
+      margin-top: 2px;
+    }
+    .link-arrow {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .link-btn.is-whatsapp .link-arrow { color: #bbf7d0; }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: #6b6257;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../">← Acervo Principal</a>
+    </div>
+
+    <section class="profile-card">
+      <img
+        class="hero-photo"
+        src="https://hdntegflksofsbksrwlo.supabase.co/storage/v1/object/public/acervo/hero-silvino-v2.jpg.jpg"
+        alt="Silvino Jacques com lenço vermelho"
+      />
+      <div class="profile-body">
+        <p class="kicker">Portal Oficial de Divulgação</p>
+        <h1>Silvino Jacques • O Mito da Fronteira</h1>
+        <p class="bio">
+          Entre o fole do acordeão e o cano do fuzil. Acompanhe nossas redes, ouça a Rádio da Fronteira e explore o acervo histórico.
+        </p>
+      </div>
+    </section>
+
+    <nav class="links" aria-label="Links oficiais">
+      <!-- PLACEHOLDER: substitua pelo link oficial do Instagram -->
+      <a class="link-btn" href="https://www.instagram.com/SEU_PERFIL" target="_blank" rel="noopener noreferrer">
+        <span>
+          <span class="link-title">Instagram</span>
+          <span class="link-sub">Bastidores, trechos históricos e novidades</span>
+        </span>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <!-- PLACEHOLDER: substitua pelo link oficial do Canal do YouTube -->
+      <a class="link-btn" href="https://www.youtube.com/@SEU_CANAL" target="_blank" rel="noopener noreferrer">
+        <span>
+          <span class="link-title">Canal do YouTube</span>
+          <span class="link-sub">Documentários, entrevistas e vídeos</span>
+        </span>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link-btn" href="https://www.facebook.com/capitaosilvinojacques" target="_blank" rel="noopener noreferrer">
+        <span>
+          <span class="link-title">Facebook (Página Oficial)</span>
+          <span class="link-sub">Comunidade e publicações históricas</span>
+        </span>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <!-- PLACEHOLDER: substitua pelo link oficial do TikTok -->
+      <a class="link-btn" href="https://www.tiktok.com/@SEU_PERFIL" target="_blank" rel="noopener noreferrer">
+        <span>
+          <span class="link-title">TikTok</span>
+          <span class="link-sub">Cortes rápidos e curiosidades da fronteira</span>
+        </span>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link-btn is-featured" href="../#vozes">
+        <span>
+          <span class="link-title">Trilha Sonora / Rádio da Fronteira</span>
+          <span class="link-sub">Ouça as Décimas, músicas e instrumentais</span>
+        </span>
+        <span class="link-arrow">▶</span>
+      </a>
+
+      <a
+        class="link-btn is-whatsapp"
+        href="https://api.whatsapp.com/send?phone=5567998909314&text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Silvino%20Jacques."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>
+          <span class="link-title">Conversar pelo WhatsApp</span>
+          <span class="link-sub">Fale diretamente com o projeto</span>
+        </span>
+        <span class="link-arrow">↗</span>
+      </a>
+    </nav>
+
+    <footer>
+      Arquivo Silvino Jacques • www.silvinojacques.com.br
+    </footer>
+  </main>
+</body>
+</html>
