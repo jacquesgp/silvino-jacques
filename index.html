@@ -1697,9 +1697,11 @@ Hoje vivo separado.`
                         .replace(/\n/g, '<br>')
                         .replace(/\r/g, '<br>')
                         .replace(/\\+t/g, '&nbsp;&nbsp;&nbsp;&nbsp;');
-                    let urlObra = 'https://api.whatsapp.com/send?phone=5567998909314&text=' + encodeURIComponent('Olá, gostaria de acessar a obra completa: ' + getLangField(item, 'titulo'));
-                    
-                    if (item.url_midia && item.url_midia.trim().startsWith('http')) {
+                    let urlObra = '/conexoes/';
+                    const specificLink = (item.link_destino && item.link_destino.trim()) || '';
+                    if (specificLink) {
+                        urlObra = specificLink;
+                    } else if (item.url_midia && item.url_midia.trim().startsWith('http')) {
                         urlObra = item.url_midia.trim();
                     } else if (item.url_midia && item.url_midia.trim().startsWith('{')) {
                         try {
@@ -1709,9 +1711,11 @@ Hoje vivo separado.`
                     }
                     
                     const currentLang = localStorage.getItem('lang') || 'pt';
-                    let textoBotao = 'Obra Completa';
-                    if (currentLang === 'en') textoBotao = 'Full Work';
-                    if (currentLang === 'es') textoBotao = 'Obra Completa';
+                    let textoBotao = currentLang === 'en' ? 'More about Silvino' : (currentLang === 'es' ? 'Más sobre Silvino' : 'Mais sobre Silvino');
+                    if (urlObra !== '/conexoes/') {
+                        const fallbackRef = currentLang === 'en' ? 'Access Reference' : (currentLang === 'es' ? 'Acceder a Referencia' : 'Acessar Referência');
+                        textoBotao = (item.botao_texto && item.botao_texto.trim()) ? item.botao_texto.trim() : fallbackRef;
+                    }
 
                     const itemTitulo = getLangField(item, 'titulo') || '';
                     const itemAutor = getLangField(item, 'categoria') || 'Autor Desconhecido';
@@ -2698,9 +2702,9 @@ Hoje vivo separado.`
                         urlObra = item.url_midia || '';
                     }
                     document.getElementById('crud-descricao').value = textoObra;
-                    document.getElementById('mediaUrl').value = urlObra;
+                    document.getElementById('mediaUrl').value = item.link_destino || urlObra;
                     document.getElementById('crud-midia').value = item.url_midia || '';
-                    if (btnTextInput) btnTextInput.value = item.descricao || '';
+                    if (btnTextInput) btnTextInput.value = item.botao_texto || '';
                 } else {
                     document.getElementById('crud-descricao').value = item.descricao || '';
                     document.getElementById('crud-midia').value = item.url_midia || '';
@@ -2893,6 +2897,8 @@ Hoje vivo separado.`
                         } else if (table === 'academia') {
                             const orderVal = document.getElementById('itemOrdemAcademia').value;
                             finalOrdem = orderVal !== '' ? parseInt(orderVal, 10) : null;
+                            payload.botao_texto = (document.getElementById('itemTextoBotao').value || '').trim() || null;
+                            payload.link_destino = (document.getElementById('mediaUrl').value || '').trim() || null;
                         } else if (table === 'conexoes') {
                             const orderVal = document.getElementById('itemOrdemConexoes').value;
                             finalOrdem = orderVal !== '' ? parseInt(orderVal, 10) : null;
