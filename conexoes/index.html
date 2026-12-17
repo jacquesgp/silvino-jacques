@@ -72,29 +72,23 @@
     }
     .back-link:hover { background: rgba(255, 255, 255, 0.9); }
 
-    /* BLOCO 1: MOCKUP 3D OFICIAL EM DESTAQUE */
+    /* BLOCO 1: MOCKUP 3D OFICIAL ABERTO SOBRE O FUNDO */
     .book-hero {
       position: relative;
-      background:
-        radial-gradient(circle at 26% 50%, rgba(197, 160, 89, 0.24), transparent 52%),
-        linear-gradient(155deg, #3b0d0d 0%, var(--wine) 55%, #220505 100%);
-      color: #F4ECD8;
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 36px 36px;
-      box-shadow: 0 26px 56px rgba(74, 14, 14, 0.34);
+      padding: 8px 0 32px;
       display: grid;
-      grid-template-columns: 420px 1fr;
-      gap: 36px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 40px;
       align-items: center;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
+      background: radial-gradient(circle at 28% 50%, rgba(197, 160, 89, 0.22), transparent 55%);
     }
     .book-cover-img {
       width: 100%;
       height: auto;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 22px 30px rgba(26, 26, 26, 0.28));
     }
     .livro-callout {
       font-family: 'Cinzel', serif;
@@ -102,14 +96,14 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #F4ECD8;
+      color: var(--ink);
       margin: 0 0 10px;
       line-height: 1.3;
     }
     .livro-callout strong {
       display: inline-block;
-      font-size: 1.65rem;
-      color: var(--gold);
+      font-size: 1.7rem;
+      color: var(--blood);
       letter-spacing: 0.14em;
       vertical-align: baseline;
     }
@@ -151,16 +145,16 @@
     }
     .book-info h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.85rem;
+      font-size: 2rem;
       line-height: 1.16;
-      color: #fff;
+      color: var(--ink);
       margin: 0 0 12px;
     }
     .book-info p {
-      font-size: 1rem;
+      font-size: 1.02rem;
       line-height: 1.55;
-      color: rgba(244, 236, 216, 0.92);
-      margin: 0 0 20px;
+      color: var(--muted);
+      margin: 0 0 22px;
     }
     .cta-btn {
       display: inline-flex;
@@ -394,11 +388,11 @@
       .book-hero {
         grid-template-columns: 1fr;
         text-align: center;
-        padding: 28px 18px;
+        padding: 4px 0 24px;
         gap: 24px;
       }
       .book-cover-img {
-        max-width: 340px;
+        max-width: 380px;
         margin: 0 auto;
       }
       .archive-grid {
