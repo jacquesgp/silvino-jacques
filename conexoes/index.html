@@ -102,45 +102,37 @@
       width: 245px;
       aspect-ratio: 2 / 3;
       transform-style: preserve-3d;
-      transform: rotateY(18deg) rotateX(2deg);
+      transform: rotateY(20deg) rotateX(2deg);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 18px 22px 34px rgba(0, 0, 0, 0.62);
-      border-radius: 10px 3px 3px 10px;
+      border-radius: 3px 10px 10px 3px;
     }
     .book-3d:hover {
-      transform: rotateY(10deg) rotateX(0deg) translateY(-4px);
+      transform: rotateY(12deg) rotateX(0deg) translateY(-4px);
     }
-    /* Lombada direita em vinho/dourado */
+    /* Lombada esquerda frontal em vinho/dourado */
     .book-3d::before {
       content: '';
       position: absolute;
       top: 0;
-      right: 0;
-      width: 26px;
+      left: 0;
+      width: 24px;
       height: 100%;
-      background: linear-gradient(270deg, #2b0707 0%, #5c1b1b 55%, #8f6d2e 100%);
-      transform-origin: right center;
-      transform: rotateY(90deg);
-      border-radius: 0 3px 3px 0;
+      background: linear-gradient(90deg, #2b0707 0%, #5c1b1b 55%, #8f6d2e 100%);
+      transform-origin: left center;
+      transform: rotateY(-90deg);
+      border-radius: 3px 0 0 3px;
     }
-    /* Corte das páginas à esquerda */
+    /* Borda fina e discreta das páginas à direita recuada */
     .book-3d::after {
       content: '';
       position: absolute;
-      top: 4px;
-      left: -10px;
-      width: 12px;
-      height: calc(100% - 8px);
-      background: repeating-linear-gradient(
-        90deg,
-        #e8dfc8 0px,
-        #e8dfc8 2px,
-        #cbbba0 2px,
-        #cbbba0 3px
-      );
-      transform: skewY(-4deg);
-      border-radius: 3px 0 0 3px;
-      box-shadow: -2px 0 6px rgba(0, 0, 0, 0.35);
+      top: 3px;
+      right: -4px;
+      width: 5px;
+      height: calc(100% - 6px);
+      background: linear-gradient(180deg, #e8dfc8 0%, #cbbba0 100%);
+      border-radius: 0 2px 2px 0;
       z-index: -1;
     }
     .book-cover-img {
@@ -148,7 +140,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      border-radius: 10px 3px 3px 10px;
+      border-radius: 3px 10px 10px 3px;
       border: 1px solid rgba(197, 160, 89, 0.55);
       background: #1a0707;
     }
