@@ -238,7 +238,7 @@
         }
 
         section[id] {
-            scroll-margin-top: 96px;
+            scroll-margin-top: 100px;
         }
 
         .editorial-nav-link {
@@ -2279,7 +2279,7 @@ Hoje vivo separado.`
         if (!supabaseClient) return;
         
         // Para cada tabela, vamos fazer o select e mapear os cards
-        TABLES.forEach(async (table) => {
+        await Promise.all(TABLES.map(async (table) => {
             let query = supabaseClient.from(table).select('*');
             if (['midia', 'galeria', 'academia', 'conexoes', 'caminhos_historia', 'trajetoria_vida'].includes(table)) {
                 query = query.order('ordem', { ascending: true, nullsFirst: false });
@@ -2292,10 +2292,23 @@ Hoje vivo separado.`
                 window.SUPABASE_DATA[table] = data;
                 renderSectionCards(table, data);
             }
-        });
+        }));
         
         // Também vamos renderizar a seção "Preserve a Memória" (relatos)
-        fetchRelatos();
+        await fetchRelatos();
+
+        // Se a página foi aberta com hash (#midia, #galeria, etc.), rola novamente após o carregamento dinâmico
+        if (!window.__initialHashScrolled && window.location.hash) {
+            window.__initialHashScrolled = true;
+            try {
+                const targetEl = document.querySelector(window.location.hash);
+                if (targetEl) {
+                    setTimeout(() => {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 150);
+                }
+            } catch (_) {}
+        }
     }
 
     // Atualiza Mural "Preserve a Memória" dinamicamente
