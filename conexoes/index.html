@@ -83,6 +83,9 @@
       justify-content: center;
       gap: 0px;
     }
+    .book-cover-picture {
+      display: contents;
+    }
     .book-cover-img {
       flex: 0 1 640px;
       width: 100%;
@@ -461,9 +464,14 @@
         text-align: center;
         gap: 12px;
       }
+      .book-cover-picture {
+        display: block;
+        width: calc(100% + 24px);
+        margin: 0 -12px;
+      }
       .book-cover-img {
         flex: none;
-        width: 96%;
+        width: 100%;
         max-width: 100%;
         margin: 0 auto;
       }
@@ -489,11 +497,14 @@
     <section class="book-hero" aria-label="Lançamento do livro">
       <p class="livro-callout">Para informações do Lançamento do <strong>LIVRO</strong>:</p>
       <div class="book-hero-row">
-        <img
-          class="book-cover-img"
-          src="../images/silvino-jacques-o-mito-da-fronteira-capa3.webp"
-          alt="Capa oficial do livro Silvino Jacques, o Mito da Fronteira"
-        />
+        <picture class="book-cover-picture">
+          <source media="(max-width: 820px)" srcset="../images/silvino-jacques-o-mito-da-fronteira-capa3-mobile.webp" />
+          <img
+            class="book-cover-img"
+            src="../images/silvino-jacques-o-mito-da-fronteira-capa3.webp"
+            alt="Capa oficial do livro Silvino Jacques, o Mito da Fronteira"
+          />
+        </picture>
 
         <div class="book-info">
           <h1>“Silvino Jacques, o Mito da Fronteira”</h1>
