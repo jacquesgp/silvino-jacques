@@ -1,0 +1,634 @@
+/* ==========================================================================
+   Arquivo Silvino Jacques — Fase 2: Profundidade Espacial, Parallax & Motion
+   Princípios: antigravity-design-expert + Design Engineering + Modern Web
+   Preserva paleta editorial, tipografia, i18n e controles Admin existentes.
+   ========================================================================== */
+
+:root {
+    --p2-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --p2-ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --p2-shadow-sm: 0 8px 20px rgba(26, 20, 14, 0.08), 0 2px 6px rgba(26, 20, 14, 0.05);
+    --p2-shadow-md: 0 18px 40px rgba(26, 20, 14, 0.11), 0 4px 12px rgba(26, 20, 14, 0.06);
+    --p2-shadow-lg: 0 28px 64px rgba(18, 12, 8, 0.18), 0 8px 22px rgba(18, 12, 8, 0.09);
+    --p2-shadow-dark: 0 28px 68px rgba(0, 0, 0, 0.48), 0 8px 24px rgba(0, 0, 0, 0.28);
+    --p2-gold-line: rgba(197, 160, 89, 0.34);
+    --p2-header-h: 76px;
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --p2-header-h: 88px;
+    }
+}
+
+/* Alinhamento fino entre header fixo (76px/88px) e compensação do body/âncoras */
+body {
+    padding-top: var(--p2-header-h);
+}
+
+section[id] {
+    scroll-margin-top: calc(var(--p2-header-h) + 8px);
+}
+
+/* ==========================================================================
+   Header editorial: vidro sutil com profundidade ao rolar
+   ========================================================================== */
+header {
+    transition: background-color 0.35s var(--p2-ease-editorial), border-color 0.35s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+header.is-scrolled {
+    background-color: rgba(58, 10, 10, 0.94);
+    border-bottom-color: rgba(197, 160, 89, 0.38);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+}
+
+/* ==========================================================================
+   Reveals & Stagger (somente opacity e transform — compositor-friendly)
+   ========================================================================== */
+.reveal-section,
+.reveal-item {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+        opacity 0.78s var(--p2-ease-editorial),
+        transform 0.78s var(--p2-ease-editorial);
+}
+
+.reveal-section.is-visible,
+.reveal-item.is-visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+}
+
+/* LCP protection: Capa (#home) sempre imediatamente legível na abertura */
+#home,
+#home.reveal-section,
+#home .reveal-item {
+    opacity: 1;
+    transform: none;
+}
+
+/* Cartões dinâmicos prontos para entrada escalonada */
+.p2-stagger-pending {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+}
+
+.p2-stagger-ready {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        opacity 0.65s var(--p2-ease-editorial),
+        transform 0.65s var(--p2-ease-editorial);
+}
+
+/* ==========================================================================
+   Capa (#home): profundidade espacial, glassmorphism e micro-inclinação
+   ========================================================================== */
+#home {
+    margin-top: calc(var(--p2-header-h) * -1);
+    padding-top: calc(var(--p2-header-h) + 56px);
+    overflow: clip;
+}
+
+@media (min-width: 768px) {
+    #home {
+        padding-top: calc(var(--p2-header-h) + 72px);
+    }
+}
+
+.hero-parallax-wrap {
+    overflow: clip;
+}
+
+.hero-parallax-bg {
+    transform: translate3d(0, 0, 0) scale(1.06);
+    transform-origin: center center;
+}
+
+.hero-depth-vignette {
+    background:
+        radial-gradient(ellipse at 72% 45%, rgba(92, 27, 27, 0.16) 0%, transparent 56%),
+        radial-gradient(ellipse at 20% 80%, rgba(0, 56, 168, 0.12) 0%, transparent 52%);
+    pointer-events: none;
+}
+
+.hero-title-shadow {
+    text-shadow: 0 12px 38px rgba(0, 0, 0, 0.52), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.hero-cta-btn {
+    transition: transform 0.28s var(--p2-ease-editorial), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.36);
+}
+
+.hero-cta-btn:hover {
+    transform: translate3d(0, -2px, 0) scale(1.02);
+}
+
+.hero-cta-btn:active {
+    transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+.hero-map-card {
+    background: linear-gradient(155deg, rgba(74, 14, 14, 0.88) 0%, rgba(44, 9, 9, 0.92) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(197, 160, 89, 0.28);
+    box-shadow:
+        var(--p2-shadow-dark),
+        inset 0 1px 0 rgba(255, 240, 200, 0.16);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.hero-map-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(197, 160, 89, 0.12) 0%, transparent 42%);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .hero-map-card {
+        transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        transition: transform 0.25s var(--p2-ease-soft);
+    }
+}
+
+/* ==========================================================================
+   Retratos Históricos Full-Bleed: Parallax de Museu Vivo
+   ========================================================================== */
+.museum-parallax-band {
+    overflow: clip;
+    position: relative;
+    isolation: isolate;
+}
+
+.museum-parallax-band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, transparent 24%, transparent 64%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+.museum-parallax-img {
+    position: absolute;
+    inset: -8% 0;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+    transform: translate3d(0, 0, 0) scale(1.02);
+    transform-origin: center center;
+    backface-visibility: hidden;
+}
+
+.museum-caption-glass {
+    background: linear-gradient(180deg, rgba(12, 10, 9, 0.56) 0%, rgba(12, 10, 9, 0.78) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(197, 160, 89, 0.28);
+    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.32);
+}
+
+/* CSS Scroll-Driven Animations nativas (compositor) */
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes p2-museum-parallax {
+            from {
+                transform: translate3d(0, -6.5%, 0) scale(1.04);
+            }
+            to {
+                transform: translate3d(0, 6.5%, 0) scale(1.04);
+            }
+        }
+
+        .museum-parallax-band {
+            view-timeline-name: --p2-museum-band;
+            view-timeline-axis: block;
+        }
+
+        .museum-parallax-img {
+            animation: p2-museum-parallax linear both;
+            animation-timeline: --p2-museum-band;
+            animation-range: cover 0% cover 100%;
+        }
+
+        @keyframes p2-hero-bg-parallax {
+            from {
+                transform: translate3d(0, 0%, 0) scale(1.06);
+            }
+            to {
+                transform: translate3d(0, 14%, 0) scale(1.1);
+            }
+        }
+
+        #home .hero-parallax-bg {
+            animation: p2-hero-bg-parallax linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 950px;
+        }
+
+        @keyframes p2-ambient-drift {
+            from {
+                transform: translate3d(0, -32px, 0);
+            }
+            to {
+                transform: translate3d(0, 32px, 0);
+            }
+        }
+
+        #timeline .timeline-ambient-layer {
+            animation: p2-ambient-drift linear both;
+            animation-timeline: view();
+            animation-range: cover 0% cover 100%;
+        }
+    }
+}
+
+/* ==========================================================================
+   Trajetória de Vida (#timeline): profundidade e cartões flutuantes
+   ========================================================================== */
+#timeline {
+    isolation: isolate;
+}
+
+.timeline-ambient-layer {
+    position: absolute;
+    inset: -60px 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 18% 30%, rgba(197, 160, 89, 0.1) 0%, transparent 45%),
+        radial-gradient(ellipse at 82% 70%, rgba(92, 27, 27, 0.06) 0%, transparent 48%);
+}
+
+.timeline-axis {
+    background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.48) 12%, rgba(197, 160, 89, 0.48) 88%, transparent 100%);
+}
+
+.timeline-node-dot {
+    box-shadow:
+        0 0 0 4px #ffffff,
+        0 0 0 6px rgba(197, 160, 89, 0.45),
+        0 8px 18px rgba(92, 27, 27, 0.28);
+    transition: transform 0.35s var(--p2-ease-editorial);
+}
+
+.timeline-item-card {
+    box-shadow: var(--p2-shadow-md);
+    border-color: rgba(197, 160, 89, 0.32);
+    transition: transform 0.38s var(--p2-ease-editorial);
+    position: relative;
+}
+
+.timeline-item-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(197, 160, 89, 0.07) 0%, transparent 28%);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .timeline-item-wrap:hover .timeline-item-card {
+        transform: translate3d(0, -6px, 0);
+    }
+
+    .timeline-item-wrap:hover .timeline-node-dot {
+        transform: scale(1.18);
+    }
+}
+
+/* ==========================================================================
+   Sala de Documentos (#documentos) e Galeria (#galeria): sombras difusas
+   ========================================================================== */
+#docs-container > div,
+#gallery-container > div {
+    box-shadow: var(--p2-shadow-md);
+}
+
+/* ==========================================================================
+   Pesquisa & Academia (#academia): folha editorial e microinterações
+   ========================================================================== */
+#academic-list .academia-btn {
+    border-color: rgba(139, 126, 102, 0.35);
+    box-shadow: var(--p2-shadow-sm);
+    transition:
+        transform 0.28s var(--p2-ease-editorial),
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        opacity 0.22s ease;
+    position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    #academic-list .academia-btn:hover {
+        transform: translate3d(4px, 0, 0);
+        opacity: 1;
+    }
+}
+
+#academic-detail {
+    box-shadow: var(--p2-shadow-lg);
+    border-color: rgba(197, 160, 89, 0.42);
+    background-image: var(--texture-noise);
+    background-color: #FDFBF7;
+    position: relative;
+}
+
+#academic-detail::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(197, 160, 89, 0.22);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#academic-detail > .overflow-y-auto {
+    position: relative;
+    z-index: 1;
+}
+
+#academic-detail > .absolute {
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes p2-article-enter {
+        from {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    .academic-reader-inner.is-entering {
+        animation: p2-article-enter 0.42s var(--p2-ease-editorial) both;
+    }
+}
+
+/* ==========================================================================
+   Modais: transições suaves de entrada/saída (compositor-friendly)
+   ========================================================================== */
+#image-modal,
+#auth-modal,
+#crud-modal,
+#vozes-admin-modal {
+    transition: opacity 0.28s var(--p2-ease-editorial);
+}
+
+#image-modal > div,
+#auth-modal > div,
+#crud-modal > div,
+#vozes-admin-modal > div {
+    transition: transform 0.34s var(--p2-ease-editorial), opacity 0.28s var(--p2-ease-editorial);
+    box-shadow: var(--p2-shadow-dark);
+}
+
+#image-modal.p2-modal-enter,
+#auth-modal.p2-modal-enter,
+#crud-modal.p2-modal-enter,
+#vozes-admin-modal.p2-modal-enter {
+    opacity: 0;
+}
+
+#image-modal.p2-modal-enter > div,
+#auth-modal.p2-modal-enter > div,
+#crud-modal.p2-modal-enter > div,
+#vozes-admin-modal.p2-modal-enter > div {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+}
+
+#image-modal.p2-modal-visible,
+#auth-modal.p2-modal-visible,
+#crud-modal.p2-modal-visible,
+#vozes-admin-modal.p2-modal-visible {
+    opacity: 1;
+}
+
+#image-modal.p2-modal-visible > div,
+#auth-modal.p2-modal-visible > div,
+#crud-modal.p2-modal-visible > div,
+#vozes-admin-modal.p2-modal-visible > div {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ==========================================================================
+   Vitrine 3D Interativa — Medalhão da Fronteira (#vitrine-3d)
+   ========================================================================== */
+#vitrine-3d {
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(92, 27, 27, 0.38) 0%, rgba(26, 20, 16, 0.96) 58%, #110E0C 100%);
+    position: relative;
+    overflow: clip;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.26);
+}
+
+#vitrine-3d::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: 0.4;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 74%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 74%);
+}
+
+.relic-stage {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+}
+
+@media (min-width: 768px) {
+    .relic-stage {
+        height: 440px;
+    }
+}
+
+.relic-stage:active {
+    cursor: grabbing;
+}
+
+.relic-halo {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(197, 160, 89, 0.24) 0%, rgba(92, 27, 27, 0.14) 44%, transparent 72%);
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .relic-halo {
+        width: 360px;
+        height: 360px;
+    }
+}
+
+.relic-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.65s var(--p2-ease-editorial);
+}
+
+.relic-stage.is-webgl-ready .relic-canvas {
+    opacity: 1;
+}
+
+.relic-fallback {
+    position: relative;
+    z-index: 2;
+    width: 248px;
+    height: 248px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.55s var(--p2-ease-editorial), transform 0.5s var(--p2-ease-editorial);
+    filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.62));
+}
+
+@media (min-width: 768px) {
+    .relic-fallback {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+.relic-stage.is-webgl-ready .relic-fallback {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+.relic-pedestal-shadow {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 210px;
+    height: 24px;
+    border-radius: 9999px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
+    pointer-events: none;
+}
+
+.relic-control-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    background: rgba(26, 20, 16, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #F4ECD8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--p2-ease-editorial);
+}
+
+.relic-control-btn:hover {
+    background: rgba(92, 27, 27, 0.85);
+    border-color: rgba(197, 160, 89, 0.8);
+    color: #FFFFFF;
+}
+
+.relic-control-btn:focus-visible {
+    outline: 2px solid #E5C57B;
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Acessibilidade: prefers-reduced-motion: reduce (obrigatório)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html.scroll-smooth,
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal-section,
+    .reveal-item,
+    .p2-stagger-pending,
+    .p2-stagger-ready {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .hero-parallax-bg,
+    .museum-parallax-img,
+    .timeline-ambient-layer {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .museum-parallax-img {
+        inset: 0;
+        height: 100%;
+    }
+
+    .hero-map-card {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .timeline-item-card,
+    .timeline-node-dot,
+    #academic-list .academia-btn,
+    .hero-cta-btn {
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+        transform: none !important;
+    }
+
+    .academic-reader-inner.is-entering {
+        animation: none !important;
+    }
+
+    #image-modal,
+    #auth-modal,
+    #crud-modal,
+    #vozes-admin-modal {
+        transition: opacity 0.12s ease !important;
+    }
+
+    #image-modal > div,
+    #auth-modal > div,
+    #crud-modal > div,
+    #vozes-admin-modal > div {
+        transition: opacity 0.12s ease !important;
+        transform: none !important;
+    }
+}

@@ -196,5 +196,11 @@
       "author": "Maria de Lourdes",
       "text": "Estudio académico sobre el impacto cultural de la leyenda de Jacques en la formación de la identidad de Mato Grosso del Sur y la relación con el poder central durante la Era Vargas."
     }
+  },
+  "relic": {
+    "eyebrow": "Reliquia Digital en Relieve",
+    "title": "El Medallón de la Frontera",
+    "caption": "Símbolo de honor y memoria entre el fuelle del acordeón y el camino de la frontera. Mueve el cursor, desplaza la página o arrastra la reliquia para observar los relieves dorados bajo la luz del archivo.",
+    "pause_label": "Pausar rotación"
   }
 }

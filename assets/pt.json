@@ -196,5 +196,11 @@
       "author": "Maria de Lourdes",
       "text": "Estudo acadêmico sobre o impacto cultural da lenda de Jacques na formação da identidade sul-mato-grossense e a relação com o poder central na Era Vargas."
     }
+  },
+  "relic": {
+    "eyebrow": "Relíquia Digital em Relevo",
+    "title": "O Medalhão da Fronteira",
+    "caption": "Símbolo de honra e memória entre o fole do acordeão e a estrada da fronteira. Mova o cursor, role a página ou arraste a relíquia para observar os relevos dourados sob a luz do acervo.",
+    "pause_label": "Pausar rotação"
   }
 }

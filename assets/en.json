@@ -196,5 +196,11 @@
       "author": "Maria de Lourdes",
       "text": "Academic study on the cultural impact of the Jacques legend on the formation of the South-Mato-Grosso identity and the relationship with the central power during the Vargas Era."
     }
+  },
+  "relic": {
+    "eyebrow": "Embossed Digital Relic",
+    "title": "The Frontier Medallion",
+    "caption": "A symbol of honor and memory between the accordion bellows and the frontier road. Move the cursor, scroll the page, or drag the relic to inspect its gilded relief under the archive light.",
+    "pause_label": "Pause rotation"
   }
 }

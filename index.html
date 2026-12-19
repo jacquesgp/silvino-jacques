@@ -31,6 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Rye&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/phase2-motion.css">
     
     <style>
         :root {
@@ -754,11 +755,12 @@
         <button onclick="toggleMobileMenu()" class="mt-6 text-white/60 hover:text-white text-xs uppercase tracking-widest min-h-[44px] px-6">Fechar</button>
     </div>
 
-    <section id="home" class="relative min-h-screen w-full flex items-center overflow-hidden bg-black reveal-section -mt-[100px] pt-[200px] pb-16">
+    <section id="home" class="relative min-h-screen w-full flex items-center overflow-hidden bg-black hero-parallax-wrap pb-16">
   <!-- Fundo da Imagem Mantido como Original -->
-  <div class="absolute inset-0 z-0 bg-[#1a1a1a]"> 
+  <div class="absolute inset-0 z-0 bg-[#1a1a1a] overflow-hidden"> 
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/10 md:bg-gradient-to-r md:from-black/55 md:via-black/20 md:to-transparent z-10"></div>
-      <div class="w-full h-full bg-cover bg-center bg-[#1a1a1a]" 
+      <div class="absolute inset-0 hero-depth-vignette z-10"></div>
+      <div class="w-full h-full bg-cover bg-center bg-[#1a1a1a] hero-parallax-bg" 
            style="background-image: url('https://hdntegflksofsbksrwlo.supabase.co/storage/v1/object/public/acervo/hero-silvino-v2.jpg.jpg');">
       </div>
   </div>
@@ -767,7 +769,7 @@
   <div class="relative z-30 container mx-auto px-6 grid md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-10 items-center h-full">
 
       <!-- Coluna Esquerda: Títulos e Botão -->
-      <div class="max-w-2xl text-white mb-10 mt-32 md:mt-0 reveal-item text-center md:text-left flex flex-col items-center md:items-start w-full">
+      <div class="max-w-2xl text-white mb-10 mt-20 md:mt-0 text-center md:text-left flex flex-col items-center md:items-start w-full">
 
           <!-- Caixa de Data (1906 - 1939) -->
           <div class="hidden md:inline-block bg-[#0038A8] px-4 py-2 mb-6 font-bold tracking-widest text-lg shadow-lg border border-white/20 self-center md:self-start">
@@ -776,32 +778,32 @@
 
           <!-- Bloco de Texto SILVINO JACQUES -->
           <div class="flex flex-col mb-8 items-center md:items-start">
-              <h1 class="font-display text-5xl md:text-9xl font-black leading-none uppercase tracking-tighter text-white drop-shadow-xl font-monument">
+              <h1 class="font-display text-5xl md:text-9xl font-black leading-none uppercase tracking-tighter text-white hero-title-shadow font-monument">
                   SILVINO
               </h1>
-              <div class="bg-[#0038A8] px-8 py-4 inline-block shadow-lg transform -rotate-2 mt-2 border border-white/20 self-center md:self-start">
+              <div class="bg-[#0038A8] px-8 py-4 inline-block shadow-2xl transform -rotate-2 mt-2 border border-white/25 self-center md:self-start">
                   <h1 class="font-display text-5xl md:text-9xl font-black leading-none uppercase tracking-tighter text-white font-monument">
                       JACQUES
                   </h1>
               </div>
           </div>
 
-          <p data-i18n="hero.desc" class="font-body text-lg md:text-2xl mb-12 max-w-xl text-white md:text-[#F4ECD8] md:opacity-90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] md:drop-shadow-none mx-auto md:mx-0">
+          <p data-i18n="hero.desc" class="font-body text-lg md:text-2xl mb-12 max-w-xl text-white md:text-[#F4ECD8] md:opacity-95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] md:drop-shadow-none mx-auto md:mx-0">
               O afilhado de Getúlio Vargas e lendário capitão da fronteira. Um acervo digital imersivo dedicado à preservação de sua história.
           </p>
 
           <div class="flex gap-4 justify-center md:justify-start w-full">
-              <a href="#biografia" data-i18n="hero.button" class="bg-white text-black px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs no-underline flex items-center justify-center hover:bg-[#F4ECD8] transition-all shadow-xl hover:scale-105 border-2 border-transparent hover:border-[#5C1B1B]">
+              <a href="#biografia" data-i18n="hero.button" class="hero-cta-btn bg-white text-black px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs no-underline flex items-center justify-center hover:bg-[#F4ECD8] border-2 border-transparent hover:border-[#5C1B1B]">
                   EXPLORAR ACERVO
               </a>
           </div>
       </div>
 
       <!-- Coluna Direita: Card Mapeamento da Fronteira (Mantido Original) -->
-      <div class="w-full lg:w-[450px] bg-[#4A0E0E]/90 backdrop-blur-md p-8 md:p-10 border border-white/10 shadow-2xl reveal-item rounded-sm hidden md:block place-self-end"> 
+      <div class="hero-map-card w-full lg:w-[450px] p-8 md:p-10 rounded-sm hidden md:block place-self-end"> 
           <div class="flex items-center gap-2 text-[#C5A059] text-[10px] font-black uppercase mb-6 tracking-[0.4em]">REGISTRO HISTÓRICO <span class="text-red-500 animate-pulse">●</span></div>
           <h3 data-i18n="hero.map_title" class="font-display text-2xl md:text-3xl mb-6 text-white font-black leading-tight">Mapeamento da Fronteira</h3>
-          <p data-i18n="hero.map_desc" class="text-[#E6DABB] mb-10 font-body italic opacity-80 leading-relaxed">"Na fronteira não há lei que não seja a do respeito. Entre o fole do acordeão e o cano do fuzil, forjamos nossa história."</p>
+          <p data-i18n="hero.map_desc" class="text-[#E6DABB] mb-10 font-body italic opacity-85 leading-relaxed">"Na fronteira não há lei que não seja a do respeito. Entre o fole do acordeão e o cano do fuzil, forjamos nossa história."</p>
           <a href="#mapa" data-i18n="hero.map_btn" class="flex items-center justify-center bg-[#0038A8] text-white py-5 rounded-sm font-bold uppercase text-xs w-full no-underline tracking-[0.2em] shadow-lg hover:brightness-110 transition-all border border-white/20">VER MAPA INTERATIVO</a>
       </div>
   </div>
@@ -825,15 +827,79 @@
     </section>
 
     <!-- RETRATO HISTÓRICO EM DESTAQUE - FULL-BLEED (BIOGRAFIA) -->
-    <section class="h-[60vh] sm:h-[80vh] md:h-screen w-full relative reveal-section border-y-4 border-[#5C1B1B] overflow-hidden bg-[#1A1A1A] py-0">
+    <section class="h-[60vh] sm:h-[80vh] md:h-screen w-full relative reveal-section border-y-4 border-[#5C1B1B] overflow-hidden bg-[#1A1A1A] py-0 museum-parallax-band">
         <div class="w-full h-full relative group">
             <img src="./images/silvino-biografia-horizontal.jpg" alt="Registro Histórico de Silvino Jacques" 
-                 class="absolute inset-0 w-full h-full object-cover grayscale sepia-[0.2] transition-transform duration-1000 group-hover:scale-105 shadow-[0_20px_50px_rgba(0,0,0,0.8)] border-y border-[#C5A059]/30">
+                 class="museum-parallax-img grayscale sepia-[0.2]">
             
             <!-- Legenda Estilizada sobre a Imagem -->
-            <div class="absolute bottom-0 left-0 w-full bg-black/60 backdrop-blur-md py-10 text-center z-20 border-t border-[#C5A059]/10">
+            <div class="absolute bottom-0 left-0 w-full museum-caption-glass py-10 text-center z-20">
                 <p data-i18n="bio.caption" class="text-[#C5A059] font-display italic text-xl md:text-2xl tracking-[0.2em] uppercase">O Gaudério da Fronteira</p>
                 <div class="w-16 h-0.5 bg-[#5C1B1B] mx-auto mt-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VITRINE 3D INTERATIVA - MEDALHÃO DA FRONTEIRA (THREE.JS SOB DEMANDA) -->
+    <section id="vitrine-3d" class="py-20 md:py-24 text-[#F4ECD8] relative reveal-section" data-relic-mode="fallback" aria-labelledby="relic-heading">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14 items-center max-w-6xl mx-auto">
+                <div class="relic-stage" aria-label="Medalhão comemorativo em relevo dourado de Silvino Jacques, 1906 a 1939">
+                    <div class="relic-halo" aria-hidden="true"></div>
+                    <div class="relic-pedestal-shadow" aria-hidden="true"></div>
+                    <!-- Fallback estático elegante (permanece visível sem WebGL ou com prefers-reduced-motion) -->
+                    <div class="relic-fallback" aria-hidden="true">
+                        <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Medalhão da Fronteira SJ 1906–1939">
+                            <defs>
+                                <radialGradient id="relicGoldFace" cx="38%" cy="32%" r="68%">
+                                    <stop offset="0%" stop-color="#F1D68B"/>
+                                    <stop offset="42%" stop-color="#C8A052"/>
+                                    <stop offset="80%" stop-color="#8B6523"/>
+                                    <stop offset="100%" stop-color="#533910"/>
+                                </radialGradient>
+                                <linearGradient id="relicGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F5DF9B"/>
+                                    <stop offset="50%" stop-color="#B08434"/>
+                                    <stop offset="100%" stop-color="#6E4C16"/>
+                                </linearGradient>
+                                <path id="relicTopArc" d="M 60,160 A 100,100 0 1,1 260,160"/>
+                                <path id="relicBottomArc" d="M 262,162 A 102,102 0 0,1 58,162"/>
+                            </defs>
+                            <circle cx="160" cy="30" r="16" fill="none" stroke="url(#relicGoldRim)" stroke-width="6"/>
+                            <circle cx="160" cy="172" r="126" fill="url(#relicGoldRim)"/>
+                            <circle cx="160" cy="172" r="118" fill="url(#relicGoldFace)"/>
+                            <circle cx="160" cy="172" r="100" fill="none" stroke="#541414" stroke-width="26"/>
+                            <circle cx="160" cy="172" r="113" fill="none" stroke="#E8C675" stroke-width="2.5"/>
+                            <circle cx="160" cy="172" r="87" fill="none" stroke="#E8C675" stroke-width="2.5"/>
+                            <circle cx="160" cy="172" r="121" fill="none" stroke="#F0D488" stroke-width="2" stroke-dasharray="2 8"/>
+                            <polygon points="160,112 164,122 175,122 166,129 170,140 160,133 150,140 154,129 145,122 156,122" fill="#F2D78B"/>
+                            <text x="160" y="182" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="68" fill="#50340C" opacity="0.5">SJ</text>
+                            <text x="160" y="179" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="68" fill="#F5D98E">SJ</text>
+                            <rect x="134" y="198" width="52" height="3" fill="#E9C670"/>
+                            <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="2.4" fill="#F1D487">
+                                <textPath href="#relicTopArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">SILVINO JACQUES</textPath>
+                            </text>
+                            <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="10.5" letter-spacing="2" fill="#F1D487">
+                                <textPath href="#relicBottomArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">1906 • FRONTEIRA • 1939</textPath>
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="text-center md:text-left reveal-item">
+                    <span data-i18n="relic.eyebrow" class="inline-block text-[10px] font-black uppercase tracking-[0.35em] text-[#C5A059] border border-[#C5A059]/40 px-3 py-1 mb-5">Relíquia Digital em Relevo</span>
+                    <h2 id="relic-heading" data-i18n="relic.title" class="font-display text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight text-[#F4ECD8] mb-5">O Medalhão da Fronteira</h2>
+                    <div class="w-20 h-1 bg-[#C5A059] mx-auto md:mx-0 mb-6"></div>
+                    <p data-i18n="relic.caption" class="font-body text-base md:text-lg text-[#E6DABB]/90 leading-relaxed max-w-lg mx-auto md:mx-0 mb-7">
+                        Símbolo de honra e memória entre o fole do acordeão e a estrada da fronteira. Mova o cursor, role a página ou arraste a relíquia para observar os relevos dourados sob a luz do acervo.
+                    </p>
+                    <div class="flex items-center justify-center md:justify-start gap-4">
+                        <button type="button" id="relic-toggle-btn" class="relic-control-btn" hidden>
+                            <span class="w-2 h-2 rounded-full bg-[#C5A059]" aria-hidden="true"></span>
+                            <span data-relic-toggle-label data-i18n="relic.pause_label">Pausar rotação</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -931,7 +997,8 @@
     </section>
 
     <section id="timeline" class="py-24 bg-white relative overflow-hidden reveal-section">
-        <div class="container mx-auto px-6 relative">
+        <div class="timeline-ambient-layer" aria-hidden="true"></div>
+        <div class="container mx-auto px-6 relative z-10">
             <div class="flex flex-col items-center mb-16 reveal-item">
                 <h2 data-i18n="timeline.title" class="font-display text-3xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-center">Trajetória de Vida</h2>
                 <div id="admin-btn-trajetoria_vida" class="mt-4 hidden"><button onclick="openCrudModal('trajetoria_vida')" data-i18n="timeline.add_btn" class="bg-[#5C1B1B] text-white px-4 py-2 text-xs font-bold uppercase hover:bg-black">+ Adicionar Novo Item</button></div>
@@ -955,7 +1022,7 @@
                 <button class="scroll-btn scroll-left" onclick="scrollContainer('timeline-container', 'left')">&#8592;</button>
                 <button class="scroll-btn scroll-right" onclick="scrollContainer('timeline-container', 'right')">&#8594;</button>
 
-                <div class="absolute top-[40px] left-0 w-full h-[2px] bg-[#C5A059]/20 hidden md:block"></div>
+                <div class="timeline-axis absolute top-[40px] left-0 w-full h-[2px] hidden md:block"></div>
                 <div class="flex overflow-x-auto gap-8 pb-20 pt-10 px-6 snap-x snap-mandatory overflow-y-visible" id="timeline-container">
                     </div>
             </div>
@@ -1025,13 +1092,13 @@
     </section>
 
     <!-- RETRATO HISTÓRICO EM DESTAQUE - FULL-BLEED (DOCUMENTOS) -->
-    <section class="h-[60vh] sm:h-[80vh] md:h-screen w-full relative reveal-section border-y-4 border-[#5C1B1B] overflow-hidden bg-[#1A1A1A] py-0">
+    <section class="h-[60vh] sm:h-[80vh] md:h-screen w-full relative reveal-section border-y-4 border-[#5C1B1B] overflow-hidden bg-[#1A1A1A] py-0 museum-parallax-band">
         <div class="w-full h-full relative group">
             <img src="./images/silvino-documentos-horizontal.jpg" alt="Registro Histórico de Silvino Jacques" 
-                 class="absolute inset-0 w-full h-full object-cover grayscale sepia-[0.2] transition-transform duration-1000 group-hover:scale-105 shadow-[0_20px_50px_rgba(0,0,0,0.8)] border-y border-[#C5A059]/30">
+                 class="museum-parallax-img grayscale sepia-[0.2]">
             
             <!-- Legenda Estilizada sobre a Imagem -->
-            <div class="absolute bottom-0 left-0 w-full bg-black/60 backdrop-blur-md py-10 text-center z-20 border-t border-[#C5A059]/10">
+            <div class="absolute bottom-0 left-0 w-full museum-caption-glass py-10 text-center z-20">
                 <p data-i18n="preserve.legend_captain" class="text-[#C5A059] font-display italic text-xl md:text-2xl tracking-[0.2em] uppercase">O Capitão</p>
                 <div class="w-16 h-0.5 bg-[#5C1B1B] mx-auto mt-4"></div>
             </div>
@@ -1232,13 +1299,13 @@
 
     
     <!-- RETRATO HISTÓRICO EM DESTAQUE - FULL-BLEED (GLOSSÁRIO) -->
-    <section class="h-[60vh] sm:h-[80vh] md:h-screen w-full relative reveal-section border-y-4 border-[#5C1B1B] overflow-hidden bg-[#1A1A1A] py-0">
+    <section class="h-[60vh] sm:h-[80vh] md:h-screen w-full relative reveal-section border-y-4 border-[#5C1B1B] overflow-hidden bg-[#1A1A1A] py-0 museum-parallax-band">
         <div class="w-full h-full relative group">
             <img src="./images/silvino-glossario-horizontal.jpg" alt="Registro Histórico de Silvino Jacques" 
-                 class="absolute inset-0 w-full h-full object-cover grayscale sepia-[0.2] transition-transform duration-1000 group-hover:scale-105 shadow-[0_20px_50px_rgba(0,0,0,0.8)] border-y border-[#C5A059]/30">
+                 class="museum-parallax-img grayscale sepia-[0.2]">
             
             <!-- Legenda Estilizada sobre a Imagem -->
-            <div class="absolute bottom-0 left-0 w-full bg-black/60 backdrop-blur-md py-10 text-center z-20 border-t border-[#C5A059]/10">
+            <div class="absolute bottom-0 left-0 w-full museum-caption-glass py-10 text-center z-20">
                 <p data-i18n="preserve.legend_godson" class="text-[#C5A059] font-display italic text-xl md:text-2xl tracking-[0.2em] uppercase">O Afilhado de Getúlio</p>
                 <div class="w-16 h-0.5 bg-[#5C1B1B] mx-auto mt-4"></div>
             </div>
@@ -1297,7 +1364,7 @@
                     <div id="academic-list" class="flex flex-col gap-4 md:max-h-[520px] md:overflow-y-auto custom-scrollbar"></div>
                 </div>
                 <div id="area-de-leitura" class="relative w-full">
-                    <div id="academic-detail" class="sticky top-24 bg-[#FDFBF7] p-8 md:p-12 border border-[#E6DABB] shadow-2xl min-h-[500px] max-h-[700px] flex flex-col bg-[url('https://www.transparenttextures.com/patterns/aged-paper.png')]"></div>
+                    <div id="academic-detail" class="sticky top-24 bg-[#FDFBF7] p-8 md:p-12 border border-[#E6DABB] shadow-2xl min-h-[500px] max-h-[700px] flex flex-col"></div>
                 </div>
             </div>
         </div>
@@ -1768,10 +1835,10 @@ Hoje vivo separado.`
             const container = document.getElementById('timeline-container');
             if(container) {
                 container.innerHTML = TIMELINE.map(ev => `
-                    <div class="flex-none w-[300px] md:w-[400px] snap-center">
+                    <div class="timeline-item-wrap flex-none w-[300px] md:w-[400px] snap-center">
                         <div class="relative flex flex-col items-center">
-                            <div class="w-6 h-6 bg-[#5C1B1B] rounded-full border-4 border-white z-10 shadow-xl mb-10"></div>
-                            <div class="bg-[#FDFBF7] p-8 md:p-10 border border-[#E6DABB] shadow-2xl border-t-[8px] border-t-[#5C1B1B] w-full min-h-[300px]">
+                            <div class="timeline-node-dot w-6 h-6 bg-[#5C1B1B] rounded-full border-4 border-white z-10 mb-10"></div>
+                            <div class="timeline-item-card bg-[#FDFBF7] p-8 md:p-10 border border-[#E6DABB] border-t-[8px] border-t-[#5C1B1B] w-full min-h-[300px]">
                                 <div class="bg-[#5C1B1B] text-white px-4 py-1 text-xs font-western self-start mb-6 inline-block">${ev.year}</div>
                                 <h3 class="font-display text-2xl font-black mb-6 uppercase text-black leading-tight border-b border-[#E6DABB] pb-4">${ev.title}</h3>
                                 <p class="text-gray-700 leading-relaxed font-body text-lg opacity-90">${ev.description}</p>
@@ -3958,7 +4025,7 @@ Hoje vivo separado.`
         });
 
         try {
-            const response = await fetch(`assets/${lang}.json`);
+            const response = await fetch(`assets/${lang}.json?v=2`, { cache: 'no-cache' });
             if (!response.ok) throw new Error('Failed to load translations');
             const translations = await response.json();
             window.CURRENT_TRANSLATIONS = translations;
@@ -5205,5 +5272,6 @@ Hoje vivo separado.`
     }
   })();
 </script>
+<script src="./assets/phase2-motion.js" defer></script>
 </body>
 </html>
