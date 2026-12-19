@@ -162,11 +162,246 @@
             border: 4px solid #C5A059;
             box-shadow: 10px 10px 20px rgba(0,0,0,0.5), inset 2px 2px 5px rgba(255,255,255,0.1);
             position: relative;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            overflow: hidden;
         }
         .audio-player-container::before { 
             content: ""; position: absolute; right: 20px; top: 20px; bottom: 20px; width: 60px;
             background-image: radial-gradient(#000 20%, transparent 20%);
             background-size: 4px 4px; opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Rádio Fronteira — Visualizador, Progresso & Microinterações */
+        .vozes-visualizer-wrap {
+            content-visibility: auto;
+            contain-intrinsic-size: auto none auto 118px;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(92, 27, 27, 0.55) 0%, rgba(20, 14, 14, 0.92) 72%),
+                linear-gradient(180deg, rgba(16, 12, 12, 0.95) 0%, rgba(28, 13, 13, 0.95) 100%);
+            border: 1px solid rgba(197, 160, 89, 0.32);
+            box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.65), 0 4px 18px rgba(0, 0, 0, 0.3);
+        }
+        #vozes-visualizer {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+        }
+        .vozes-now-playing-text {
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .vozes-now-playing-text.is-switching {
+            opacity: 0;
+            transform: translateY(4px);
+        }
+        .vozes-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: rgba(92, 27, 27, 0.55);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            color: #E6DABB;
+            white-space: nowrap;
+        }
+        .vozes-status-pill.is-live {
+            background: rgba(197, 160, 89, 0.18);
+            border-color: rgba(197, 160, 89, 0.75);
+            color: #F4ECD8;
+        }
+        .vozes-status-pill.is-fallback {
+            background: rgba(168, 110, 43, 0.2);
+            border-color: rgba(229, 197, 123, 0.45);
+            color: #E5C57B;
+        }
+        .vozes-status-pill.is-error {
+            background: rgba(127, 29, 29, 0.65);
+            border-color: rgba(248, 113, 113, 0.6);
+            color: #FECACA;
+        }
+        .vozes-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: #9CA3AF;
+            flex-shrink: 0;
+        }
+        .vozes-status-pill.is-live .vozes-status-dot {
+            background: #E5C57B;
+        }
+        .vozes-status-pill.is-error .vozes-status-dot {
+            background: #F87171;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .vozes-status-pill.is-live .vozes-status-dot {
+                animation: vozesDotPulse 1.6s ease-in-out infinite;
+            }
+            #main-play-btn.is-playing::after {
+                content: "";
+                position: absolute;
+                inset: -5px;
+                border-radius: 9999px;
+                border: 1.5px solid rgba(197, 160, 89, 0.55);
+                pointer-events: none;
+                animation: vozesRingPulse 2.2s ease-out infinite;
+            }
+        }
+        @keyframes vozesDotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+        @keyframes vozesRingPulse {
+            0% { opacity: 0.7; transform: scale(0.96); }
+            100% { opacity: 0; transform: scale(1.24); }
+        }
+
+        /* Faixas da playlist */
+        .vozes-track-item {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.015);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+        }
+        .vozes-track-item:hover {
+            background: rgba(197, 160, 89, 0.08);
+            border-color: rgba(197, 160, 89, 0.22);
+        }
+        .vozes-track-item.is-active {
+            background: linear-gradient(90deg, rgba(92, 27, 27, 0.52) 0%, rgba(197, 160, 89, 0.08) 100%);
+            border-color: rgba(197, 160, 89, 0.45);
+        }
+        .vozes-track-item.is-failed {
+            border-color: rgba(248, 113, 113, 0.38);
+            background: rgba(92, 27, 27, 0.28);
+        }
+        .vozes-track-btn:focus-visible,
+        .vozes-ctrl-btn:focus-visible,
+        #vozes-seek:focus-visible,
+        #vozes-status-banner button:focus-visible {
+            outline: 2px solid #E5C57B;
+            outline-offset: 2px;
+        }
+
+        /* Barra de progresso compacta por faixa (<progress> nativo, pseudo-elementos separados) */
+        progress.vozes-track-progress {
+            appearance: none;
+            border: 0 solid;
+            overflow: clip;
+            width: 100%;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.14);
+            --progress-bar-fill: linear-gradient(90deg, #5C1B1B 0%, #C5A059 70%, #E5C57B 100%);
+        }
+        progress.vozes-track-progress::-webkit-progress-bar {
+            background: transparent;
+        }
+        progress.vozes-track-progress::-webkit-progress-value {
+            background: var(--progress-bar-fill);
+            border-radius: 9999px;
+            transition: inline-size 0.2s linear;
+        }
+        progress.vozes-track-progress::-moz-progress-bar {
+            background: var(--progress-bar-fill);
+            border-radius: 9999px;
+            transition: inline-size 0.2s linear;
+        }
+
+        /* Scrubber principal interativo */
+        #vozes-seek {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 9999px;
+            cursor: pointer;
+            background: linear-gradient(
+                to right,
+                #C5A059 0%,
+                #E5C57B var(--seek-progress, 0%),
+                rgba(255, 255, 255, 0.16) var(--seek-progress, 0%),
+                rgba(255, 255, 255, 0.16) 100%
+            );
+            transition: opacity 0.2s ease;
+        }
+        #vozes-seek:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+        #vozes-seek::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background: #F4ECD8;
+            border: 2px solid #5C1B1B;
+            box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.6);
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #vozes-seek:not(:disabled):hover::-webkit-slider-thumb,
+        #vozes-seek:not(:disabled):active::-webkit-slider-thumb {
+            transform: scale(1.22);
+        }
+        #vozes-seek::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background: #F4ECD8;
+            border: 2px solid #5C1B1B;
+            box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.6);
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #vozes-seek:not(:disabled):hover::-moz-range-thumb,
+        #vozes-seek:not(:disabled):active::-moz-range-thumb {
+            transform: scale(1.22);
+        }
+
+        /* Botões de transporte com microinterações táteis */
+        .vozes-ctrl-btn {
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+        }
+        .vozes-ctrl-btn:not(:disabled):hover {
+            transform: scale(1.08);
+        }
+        .vozes-ctrl-btn:not(:disabled):active {
+            transform: scale(0.94);
+        }
+        #main-play-btn {
+            position: relative;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .vozes-now-playing-text,
+            .vozes-track-item,
+            .vozes-ctrl-btn,
+            #vozes-seek::-webkit-slider-thumb,
+            #vozes-seek::-moz-range-thumb {
+                transition-duration: 0.4s;
+            }
+            .vozes-ctrl-btn:not(:disabled):hover,
+            .vozes-ctrl-btn:not(:disabled):active,
+            #vozes-seek:not(:disabled):hover::-webkit-slider-thumb,
+            #vozes-seek:not(:disabled):active::-webkit-slider-thumb {
+                transform: none;
+            }
         }
 
         /* Document Zoom Effect */
@@ -614,27 +849,66 @@
             </div>
 
             <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-                <div class="audio-player-container p-8 rounded-lg reveal-item flex flex-col">
-                    <div class="flex items-center justify-between mb-5 border-b border-[#C5A059]/30 pb-4 shrink-0">
-                        <div data-i18n="vozes.radio" class="text-[#C5A059] font-black tracking-widest text-xs uppercase">NO AR • ACERVO SONORO</div>
-                        <div class="flex items-center gap-3">
+                <div class="audio-player-container p-4 sm:p-8 rounded-lg reveal-item flex flex-col w-full min-w-0 max-w-full">
+                    <div class="relative z-10 flex items-center justify-between gap-2 mb-4 border-b border-[#C5A059]/30 pb-3.5 shrink-0 min-w-0">
+                        <div data-i18n="vozes.radio" class="text-[#C5A059] font-black tracking-widest text-[11px] sm:text-xs uppercase truncate">NO AR • ACERVO SONORO</div>
+                        <div class="flex items-center gap-3 shrink-0">
                             <button type="button" onclick="openVozesModal()" class="admin-only hidden bg-[#5C1B1B] text-[#F4ECD8] border border-[#C5A059]/60 px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider hover:bg-[#4A0E0E] transition-colors">+ Adicionar Áudio</button>
                             <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_red]"></div>
                         </div>
                     </div>
+
+                    <!-- Visualizador em Tempo Real (Web Audio API + Canvas com fallback suave) -->
+                    <div id="vozes-visualizer-wrap" class="vozes-visualizer-wrap relative z-10 rounded-md p-3 mb-4 shrink-0 w-full min-w-0 max-w-full">
+                        <div class="flex items-start justify-between gap-2 mb-2 min-w-0">
+                            <div id="vozes-now-playing" class="vozes-now-playing-text min-w-0 flex-1">
+                                <p id="vozes-now-title" class="font-display text-sm sm:text-base font-bold text-[#F4ECD8] truncate">Selecione uma faixa para ouvir</p>
+                                <p id="vozes-now-subtitle" class="text-[10px] text-[#C5A059]/85 uppercase tracking-[0.16em] truncate">Rádio da Fronteira</p>
+                            </div>
+                            <span id="vozes-status-pill" class="vozes-status-pill shrink-0">
+                                <span class="vozes-status-dot" aria-hidden="true"></span>
+                                <span id="vozes-status-label">Em pausa</span>
+                            </span>
+                        </div>
+                        <canvas id="vozes-visualizer" aria-hidden="true" class="w-full max-w-full h-20 sm:h-24 block rounded-sm"></canvas>
+                    </div>
+
+                    <!-- Aviso discreto de erro / fila -->
+                    <div id="vozes-status-banner" role="status" aria-live="polite" class="relative z-10 hidden mb-3 px-3 py-2.5 rounded-md bg-[#4A0E0E]/85 border border-[#C5A059]/45 text-xs text-[#F4ECD8] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0 w-full min-w-0">
+                        <span id="vozes-status-banner-msg" class="leading-snug min-w-0"></span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="vozes-retry-btn" class="px-2.5 py-1 rounded border border-[#C5A059]/70 text-[#E5C57B] hover:bg-[#C5A059] hover:text-black text-[10px] font-bold uppercase tracking-wider transition-colors">Tentar novamente</button>
+                            <button type="button" id="vozes-skip-btn" class="px-2.5 py-1 rounded bg-[#C5A059] text-black hover:bg-[#E5C57B] text-[10px] font-bold uppercase tracking-wider transition-colors">Próxima faixa</button>
+                        </div>
+                    </div>
                     
-                    <div id="vozes-track-list" class="space-y-5 max-h-[280px] overflow-y-auto pr-2 vozes-scroll">
+                    <div id="vozes-track-list" class="relative z-10 space-y-2.5 max-h-[310px] overflow-y-auto overflow-x-hidden pr-1 vozes-scroll w-full min-w-0">
                         <div class="text-sm text-gray-400">Carregando faixas da Rádio Fronteira...</div>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-[#C5A059]/20 flex justify-center gap-6 shrink-0">
-                        <button id="main-play-btn" onclick="toggleMainPlayer()" class="bg-[#C5A059] text-black w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
-                            <svg id="main-play-icon" class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        </button>
+                    <!-- Scrubber / Progresso Principal -->
+                    <div id="vozes-seek-wrap" class="relative z-10 mt-5 pt-3.5 border-t border-[#C5A059]/20 shrink-0 w-full min-w-0">
+                        <div class="flex items-center gap-3">
+                            <span id="vozes-time-current" class="text-[11px] font-mono text-[#E6DABB]/80 tabular-nums w-9 text-right shrink-0">0:00</span>
+                            <input type="range" id="vozes-seek" min="0" max="100" value="0" step="0.1" disabled aria-label="Progresso da faixa em reprodução" class="flex-1 min-w-0" />
+                            <span id="vozes-time-duration" class="text-[11px] font-mono text-[#E6DABB]/60 tabular-nums w-9 shrink-0">0:00</span>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-center gap-5">
+                            <button type="button" id="vozes-prev-btn" aria-label="Faixa anterior" class="vozes-ctrl-btn w-9 h-9 rounded-full border border-[#C5A059]/45 text-[#E6DABB] hover:border-[#C5A059] hover:text-[#E5C57B] hover:bg-[#5C1B1B]/40 flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                            </button>
+                            <button type="button" id="main-play-btn" onclick="toggleMainPlayer()" aria-label="Reproduzir faixa" class="vozes-ctrl-btn bg-gradient-to-b from-[#E5C57B] to-[#C5A059] text-[#1A120A] w-12 h-12 rounded-full flex items-center justify-center shadow-[0_6px_18px_rgba(197,160,89,0.3)] hover:brightness-105">
+                                <svg id="main-play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                            <button type="button" id="vozes-next-btn" aria-label="Próxima faixa" class="vozes-ctrl-btn w-9 h-9 rounded-full border border-[#C5A059]/45 text-[#E6DABB] hover:border-[#C5A059] hover:text-[#E5C57B] hover:bg-[#5C1B1B]/40 flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="text-center md:text-left reveal-item">
+                <div class="text-center md:text-left reveal-item min-w-0">
                     <div class="text-6xl text-[#C5A059] font-western opacity-50 mb-4">"</div>
                     <blockquote data-i18n="vozes.quote" class="font-display text-2xl md:text-4xl italic leading-relaxed text-white mb-6">
                         Se algum dia por acaso, não possa eu cantar vitória, que meus inimigos me matem, e assim cheio de glória eu peço a meus amigos que leiam a minha história.
@@ -3917,8 +4191,48 @@ Hoje vivo separado.`
   (function () {
     let vozesTracks = [];
     let currentVozesIdx = 0;
-    const vozesAudio = new Audio();
-    vozesAudio.preload = 'metadata';
+    let hasLoadedAnyTrack = false;
+    let loadToken = 0;
+    let isSeeking = false;
+    let consecutiveAutoSkips = 0;
+
+    // Blindagem CORS: define crossOrigin ANTES de qualquer atribuição de src
+    const primaryAudio = new Audio();
+    primaryAudio.crossOrigin = 'anonymous';
+    primaryAudio.preload = 'metadata';
+
+    // Instância secundária sem crossOrigin usada APENAS como fallback (Opção A)
+    // Evita silêncio forçado pelo Web Audio API quando uma URL externa não envia CORS
+    let fallbackAudio = null;
+    let activeAudio = primaryAudio;
+    let usingFallbackAudio = false;
+
+    // Estado do Web Audio API & Visualizador
+    let audioCtx = null;
+    let mediaSourceNode = null;
+    let analyser = null;
+    let freqData = null;
+    let audioContextBroken = false;
+    let visualizerFailed = false;
+    let silentFrameCount = 0;
+    let rafId = null;
+    let isVizVisible = true;
+    let isTabVisible = !document.hidden;
+    let wavePhase = 0;
+
+    const BAR_COUNT = 36;
+    const barValues = new Float32Array(BAR_COUNT);
+    const barPeaks = new Float32Array(BAR_COUNT);
+    const corsFallbackUrls = new Set();
+    const failedTracks = new Set();
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = reducedMotionQuery.matches;
+
+    function getTrackKey(track, idx) {
+      if (!track) return String(idx);
+      return track.id || track.url_mp3 || String(idx);
+    }
 
     function escapeVozes(str) {
       return String(str || '')
@@ -3928,12 +4242,165 @@ Hoje vivo separado.`
         .replace(/"/g, '&quot;');
     }
 
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const rem = total % 60;
+      return `${mins}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function setStatusPill(state, text) {
+      const pill = document.getElementById('vozes-status-pill');
+      const label = document.getElementById('vozes-status-label');
+      if (!pill || !label) return;
+      pill.classList.remove('is-live', 'is-fallback', 'is-error');
+      if (state === 'live') pill.classList.add('is-live');
+      else if (state === 'fallback') pill.classList.add('is-fallback');
+      else if (state === 'error') pill.classList.add('is-error');
+      label.textContent = text;
+    }
+
+    function updateStatusPill() {
+      const track = vozesTracks[currentVozesIdx];
+      if (track && failedTracks.has(getTrackKey(track, currentVozesIdx))) {
+        setStatusPill('error', 'Indisponível');
+        return;
+      }
+      if (!activeAudio.paused && !activeAudio.ended) {
+        if (visualizerFailed || usingFallbackAudio) {
+          setStatusPill('fallback', 'Onda suave');
+        } else {
+          setStatusPill('live', 'No ar');
+        }
+      } else if (hasLoadedAnyTrack && (visualizerFailed || usingFallbackAudio)) {
+        setStatusPill('fallback', 'Modo suave');
+      } else {
+        setStatusPill('idle', 'Em pausa');
+      }
+    }
+
+    function showErrorBanner(message) {
+      const banner = document.getElementById('vozes-status-banner');
+      const msgEl = document.getElementById('vozes-status-banner-msg');
+      const skipBtn = document.getElementById('vozes-skip-btn');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      if (skipBtn) skipBtn.disabled = vozesTracks.length <= 1;
+      banner.classList.remove('hidden');
+    }
+
+    function hideErrorBanner() {
+      const banner = document.getElementById('vozes-status-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function updateNowPlaying(track, animate) {
+      const wrap = document.getElementById('vozes-now-playing');
+      const titleEl = document.getElementById('vozes-now-title');
+      const subEl = document.getElementById('vozes-now-subtitle');
+      if (!titleEl || !subEl) return;
+      const nextTitle = track ? (track.titulo || 'Sem título') : 'Selecione uma faixa para ouvir';
+      const nextSub = track ? (track.subtitulo || 'Rádio da Fronteira') : 'Rádio da Fronteira';
+      if (titleEl.textContent === nextTitle && subEl.textContent === nextSub) return;
+
+      if (wrap && animate && !prefersReducedMotion) {
+        wrap.classList.add('is-switching');
+        setTimeout(() => {
+          titleEl.textContent = nextTitle;
+          subEl.textContent = nextSub;
+          wrap.classList.remove('is-switching');
+        }, 120);
+      } else {
+        titleEl.textContent = nextTitle;
+        subEl.textContent = nextSub;
+      }
+    }
+
     function updateMainPlayIcon() {
+      const btn = document.getElementById('main-play-btn');
       const icon = document.getElementById('main-play-icon');
-      if (!icon) return;
-      icon.innerHTML = vozesAudio.paused
-        ? '<path d="M8 5v14l11-7z"/>'
-        : '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      const isPlaying = !activeAudio.paused && !activeAudio.ended;
+      if (icon) {
+        icon.innerHTML = isPlaying
+          ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        icon.classList.toggle('ml-0.5', !isPlaying);
+      }
+      if (btn) {
+        btn.classList.toggle('is-playing', isPlaying);
+        btn.setAttribute('aria-label', isPlaying ? 'Pausar faixa' : 'Reproduzir faixa');
+      }
+    }
+
+    function updateTransportButtons() {
+      const prevBtn = document.getElementById('vozes-prev-btn');
+      const nextBtn = document.getElementById('vozes-next-btn');
+      const hasMultiple = vozesTracks.length > 1;
+      if (prevBtn) prevBtn.disabled = !hasMultiple;
+      if (nextBtn) nextBtn.disabled = !hasMultiple;
+    }
+
+    function updateProgressUI() {
+      const seekEl = document.getElementById('vozes-seek');
+      const curEl = document.getElementById('vozes-time-current');
+      const durEl = document.getElementById('vozes-time-duration');
+      const duration = activeAudio.duration;
+      const current = activeAudio.currentTime || 0;
+      const validDuration = Number.isFinite(duration) && duration > 0;
+      const pct = validDuration ? Math.min(100, (current / duration) * 100) : 0;
+
+      if (curEl) curEl.textContent = formatTime(current);
+      if (durEl) durEl.textContent = validDuration ? formatTime(duration) : '0:00';
+      if (seekEl) {
+        seekEl.disabled = !validDuration;
+        if (!isSeeking) {
+          seekEl.value = pct.toFixed(1);
+          seekEl.style.setProperty('--seek-progress', `${pct.toFixed(2)}%`);
+        }
+      }
+
+      const activeProgress = document.querySelector(`#vozes-track-${currentVozesIdx} progress.vozes-track-progress`);
+      if (activeProgress) {
+        activeProgress.value = validDuration ? pct : 0;
+      }
+    }
+
+    function syncTrackListUI() {
+      const isPlaying = !activeAudio.paused && !activeAudio.ended;
+      vozesTracks.forEach((t, idx) => {
+        const item = document.getElementById(`vozes-track-${idx}`);
+        if (!item) return;
+        const isCurrent = idx === currentVozesIdx && hasLoadedAnyTrack;
+        const isFailed = failedTracks.has(getTrackKey(t, idx));
+        const iconSpan = item.querySelector('.vozes-track-icon');
+        const titleEl = item.querySelector('.vozes-track-title');
+        const errorBadge = item.querySelector('.vozes-track-error');
+        const progressEl = item.querySelector('progress.vozes-track-progress');
+
+        item.classList.toggle('is-active', isCurrent);
+        item.classList.toggle('is-failed', isFailed);
+
+        if (iconSpan) {
+          iconSpan.textContent = isFailed ? '!' : (isCurrent && isPlaying ? '⏸' : '▶');
+        }
+        if (titleEl) {
+          titleEl.classList.toggle('text-white', isCurrent);
+          titleEl.classList.toggle('text-white/75', !isCurrent && !isFailed);
+          titleEl.classList.toggle('text-red-200', isFailed);
+        }
+        if (errorBadge) {
+          errorBadge.classList.toggle('hidden', !isFailed);
+        }
+        if (progressEl) {
+          progressEl.classList.toggle('hidden', !isCurrent || isFailed);
+          if (!isCurrent) progressEl.value = 0;
+        }
+      });
+
+      updateMainPlayIcon();
+      updateStatusPill();
+      updateTransportButtons();
     }
 
     function renderVozesTracks() {
@@ -3941,36 +4408,541 @@ Hoje vivo separado.`
       if (!list) return;
       if (!vozesTracks.length) {
         list.innerHTML = '<div class="text-sm text-gray-400">Nenhuma faixa ativa no momento.</div>';
+        updateTransportButtons();
+        updateNowPlaying(null, false);
+        updateStatusPill();
         return;
       }
 
       list.innerHTML = vozesTracks.map((t, idx) => {
-        const isCurrent = idx === currentVozesIdx;
-        const isPlaying = isCurrent && !vozesAudio.paused;
-        const titleColor = isCurrent ? 'text-white' : 'text-white/70';
-        const iconChar = isPlaying ? '⏸' : '▶';
-        const progress = isCurrent && vozesAudio.duration > 0
-          ? Math.min(100, Math.round((vozesAudio.currentTime / vozesAudio.duration) * 100))
+        const isCurrent = idx === currentVozesIdx && hasLoadedAnyTrack;
+        const isPlaying = isCurrent && !activeAudio.paused && !activeAudio.ended;
+        const isFailed = failedTracks.has(getTrackKey(t, idx));
+        const titleColor = isFailed ? 'text-red-200' : (isCurrent ? 'text-white' : 'text-white/75');
+        const iconChar = isFailed ? '!' : (isPlaying ? '⏸' : '▶');
+        const progress = isCurrent && Number.isFinite(activeAudio.duration) && activeAudio.duration > 0
+          ? Math.min(100, (activeAudio.currentTime / activeAudio.duration) * 100)
           : 0;
 
         return `
-          <div id="vozes-track-${idx}" class="group">
-            <div class="flex items-start justify-between gap-2">
-              <div class="cursor-pointer flex-1" onclick="playVozesTrack(${idx})">
-                <h4 class="font-display text-xl ${titleColor} group-hover:text-[#C5A059] transition-colors">${iconChar} ${escapeVozes(t.titulo)}</h4>
-                <p class="text-xs text-gray-400 uppercase tracking-widest mt-1 ml-6">${escapeVozes(t.subtitulo || '')}</p>
-              </div>
+          <div id="vozes-track-${idx}" class="vozes-track-item group ${isCurrent ? 'is-active' : ''} ${isFailed ? 'is-failed' : ''}">
+            <div class="flex items-start justify-between gap-2 min-w-0">
+              <button type="button" class="vozes-track-btn text-left cursor-pointer w-full flex-1 min-w-0 bg-transparent border-0 p-0 overflow-hidden" onclick="playVozesTrack(${idx})">
+                <span class="flex items-baseline gap-2.5 min-w-0 w-full">
+                  <span class="vozes-track-icon inline-flex w-4 justify-center text-xs text-[#C5A059] shrink-0" aria-hidden="true">${iconChar}</span>
+                  <span class="vozes-track-title font-display text-sm sm:text-lg ${titleColor} group-hover:text-[#E5C57B] transition-colors truncate flex-1 min-w-0">${escapeVozes(t.titulo)}</span>
+                </span>
+                <span class="flex items-center gap-2 mt-0.5 ml-6 min-w-0">
+                  <span class="text-[10px] sm:text-[11px] text-gray-400 uppercase tracking-wider sm:tracking-widest truncate min-w-0">${escapeVozes(t.subtitulo || '')}</span>
+                  <span class="vozes-track-error ${isFailed ? '' : 'hidden'} text-[10px] font-bold uppercase tracking-wider text-red-300 shrink-0">• Áudio indisponível</span>
+                </span>
+              </button>
               <div class="admin-only hidden flex items-center gap-1.5 shrink-0 pt-1">
                 <button type="button" onclick="openVozesModal('${t.id}')" class="text-[10px] uppercase font-bold px-2 py-0.5 rounded border border-[#C5A059]/50 text-[#C5A059] hover:bg-[#C5A059] hover:text-black">Editar</button>
                 <button type="button" onclick="deleteVozesTrack('${t.id}')" class="text-[10px] uppercase font-bold px-2 py-0.5 rounded border border-red-400/50 text-red-300 hover:bg-red-600 hover:text-white">Excluir</button>
               </div>
             </div>
-            ${isCurrent ? `<div class="w-full bg-gray-700 h-1 mt-3 rounded-full overflow-hidden"><div id="vozes-progress-bar" class="bg-[#C5A059] h-full transition-all" style="width:${progress}%"></div></div>` : ''}
+            <progress class="vozes-track-progress mt-2.5 ${isCurrent && !isFailed ? '' : 'hidden'}" max="100" value="${progress.toFixed(1)}" aria-label="Progresso de ${escapeVozes(t.titulo)}"></progress>
           </div>
         `;
       }).join('');
 
       if (typeof checkAdminUI === 'function') checkAdminUI();
+      updateMainPlayIcon();
+      updateTransportButtons();
+      updateStatusPill();
+      updateProgressUI();
+      if (vozesTracks[currentVozesIdx] && !hasLoadedAnyTrack) {
+        updateNowPlaying(vozesTracks[currentVozesIdx], false);
+      }
+    }
+
+    // --- WEB AUDIO API & CANVAS VISUALIZER ---
+    const vizCanvas = document.getElementById('vozes-visualizer');
+    const vizCtx = vizCanvas ? vizCanvas.getContext('2d') : null;
+    let vizWidth = 0;
+    let vizHeight = 0;
+
+    function resizeVisualizer() {
+      if (!vizCanvas || !vizCtx) return;
+      const rect = vizCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      vizWidth = rect.width;
+      vizHeight = rect.height;
+      vizCanvas.width = Math.round(rect.width * dpr);
+      vizCanvas.height = Math.round(rect.height * dpr);
+      vizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawVisualizerFrame(0);
+    }
+
+    function ensureAudioGraph() {
+      if (usingFallbackAudio || audioContextBroken) return false;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          audioContextBroken = true;
+          visualizerFailed = true;
+          return false;
+        }
+        if (!audioCtx) {
+          audioCtx = new AudioCtx();
+        }
+        if (!mediaSourceNode) {
+          mediaSourceNode = audioCtx.createMediaElementSource(primaryAudio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          analyser.smoothingTimeConstant = 0.82;
+          analyser.minDecibels = -88;
+          analyser.maxDecibels = -18;
+          mediaSourceNode.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return true;
+      } catch (err) {
+        console.warn('Rádio Fronteira: Web Audio API indisponível, ativando onda decorativa.', err);
+        audioContextBroken = true;
+        visualizerFailed = true;
+        updateStatusPill();
+        return false;
+      }
+    }
+
+    function drawRoundedBar(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x, y + h);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawFallbackWaves(ctx, w, h, isPlaying, energy) {
+      const midY = h * 0.56;
+      const waves = [
+        { amp: h * 0.24 * energy, freq: 2.1, speed: 1.0, alpha: 0.35, color: '#5C1B1B', lineWidth: 2.5 },
+        { amp: h * 0.20 * energy, freq: 3.0, speed: 1.45, alpha: 0.55, color: '#A86E2B', lineWidth: 1.8 },
+        { amp: h * 0.14 * energy, freq: 4.2, speed: 2.0, alpha: 0.9, color: '#E5C57B', lineWidth: 1.6 }
+      ];
+
+      waves.forEach((wv, idx) => {
+        ctx.save();
+        ctx.beginPath();
+        const phaseOffset = idx * 1.15;
+        for (let x = 0; x <= w; x += 3) {
+          const nx = x / w;
+          const envelope = Math.sin(nx * Math.PI);
+          const y = midY + Math.sin(nx * Math.PI * 2 * wv.freq + wavePhase * wv.speed + phaseOffset) * wv.amp * envelope;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = wv.color;
+        ctx.globalAlpha = isPlaying ? wv.alpha : wv.alpha * 0.35;
+        ctx.lineWidth = wv.lineWidth;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Barras suaves decorativas no fundo em sincronia com a senoide
+      const gap = w / BAR_COUNT;
+      const barW = Math.max(2, gap * 0.52);
+      const baseLine = h - 4;
+      const grad = ctx.createLinearGradient(0, 6, 0, baseLine);
+      grad.addColorStop(0, 'rgba(229, 197, 123, 0.55)');
+      grad.addColorStop(0.55, 'rgba(197, 160, 89, 0.32)');
+      grad.addColorStop(1, 'rgba(92, 27, 27, 0.28)');
+      ctx.fillStyle = grad;
+
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const nx = (i + 0.5) / BAR_COUNT;
+        const env = Math.sin(nx * Math.PI);
+        const target = isPlaying
+          ? (0.14 + 0.42 * env * (0.55 + 0.45 * Math.sin(wavePhase * 1.8 + i * 0.45)))
+          : 0.04;
+        barValues[i] += (target - barValues[i]) * (prefersReducedMotion ? 0.08 : 0.14);
+        const bh = Math.max(2, barValues[i] * (h - 14));
+        drawRoundedBar(ctx, i * gap + (gap - barW) / 2, baseLine - bh, barW, bh, 2);
+      }
+    }
+
+    function drawVisualizerFrame(dt) {
+      if (!vizCtx || vizWidth <= 0 || vizHeight <= 0) return;
+      const ctx = vizCtx;
+      const w = vizWidth;
+      const h = vizHeight;
+      const isPlaying = !activeAudio.paused && !activeAudio.ended;
+      const baseLine = h - 4;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Linha de horizonte sutil
+      ctx.fillStyle = 'rgba(197, 160, 89, 0.18)';
+      ctx.fillRect(0, baseLine, w, 1);
+
+      const useRealFFT = !visualizerFailed && !usingFallbackAudio && analyser && freqData;
+      let maxEnergy = 0;
+
+      if (useRealFFT && isPlaying) {
+        analyser.getByteFrequencyData(freqData);
+        let sum = 0;
+        for (let i = 0; i < freqData.length; i++) sum += freqData[i];
+
+        // Detector de buffer silencioso (ex.: bloqueio CORS ou stream sem dados)
+        if (sum === 0 && !activeAudio.muted && activeAudio.volume > 0 && activeAudio.currentTime > 1.0) {
+          silentFrameCount++;
+          if (silentFrameCount >= 150) {
+            visualizerFailed = true;
+            console.warn('Rádio Fronteira: leitura de frequências silenciosa (possível CORS); ativando onda decorativa.');
+            updateStatusPill();
+          }
+        } else if (sum > 0) {
+          silentFrameCount = 0;
+        }
+      }
+
+      if (visualizerFailed || usingFallbackAudio || (!useRealFFT && isPlaying)) {
+        const speedMult = prefersReducedMotion ? 0.25 : 1.0;
+        if (isPlaying) wavePhase += (dt || 0.016) * 2.2 * speedMult;
+        const energy = isPlaying ? (prefersReducedMotion ? 0.38 : 1.0) : 0.18;
+        drawFallbackWaves(ctx, w, h, isPlaying, energy);
+        maxEnergy = isPlaying ? 0.5 : Math.max(...barValues);
+      } else {
+        const gap = w / BAR_COUNT;
+        const barW = Math.max(2, gap * 0.58);
+        const grad = ctx.createLinearGradient(0, 4, 0, baseLine);
+        grad.addColorStop(0, '#E5C57B');
+        grad.addColorStop(0.35, '#C5A059');
+        grad.addColorStop(0.72, '#9A5F28');
+        grad.addColorStop(1, '#5C1B1B');
+
+        const usableBins = freqData ? Math.min(freqData.length, 48) : BAR_COUNT;
+        for (let i = 0; i < BAR_COUNT; i++) {
+          let target = 0.04;
+          if (isPlaying && freqData) {
+            const binStart = Math.floor((i / BAR_COUNT) * usableBins);
+            const binEnd = Math.max(binStart + 1, Math.floor(((i + 1) / BAR_COUNT) * usableBins));
+            let acc = 0;
+            for (let b = binStart; b < binEnd; b++) acc += freqData[b];
+            const raw = (acc / (binEnd - binStart)) / 255;
+            // Leve reforço perceptivo para agudos e contenção para reduced motion
+            const tilt = 0.85 + (i / BAR_COUNT) * 0.35;
+            const scaled = Math.min(1, Math.pow(raw * tilt, 0.88));
+            target = prefersReducedMotion ? Math.max(0.06, scaled * 0.55) : Math.max(0.05, scaled);
+          }
+
+          const smoothing = target > barValues[i]
+            ? (prefersReducedMotion ? 0.12 : 0.34)
+            : (prefersReducedMotion ? 0.08 : 0.14);
+          barValues[i] += (target - barValues[i]) * smoothing;
+
+          if (barValues[i] > barPeaks[i]) {
+            barPeaks[i] = barValues[i];
+          } else {
+            barPeaks[i] = Math.max(barValues[i], barPeaks[i] - (prefersReducedMotion ? 0.004 : 0.012));
+          }
+
+          if (barValues[i] > maxEnergy) maxEnergy = barValues[i];
+
+          const bh = Math.max(2, barValues[i] * (h - 14));
+          const x = i * gap + (gap - barW) / 2;
+          ctx.fillStyle = grad;
+          drawRoundedBar(ctx, x, baseLine - bh, barW, bh, 2);
+
+          // Pico dourado discreto (design engineering)
+          if (!prefersReducedMotion && barPeaks[i] > 0.08) {
+            const py = Math.max(2, baseLine - barPeaks[i] * (h - 14) - 3);
+            ctx.fillStyle = 'rgba(244, 236, 216, 0.72)';
+            ctx.fillRect(x, py, barW, 1.5);
+          }
+        }
+      }
+
+      // Reflexo/onda suave superior sutil quando tocando
+      if (isPlaying && !visualizerFailed && !usingFallbackAudio && !prefersReducedMotion) {
+        wavePhase += (dt || 0.016) * 2.0;
+        ctx.save();
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 6) {
+          const nx = x / w;
+          const env = Math.sin(nx * Math.PI);
+          const y = baseLine - 2 - (Math.sin(nx * Math.PI * 6 + wavePhase) * 3 + 3) * env * Math.max(0.2, maxEnergy);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(229, 197, 123, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      return maxEnergy;
+    }
+
+    let lastRafTs = 0;
+    function vizLoop(ts) {
+      rafId = null;
+      if (!isVizVisible || !isTabVisible) return;
+      const dt = lastRafTs ? Math.min(0.05, (ts - lastRafTs) / 1000) : 0.016;
+      lastRafTs = ts;
+
+      const energy = drawVisualizerFrame(dt);
+      const isPlaying = !activeAudio.paused && !activeAudio.ended;
+      if (isPlaying || energy > 0.045) {
+        rafId = requestAnimationFrame(vizLoop);
+      } else {
+        lastRafTs = 0;
+      }
+    }
+
+    function startVizLoop() {
+      if (rafId || !isVizVisible || !isTabVisible || !vizCtx) return;
+      lastRafTs = 0;
+      rafId = requestAnimationFrame(vizLoop);
+    }
+
+    function stopVizLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastRafTs = 0;
+    }
+
+    function setupVisualizerLifecycle() {
+      const wrap = document.getElementById('vozes-visualizer-wrap');
+      if (wrap) {
+        if ('contentVisibility' in document.documentElement.style) {
+          wrap.addEventListener('contentvisibilityautostatechange', (event) => {
+            isVizVisible = !event.skipped;
+            if (isVizVisible) {
+              resizeVisualizer();
+              startVizLoop();
+            } else {
+              stopVizLoop();
+            }
+          });
+        } else if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              isVizVisible = entry.isIntersecting;
+              if (isVizVisible) {
+                resizeVisualizer();
+                startVizLoop();
+              } else {
+                stopVizLoop();
+              }
+            });
+          }, { rootMargin: '200px' });
+          obs.observe(wrap);
+        }
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(() => resizeVisualizer());
+          ro.observe(wrap);
+        } else {
+          window.addEventListener('resize', resizeVisualizer);
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        isTabVisible = !document.hidden;
+        if (isTabVisible && isVizVisible) startVizLoop();
+        else stopVizLoop();
+      });
+
+      const onMotionChange = (e) => {
+        prefersReducedMotion = e.matches;
+        drawVisualizerFrame(0);
+      };
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener('change', onMotionChange);
+      } else if (reducedMotionQuery.addListener) {
+        reducedMotionQuery.addListener(onMotionChange);
+      }
+
+      resizeVisualizer();
+    }
+
+    // --- GESTÃO DE ÁUDIO E FALLBACK CORS (OPÇÃO A) ---
+    function ensureFallbackAudio() {
+      if (fallbackAudio) return fallbackAudio;
+      fallbackAudio = new Audio();
+      fallbackAudio.preload = 'metadata';
+      attachAudioListeners(fallbackAudio, true);
+      return fallbackAudio;
+    }
+
+    function pauseAllExcept(target) {
+      if (primaryAudio !== target && !primaryAudio.paused) primaryAudio.pause();
+      if (fallbackAudio && fallbackAudio !== target && !fallbackAudio.paused) fallbackAudio.pause();
+    }
+
+    function handleTrackFailure(track, idx, reason) {
+      const key = getTrackKey(track, idx);
+      failedTracks.add(key);
+      console.warn(`Rádio Fronteira: falha na faixa "${track.titulo}" (${track.url_mp3}):`, reason);
+      syncTrackListUI();
+      showErrorBanner(`Não foi possível carregar "${track.titulo}". Avance para a próxima faixa ou tente novamente.`);
+      stopVizLoop();
+      drawVisualizerFrame(0);
+    }
+
+    function attemptPlay(audioEl, track, idx, token) {
+      const playPromise = audioEl.play();
+      if (!playPromise || typeof playPromise.catch !== 'function') return;
+      playPromise.catch((err) => {
+        if (token !== loadToken || audioEl !== activeAudio) return;
+        if (err && err.name === 'AbortError') return; // troca rápida de faixa
+        if (err && err.name === 'NotAllowedError') {
+          syncTrackListUI();
+          return;
+        }
+        if (!usingFallbackAudio && track && track.url_mp3 && !corsFallbackUrls.has(track.url_mp3)) {
+          triggerCorsFallback(track, idx, token, err);
+          return;
+        }
+        handleTrackFailure(track, idx, err);
+      });
+    }
+
+    function triggerCorsFallback(track, idx, token, err) {
+      if (token !== loadToken) return;
+      console.warn('Rádio Fronteira: recarregando faixa sem crossOrigin (Opção A) e ativando visualizerFailed:', track.url_mp3, err);
+      corsFallbackUrls.add(track.url_mp3);
+      visualizerFailed = true;
+      usingFallbackAudio = true;
+
+      const fb = ensureFallbackAudio();
+      pauseAllExcept(fb);
+      activeAudio = fb;
+      fb.src = track.url_mp3;
+      fb.load();
+      syncTrackListUI();
+      startVizLoop();
+      attemptPlay(fb, track, idx, token);
+    }
+
+    function attachAudioListeners(audioEl, isFallback) {
+      audioEl.addEventListener('play', () => {
+        if (audioEl !== activeAudio) return;
+        consecutiveAutoSkips = 0;
+        if (!isFallback) ensureAudioGraph();
+        syncTrackListUI();
+        startVizLoop();
+      });
+
+      audioEl.addEventListener('pause', () => {
+        if (audioEl !== activeAudio) return;
+        syncTrackListUI();
+        startVizLoop(); // permite decaimento suave até repouso
+      });
+
+      audioEl.addEventListener('loadedmetadata', () => {
+        if (audioEl !== activeAudio) return;
+        updateProgressUI();
+      });
+
+      audioEl.addEventListener('timeupdate', () => {
+        if (audioEl !== activeAudio) return;
+        updateProgressUI();
+      });
+
+      audioEl.addEventListener('ended', () => {
+        if (audioEl !== activeAudio) return;
+        advanceToNextPlayable(true);
+      });
+
+      audioEl.addEventListener('error', () => {
+        if (audioEl !== activeAudio) return;
+        const track = vozesTracks[currentVozesIdx];
+        if (!track || !audioEl.getAttribute('src')) return;
+        const token = loadToken;
+
+        if (!isFallback && !corsFallbackUrls.has(track.url_mp3)) {
+          triggerCorsFallback(track, currentVozesIdx, token, audioEl.error);
+          return;
+        }
+        handleTrackFailure(track, currentVozesIdx, audioEl.error || 'Erro de rede');
+        if (consecutiveAutoSkips < vozesTracks.length) {
+          consecutiveAutoSkips++;
+          advanceToNextPlayable(true);
+        }
+      });
+    }
+
+    attachAudioListeners(primaryAudio, false);
+
+    function advanceToNextPlayable(isAuto) {
+      if (!vozesTracks.length) return;
+      if (vozesTracks.length === 1 && isAuto) {
+        updateMainPlayIcon();
+        return;
+      }
+      for (let step = 1; step <= vozesTracks.length; step++) {
+        const nextIdx = (currentVozesIdx + step) % vozesTracks.length;
+        if (isAuto && nextIdx <= currentVozesIdx && currentVozesIdx === vozesTracks.length - 1 && step === 1) {
+          // Fim natural da fila
+          syncTrackListUI();
+          return;
+        }
+        const candidate = vozesTracks[nextIdx];
+        if (!failedTracks.has(getTrackKey(candidate, nextIdx))) {
+          window.playVozesTrack(nextIdx);
+          return;
+        }
+      }
+      showErrorBanner('Nenhuma faixa pôde ser reproduzida no momento. Verifique sua conexão e tente novamente.');
+    }
+
+    function loadAndPlayIndex(idx, forceFreshRetry) {
+      const track = vozesTracks[idx];
+      if (!track) return;
+
+      const key = getTrackKey(track, idx);
+      if (forceFreshRetry) {
+        failedTracks.delete(key);
+        corsFallbackUrls.delete(track.url_mp3);
+      }
+
+      const token = ++loadToken;
+      currentVozesIdx = idx;
+      hasLoadedAnyTrack = true;
+      silentFrameCount = 0;
+      hideErrorBanner();
+
+      const useFb = !forceFreshRetry && corsFallbackUrls.has(track.url_mp3);
+      usingFallbackAudio = useFb;
+      visualizerFailed = useFb || audioContextBroken;
+
+      const targetAudio = useFb ? ensureFallbackAudio() : primaryAudio;
+      pauseAllExcept(targetAudio);
+      activeAudio = targetAudio;
+
+      if (!useFb) {
+        primaryAudio.crossOrigin = 'anonymous';
+        ensureAudioGraph();
+      }
+
+      targetAudio.src = track.url_mp3;
+      updateNowPlaying(track, true);
+      updateProgressUI();
+      syncTrackListUI();
+      startVizLoop();
+      attemptPlay(targetAudio, track, idx, token);
+
+      const activeEl = document.getElementById(`vozes-track-${idx}`);
+      if (activeEl) {
+        activeEl.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
     }
 
     window.loadVozesAudios = async function () {
@@ -3992,48 +4964,108 @@ Hoje vivo separado.`
     window.playVozesTrack = function (idx) {
       const track = vozesTracks[idx];
       if (!track) return;
-      if (currentVozesIdx === idx && vozesAudio.src) {
-        if (vozesAudio.paused) vozesAudio.play().catch(() => {});
-        else vozesAudio.pause();
-      } else {
-        currentVozesIdx = idx;
-        vozesAudio.src = track.url_mp3;
-        vozesAudio.play().catch(() => {});
+      consecutiveAutoSkips = 0;
+      const key = getTrackKey(track, idx);
+
+      if (hasLoadedAnyTrack && currentVozesIdx === idx && activeAudio.getAttribute('src') && !failedTracks.has(key)) {
+        if (activeAudio.paused) {
+          if (!usingFallbackAudio) ensureAudioGraph();
+          attemptPlay(activeAudio, track, idx, loadToken);
+        } else {
+          activeAudio.pause();
+        }
+        syncTrackListUI();
+        return;
       }
-      renderVozesTracks();
-      updateMainPlayIcon();
-      const activeEl = document.getElementById(`vozes-track-${idx}`);
-      if (activeEl) {
-        activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      }
+
+      loadAndPlayIndex(idx, failedTracks.has(key));
     };
 
     window.toggleMainPlayer = function () {
       if (!vozesTracks.length) return;
-      if (!vozesAudio.src) {
-        window.playVozesTrack(0);
-      } else if (vozesAudio.paused) {
-        vozesAudio.play().catch(() => {});
+      if (!hasLoadedAnyTrack || !activeAudio.getAttribute('src')) {
+        window.playVozesTrack(currentVozesIdx || 0);
+      } else if (activeAudio.paused) {
+        const track = vozesTracks[currentVozesIdx];
+        if (track && failedTracks.has(getTrackKey(track, currentVozesIdx))) {
+          loadAndPlayIndex(currentVozesIdx, true);
+        } else {
+          if (!usingFallbackAudio) ensureAudioGraph();
+          attemptPlay(activeAudio, track, currentVozesIdx, loadToken);
+        }
       } else {
-        vozesAudio.pause();
+        activeAudio.pause();
       }
     };
 
-    vozesAudio.addEventListener('play', () => { renderVozesTracks(); updateMainPlayIcon(); });
-    vozesAudio.addEventListener('pause', () => { renderVozesTracks(); updateMainPlayIcon(); });
-    vozesAudio.addEventListener('timeupdate', () => {
-      const bar = document.getElementById('vozes-progress-bar');
-      if (bar && vozesAudio.duration > 0) {
-        bar.style.width = `${Math.min(100, (vozesAudio.currentTime / vozesAudio.duration) * 100)}%`;
-      }
-    });
-    vozesAudio.addEventListener('ended', () => {
-      if (currentVozesIdx < vozesTracks.length - 1) {
-        window.playVozesTrack(currentVozesIdx + 1);
-      } else {
-        updateMainPlayIcon();
-      }
-    });
+    // Eventos de Seek, Anterior, Próxima e Banner de Erro
+    const seekInput = document.getElementById('vozes-seek');
+    if (seekInput) {
+      seekInput.addEventListener('input', () => {
+        isSeeking = true;
+        const pct = parseFloat(seekInput.value) || 0;
+        seekInput.style.setProperty('--seek-progress', `${pct.toFixed(2)}%`);
+        const curEl = document.getElementById('vozes-time-current');
+        if (curEl && Number.isFinite(activeAudio.duration) && activeAudio.duration > 0) {
+          curEl.textContent = formatTime((pct / 100) * activeAudio.duration);
+        }
+      });
+      const commitSeek = () => {
+        if (Number.isFinite(activeAudio.duration) && activeAudio.duration > 0) {
+          const pct = parseFloat(seekInput.value) || 0;
+          activeAudio.currentTime = (pct / 100) * activeAudio.duration;
+        }
+        isSeeking = false;
+      };
+      seekInput.addEventListener('change', commitSeek);
+      seekInput.addEventListener('pointerup', () => { if (isSeeking) commitSeek(); });
+    }
+
+    const prevBtnEl = document.getElementById('vozes-prev-btn');
+    if (prevBtnEl) {
+      prevBtnEl.addEventListener('click', () => {
+        if (!vozesTracks.length) return;
+        consecutiveAutoSkips = 0;
+        if (hasLoadedAnyTrack && activeAudio.currentTime > 4) {
+          activeAudio.currentTime = 0;
+          updateProgressUI();
+          return;
+        }
+        const prevIdx = (currentVozesIdx - 1 + vozesTracks.length) % vozesTracks.length;
+        window.playVozesTrack(prevIdx);
+      });
+    }
+
+    const nextBtnEl = document.getElementById('vozes-next-btn');
+    if (nextBtnEl) {
+      nextBtnEl.addEventListener('click', () => {
+        if (!vozesTracks.length) return;
+        consecutiveAutoSkips = 0;
+        const nextIdx = (currentVozesIdx + 1) % vozesTracks.length;
+        window.playVozesTrack(nextIdx);
+      });
+    }
+
+    const retryBtnEl = document.getElementById('vozes-retry-btn');
+    if (retryBtnEl) {
+      retryBtnEl.addEventListener('click', () => {
+        if (!vozesTracks[currentVozesIdx]) return;
+        consecutiveAutoSkips = 0;
+        loadAndPlayIndex(currentVozesIdx, true);
+      });
+    }
+
+    const skipBtnEl = document.getElementById('vozes-skip-btn');
+    if (skipBtnEl) {
+      skipBtnEl.addEventListener('click', () => {
+        if (vozesTracks.length <= 1) return;
+        consecutiveAutoSkips = 0;
+        const nextIdx = (currentVozesIdx + 1) % vozesTracks.length;
+        window.playVozesTrack(nextIdx);
+      });
+    }
+
+    setupVisualizerLifecycle();
 
     window.openVozesModal = function (trackId) {
       const modal = document.getElementById('vozes-admin-modal');
