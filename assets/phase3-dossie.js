@@ -12,7 +12,6 @@
     const LEAFLET_JS = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
     const TOPOJSON_JS = 'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js';
     const WORLD_ATLAS_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
-    const CHART_JS = 'https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js';
 
     const reducedMotionQuery = window.matchMedia
         ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -848,175 +847,6 @@
     }
 
     // ------------------------------------------------------------------
-    // 3. Gráficos Comparativos Chart.js 4.5.1 (sob demanda em #contexto)
-    // ------------------------------------------------------------------
-    let chartRev = null;
-    let chartLand = null;
-    let chartsLoaded = false;
-    let chartsLoading = false;
-
-    function buildCharts() {
-        if (typeof window.Chart === 'undefined') return;
-        const revCanvas = document.getElementById('p3-chart-revenue');
-        const landCanvas = document.getElementById('p3-chart-land');
-        if (!revCanvas && !landCanvas) return;
-
-        if (chartRev) { chartRev.destroy(); chartRev = null; }
-        if (chartLand) { chartLand.destroy(); chartLand = null; }
-
-        const anim = isReducedMotion() ? false : { duration: 700, easing: 'easeOutQuart' };
-        const fontFam = "'Lora', Georgia, serif";
-
-        if (revCanvas) {
-            chartRev = new window.Chart(revCanvas.getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: [
-                        t('charts.rev_label_1', 'Cia. Matte Larangeira (1924)'),
-                        t('charts.rev_label_2', 'Orçamento de MT (1924)')
-                    ],
-                    datasets: [{
-                        label: t('charts.rev_unit', 'Milhares de contos de réis'),
-                        data: [30, 5],
-                        backgroundColor: ['#5C1B1B', '#B8AC97'],
-                        borderColor: ['#4A0E0E', '#8B7E66'],
-                        borderWidth: 1,
-                        borderRadius: 2,
-                        maxBarThickness: 78
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    animation: anim,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#1A1A1A',
-                            titleColor: '#F4ECD8',
-                            bodyColor: '#E5C57B',
-                            callbacks: {
-                                label: (ctx) => `${ctx.parsed.y}.000 ${t('charts.rev_tooltip_unit', 'contos de réis')}`
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            border: { color: '#5C1B1B' },
-                            ticks: { color: '#1A1A1A', font: { family: fontFam, size: 12, weight: '700' } }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            suggestedMax: 35,
-                            grid: { color: 'rgba(139, 126, 102, 0.25)' },
-                            border: { display: false },
-                            ticks: {
-                                color: '#5A4D3E',
-                                font: { family: fontFam, size: 12 },
-                                callback: (v) => `${v} mil`
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        if (landCanvas) {
-            chartLand = new window.Chart(landCanvas.getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: [
-                        t('charts.land_label_1', 'Inicial (~1891–1916)'),
-                        t('charts.land_label_2', 'Após redução (pós-1916)')
-                    ],
-                    datasets: [{
-                        label: t('charts.land_unit', 'Milhões de hectares'),
-                        data: [5.0, 2.0],
-                        backgroundColor: ['#C5A059', '#285282'],
-                        borderColor: ['#8B6523', '#1C3B5E'],
-                        borderWidth: 1,
-                        borderRadius: 2,
-                        maxBarThickness: 78
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    animation: anim,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#1A1A1A',
-                            titleColor: '#F4ECD8',
-                            bodyColor: '#E5C57B',
-                            callbacks: {
-                                label: (ctx) => ctx.dataIndex === 1
-                                    ? t('charts.land_tooltip_2', 'Menos de 2 milhões de hectares')
-                                    : t('charts.land_tooltip_1', 'Cerca de 5 milhões de hectares')
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            border: { color: '#5C1B1B' },
-                            ticks: { color: '#1A1A1A', font: { family: fontFam, size: 12, weight: '700' } }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            suggestedMax: 6,
-                            grid: { color: 'rgba(139, 126, 102, 0.25)' },
-                            border: { display: false },
-                            ticks: {
-                                color: '#5A4D3E',
-                                font: { family: fontFam, size: 12 },
-                                callback: (v) => `${v} mi ha`
-                            }
-                        }
-                    }
-                }
-            });
-        }
-    }
-
-    function ensureChartsLoaded() {
-        if (chartsLoaded) {
-            buildCharts();
-            return;
-        }
-        if (chartsLoading) return;
-        chartsLoading = true;
-        loadScript(CHART_JS)
-            .then(() => {
-                chartsLoaded = true;
-                buildCharts();
-            })
-            .catch((err) => {
-                console.warn('Chart.js indisponível; tabelas acessíveis mantidas.', err);
-            })
-            .finally(() => {
-                chartsLoading = false;
-            });
-    }
-
-    function initChartsLazy() {
-        const panel = document.getElementById('p3-charts-panel');
-        if (!panel) return;
-        if ('IntersectionObserver' in window) {
-            const obs = new IntersectionObserver((entries) => {
-                if (entries.some((e) => e.isIntersecting)) {
-                    obs.disconnect();
-                    ensureChartsLoaded();
-                }
-            }, { rootMargin: '260px 0px', threshold: 0.01 });
-            obs.observe(panel);
-        } else {
-            ensureChartsLoaded();
-        }
-    }
-
-    // ------------------------------------------------------------------
     // Re-sincroniza idioma quando setLanguage concluir
     // ------------------------------------------------------------------
     function wrapSetLanguage() {
@@ -1027,7 +857,6 @@
             renderEnhancedMapUI(false);
             applyAcademiaFilters();
             applyDocsFilters();
-            if (chartsLoaded) buildCharts();
             return res;
         };
         wrapped._p3Wrapped = true;
@@ -1038,7 +867,6 @@
         wrapSetLanguage();
         initMapHooks();
         initSearchAndTables();
-        initChartsLazy();
     }
 
     if (document.readyState === 'loading') {
@@ -1053,7 +881,6 @@
             applyAcademiaFilters();
             applyDocsFilters();
         },
-        ensureCharts: ensureChartsLoaded,
         ensureMap: ensureVectorMapLoaded
     };
 })();

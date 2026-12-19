@@ -244,31 +244,5 @@
     "empty_docs": "No documents matched this search.",
     "unknown_author": "Unknown Author",
     "doc_category_default": "Official Archive"
-  },
-  "charts": {
-    "eyebrow": "Economic & Land Dossier",
-    "heading": "The Frontier Structure in Numbers",
-    "rev_tag": "Compared Economic Power (1924)",
-    "rev_title": "Cia. Matte Larangeira Revenue vs. Mato Grosso State Budget",
-    "rev_subtitle": "In contos de réis in 1924 (6-to-1 ratio).",
-    "rev_label_1": "Cia. Matte Larangeira (1924)",
-    "rev_label_2": "Mato Grosso Budget (1924)",
-    "rev_unit": "Thousands of contos de réis",
-    "rev_tooltip_unit": "contos de réis",
-    "rev_source": "Source: Arnor da Silva Ribeiro (FFLCH/USP, 2011), ch. II — 30 thousand vs. 5 thousand contos.",
-    "land_tag": "Land Tenure (1882–1916)",
-    "land_title": "Area Leased by Matte Larangeira on the Southern Frontier",
-    "land_subtitle": "Millions of hectares of public and indigenous lands (reduced in 1916).",
-    "land_label_1": "Initial (~1891–1916)",
-    "land_label_2": "After reduction (post-1916)",
-    "land_unit": "Millions of hectares",
-    "land_tooltip_1": "Around 5 million hectares",
-    "land_tooltip_2": "Under 2 million hectares",
-    "land_source": "Source: Carla Villamaina Centeno (Projeto História, 2009) & O Mercosul e as regiões de fronteira.",
-    "table_toggle": "View data as table",
-    "col_indicator": "Indicator",
-    "col_value": "Value",
-    "col_period": "Period",
-    "col_area": "Approx. area"
   }
 }

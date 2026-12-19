@@ -244,31 +244,5 @@
     "empty_docs": "Nenhum documento encontrado para esta busca.",
     "unknown_author": "Autor Desconhecido",
     "doc_category_default": "Arquivo Oficial"
-  },
-  "charts": {
-    "eyebrow": "Dossiê Econômico & Fundiário",
-    "heading": "A Estrutura da Fronteira em Números",
-    "rev_tag": "Poder Econômico Comparado (1924)",
-    "rev_title": "Receita da Cia. Matte Larangeira vs. Orçamento de Mato Grosso",
-    "rev_subtitle": "Em contos de réis no ano de 1924 (razão de 6 para 1).",
-    "rev_label_1": "Cia. Matte Larangeira (1924)",
-    "rev_label_2": "Orçamento de MT (1924)",
-    "rev_unit": "Milhares de contos de réis",
-    "rev_tooltip_unit": "contos de réis",
-    "rev_source": "Fonte: Arnor da Silva Ribeiro (FFLCH/USP, 2011), cap. II — 30 mil contos contra 5 mil contos.",
-    "land_tag": "Domínio Fundiário (1882–1916)",
-    "land_title": "Área Arrendada pela Matte Larangeira na Fronteira Sul",
-    "land_subtitle": "Milhões de hectares em terras devolutas e áreas indígenas (redução em 1916).",
-    "land_label_1": "Inicial (~1891–1916)",
-    "land_label_2": "Após redução (pós-1916)",
-    "land_unit": "Milhões de hectares",
-    "land_tooltip_1": "Cerca de 5 milhões de hectares",
-    "land_tooltip_2": "Menos de 2 milhões de hectares",
-    "land_source": "Fonte: Carla Villamaina Centeno (Projeto História, 2009) e O Mercosul e as regiões de fronteira.",
-    "table_toggle": "Ver dados em tabela",
-    "col_indicator": "Indicador",
-    "col_value": "Valor",
-    "col_period": "Período",
-    "col_area": "Área aproximada"
   }
 }
