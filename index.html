@@ -417,6 +417,53 @@
             margin-right: auto;
             width: 100%;
         }
+
+        /* Impressão Limpa / Salvar PDF do Artigo (Pesquisa & Academia) */
+        #academic-print-sheet {
+            display: none;
+        }
+        @media print {
+            body.printing-academic-article {
+                background: #FFFFFF !important;
+                padding-top: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
+            }
+            body.printing-academic-article::before,
+            body.printing-academic-article::after {
+                display: none !important;
+            }
+            body.printing-academic-article > *:not(#academic-print-sheet) {
+                display: none !important;
+            }
+            body.printing-academic-article #academic-print-sheet {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                padding: 12mm 14mm !important;
+                background: #FFFFFF !important;
+                color: #1A1A1A !important;
+                font-family: 'Lora', serif !important;
+            }
+            body.printing-academic-article #academic-print-sheet .academic-markdown p,
+            body.printing-academic-article #academic-print-sheet .academic-markdown li {
+                text-align: justify !important;
+                orphans: 3;
+                widows: 3;
+            }
+            body.printing-academic-article #academic-print-sheet .academic-markdown blockquote {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            body.printing-academic-article #academic-print-sheet .academic-markdown h1,
+            body.printing-academic-article #academic-print-sheet .academic-markdown h2,
+            body.printing-academic-article #academic-print-sheet .academic-markdown h3 {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+        }
     </style>
 </head>
 <body class="selection:bg-[#0038A8] selection:text-white overflow-x-hidden">
@@ -1935,6 +1982,46 @@ Hoje vivo separado.`
             return output;
         };
 
+        window.printAcademicArticle = () => {
+            const detail = document.getElementById('academic-detail');
+            if (!detail) return;
+            const titleEl = detail.querySelector('h3');
+            const authorEl = detail.querySelector('.academic-reader-inner span.italic');
+            const bodyEl = detail.querySelector('.texto-obra');
+            if (!bodyEl) return;
+
+            let sheet = document.getElementById('academic-print-sheet');
+            if (!sheet) {
+                sheet = document.createElement('div');
+                sheet.id = 'academic-print-sheet';
+                document.body.appendChild(sheet);
+            }
+
+            const titleText = titleEl ? titleEl.textContent.trim() : '';
+            const authorText = authorEl ? authorEl.textContent.trim() : '';
+
+            sheet.innerHTML = `
+                <div style="border-bottom: 2px solid #C5A059; padding-bottom: 12px; margin-bottom: 20px;">
+                    <div style="font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: #5C1B1B; margin-bottom: 6px;">Arquivo Silvino Jacques — Pesquisa &amp; Academia</div>
+                    <h1 style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: #1A1A1A; margin: 0 0 6px 0; line-height: 1.2;">${titleText}</h1>
+                    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: #5C1B1B; font-style: italic;">${authorText}</div>
+                </div>
+                <div class="academic-markdown" style="font-size: 12pt; line-height: 1.75; color: #1A1A1A;">${bodyEl.innerHTML}</div>
+            `;
+
+            const cleanup = () => {
+                document.body.classList.remove('printing-academic-article');
+                if (sheet) sheet.innerHTML = '';
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup);
+            document.body.classList.add('printing-academic-article');
+            setTimeout(() => {
+                window.print();
+                setTimeout(cleanup, 1000);
+            }, 60);
+        };
+
         window.closeAcademicText = () => {
             if (window.academicReadingMode) {
                 window.toggleAcademicReadingMode(false);
@@ -2063,6 +2150,13 @@ Hoje vivo separado.`
                         </button>
                     `;
 
+                    const printBtnHtml = `
+                        <button type="button" onclick="window.printAcademicArticle()" class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#8B7E66]/60 text-[#5C1B1B] hover:bg-[#5C1B1B] hover:text-white hover:border-[#5C1B1B] transition-all text-[10px] font-bold uppercase rounded shadow-sm" title="Imprimir ou salvar este artigo em PDF">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            Imprimir / Salvar PDF
+                        </button>
+                    `;
+
                     detail.innerHTML = `
                         <div class="absolute top-0 left-0 bg-[#5C1B1B] text-white text-[10px] font-black uppercase px-6 py-2 tracking-[0.3em]">LEITURA PARCIAL</div>
                         <div class="absolute top-2 right-4 flex items-center gap-2 z-10">
@@ -2085,6 +2179,7 @@ Hoje vivo separado.`
                                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
                                             Compartilhar
                                         </button>
+                                        ${printBtnHtml}
                                         ${expandBtnHtml}
                                         ${downloadBtnHtml}
                                         <a href="${urlObra}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#5C1B1B] text-white hover:bg-black transition-all text-[10px] font-bold uppercase rounded shadow-sm">
@@ -2538,8 +2633,18 @@ Hoje vivo separado.`
                     <label id="media-label" class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-1">Mídia (Imagem)</label>
                     <!-- Input File para Documentos e Galeria -->
                     <input type="file" id="mediaUpload" accept="image/png, image/jpeg, image/jpg, image/webp" class="w-full border-b-2 border-gray-200 px-0 py-2 focus:ring-0 focus:border-[#5C1B1B] outline-none transition-colors">
-                    <!-- Input Text para Mídia (YouTube) -->
+                    <!-- Input Text para Mídia (YouTube / Link Externo Academia) -->
                     <input type="text" id="mediaUrl" class="w-full border-b-2 border-gray-200 px-0 py-2 focus:ring-0 focus:border-[#5C1B1B] outline-none transition-colors hidden" placeholder="Ex: https://youtube.com/...">
+
+                    <!-- Upload direto de PDF para Pesquisa & Academia -->
+                    <div id="academia-pdf-upload-wrapper" class="hidden mt-3 p-3 bg-[#FDFBF7] border border-[#E6DABB] rounded flex flex-wrap items-center gap-3">
+                        <label for="academiaPdfUpload" class="inline-flex items-center gap-2 px-3.5 py-2 bg-[#5C1B1B] text-[#F4ECD8] hover:bg-black text-xs font-bold uppercase tracking-wider rounded cursor-pointer transition-colors shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            Enviar arquivo PDF
+                        </label>
+                        <input type="file" id="academiaPdfUpload" accept="application/pdf,.pdf" onchange="handleAcademiaPdfUpload(this)" class="hidden">
+                        <span id="academia-pdf-upload-status" class="text-xs text-gray-600">Selecione um PDF para enviar direto ao acervo.</span>
+                    </div>
                     
                     <input type="text" id="itemTextoBotao" class="w-full border-b-2 border-gray-200 px-0 py-2 focus:ring-0 focus:border-[#5C1B1B] outline-none transition-colors hidden mt-2" placeholder="Título do Botão (ex: Leia mais, Obra Completa)">
                     
@@ -3065,6 +3170,84 @@ Hoje vivo separado.`
         textarea.setSelectionRange(cursorStart, cursorEnd);
     };
 
+    window.handleAcademiaPdfUpload = async (input) => {
+        const statusEl = document.getElementById('academia-pdf-upload-status');
+        const mediaUrlInput = document.getElementById('mediaUrl');
+        const crudMidiaInput = document.getElementById('crud-midia');
+        const submitBtn = document.getElementById('crud-submit-btn');
+
+        const file = input && input.files && input.files[0];
+        if (!file) return;
+
+        if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
+            if (statusEl) {
+                statusEl.textContent = 'Selecione apenas arquivos no formato PDF.';
+                statusEl.className = 'text-xs text-red-600 font-semibold';
+            }
+            input.value = '';
+            return;
+        }
+
+        if (!supabaseClient) {
+            if (statusEl) {
+                statusEl.textContent = 'Erro: cliente Supabase indisponível.';
+                statusEl.className = 'text-xs text-red-600 font-semibold';
+            }
+            return;
+        }
+
+        try {
+            if (statusEl) {
+                statusEl.textContent = `Enviando "${file.name}"...`;
+                statusEl.className = 'text-xs text-[#5C1B1B] font-semibold';
+            }
+            if (submitBtn) submitBtn.disabled = true;
+
+            const safeBaseName = file.name
+                .replace(/\.pdf$/i, '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9_-]+/g, '_')
+                .replace(/^_+|_+$/g, '')
+                .slice(0, 60) || 'ensaio';
+            const filePath = `ensaios/${Date.now()}_${safeBaseName}.pdf`;
+
+            const { error: uploadError } = await supabaseClient.storage
+                .from('acervo')
+                .upload(filePath, file, {
+                    contentType: 'application/pdf',
+                    cacheControl: '3600',
+                    upsert: false
+                });
+
+            if (uploadError) throw uploadError;
+
+            const { data: publicUrlData } = supabaseClient.storage
+                .from('acervo')
+                .getPublicUrl(filePath);
+
+            const publicUrl = publicUrlData && publicUrlData.publicUrl ? publicUrlData.publicUrl : '';
+            if (!publicUrl) throw new Error('Não foi possível obter a URL pública do PDF.');
+
+            if (mediaUrlInput) mediaUrlInput.value = publicUrl;
+            if (crudMidiaInput) crudMidiaInput.value = publicUrl;
+
+            if (statusEl) {
+                statusEl.textContent = `PDF enviado com sucesso! Link preenchido automaticamente.`;
+                statusEl.className = 'text-xs text-green-700 font-semibold';
+            }
+        } catch (err) {
+            console.error('Erro ao enviar PDF:', err);
+            if (statusEl) {
+                statusEl.textContent = 'Erro ao enviar PDF: ' + (err.message || 'Verifique sua conexão/permissão.');
+                statusEl.className = 'text-xs text-red-600 font-semibold';
+            }
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            input.value = '';
+        }
+    };
+
     // Modal CRUD JS
     function openCrudModal(table, item = null) {
         document.getElementById('crud-modal').style.display = 'flex';
@@ -3072,6 +3255,9 @@ Hoje vivo separado.`
         
         const modalDialog = document.getElementById('crud-modal-dialog');
         const academiaToolbar = document.getElementById('academia-editor-toolbar');
+        const pdfUploadWrapper = document.getElementById('academia-pdf-upload-wrapper');
+        const pdfUploadStatus = document.getElementById('academia-pdf-upload-status');
+        const pdfUploadInput = document.getElementById('academiaPdfUpload');
         window.toggleAcademiaPreview(false);
         if (modalDialog) {
             modalDialog.classList.toggle('max-w-2xl', table === 'academia');
@@ -3085,6 +3271,20 @@ Hoje vivo separado.`
                 academiaToolbar.classList.add('hidden');
                 academiaToolbar.classList.remove('flex');
             }
+        }
+        if (pdfUploadWrapper) {
+            if (table === 'academia') {
+                pdfUploadWrapper.classList.remove('hidden');
+                pdfUploadWrapper.classList.add('flex');
+            } else {
+                pdfUploadWrapper.classList.add('hidden');
+                pdfUploadWrapper.classList.remove('flex');
+            }
+        }
+        if (pdfUploadInput) pdfUploadInput.value = '';
+        if (pdfUploadStatus) {
+            pdfUploadStatus.textContent = 'Selecione um PDF para enviar direto ao acervo.';
+            pdfUploadStatus.className = 'text-xs text-gray-600';
         }
         
         const mediaWrapper = document.getElementById('media-field-wrapper');
