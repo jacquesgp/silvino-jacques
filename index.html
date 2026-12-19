@@ -32,6 +32,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Rye&family=Cinzel:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/phase2-motion.css">
+    <link rel="stylesheet" href="./assets/phase3-dossie.css">
     
     <style>
         :root {
@@ -840,70 +841,6 @@
         </div>
     </section>
 
-    <!-- VITRINE 3D INTERATIVA - MEDALHÃO DA FRONTEIRA (THREE.JS SOB DEMANDA) -->
-    <section id="vitrine-3d" class="py-20 md:py-24 text-[#F4ECD8] relative reveal-section" data-relic-mode="fallback" aria-labelledby="relic-heading">
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="grid md:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14 items-center max-w-6xl mx-auto">
-                <div class="relic-stage" aria-label="Medalhão comemorativo em relevo dourado de Silvino Jacques, 1906 a 1939">
-                    <div class="relic-halo" aria-hidden="true"></div>
-                    <div class="relic-pedestal-shadow" aria-hidden="true"></div>
-                    <!-- Fallback estático elegante (permanece visível sem WebGL ou com prefers-reduced-motion) -->
-                    <div class="relic-fallback" aria-hidden="true">
-                        <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Medalhão da Fronteira SJ 1906–1939">
-                            <defs>
-                                <radialGradient id="relicGoldFace" cx="38%" cy="32%" r="68%">
-                                    <stop offset="0%" stop-color="#F1D68B"/>
-                                    <stop offset="42%" stop-color="#C8A052"/>
-                                    <stop offset="80%" stop-color="#8B6523"/>
-                                    <stop offset="100%" stop-color="#533910"/>
-                                </radialGradient>
-                                <linearGradient id="relicGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#F5DF9B"/>
-                                    <stop offset="50%" stop-color="#B08434"/>
-                                    <stop offset="100%" stop-color="#6E4C16"/>
-                                </linearGradient>
-                                <path id="relicTopArc" d="M 60,160 A 100,100 0 1,1 260,160"/>
-                                <path id="relicBottomArc" d="M 262,162 A 102,102 0 0,1 58,162"/>
-                            </defs>
-                            <circle cx="160" cy="30" r="16" fill="none" stroke="url(#relicGoldRim)" stroke-width="6"/>
-                            <circle cx="160" cy="172" r="126" fill="url(#relicGoldRim)"/>
-                            <circle cx="160" cy="172" r="118" fill="url(#relicGoldFace)"/>
-                            <circle cx="160" cy="172" r="100" fill="none" stroke="#541414" stroke-width="26"/>
-                            <circle cx="160" cy="172" r="113" fill="none" stroke="#E8C675" stroke-width="2.5"/>
-                            <circle cx="160" cy="172" r="87" fill="none" stroke="#E8C675" stroke-width="2.5"/>
-                            <circle cx="160" cy="172" r="121" fill="none" stroke="#F0D488" stroke-width="2" stroke-dasharray="2 8"/>
-                            <polygon points="160,112 164,122 175,122 166,129 170,140 160,133 150,140 154,129 145,122 156,122" fill="#F2D78B"/>
-                            <text x="160" y="182" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="68" fill="#50340C" opacity="0.5">SJ</text>
-                            <text x="160" y="179" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="68" fill="#F5D98E">SJ</text>
-                            <rect x="134" y="198" width="52" height="3" fill="#E9C670"/>
-                            <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="2.4" fill="#F1D487">
-                                <textPath href="#relicTopArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">SILVINO JACQUES</textPath>
-                            </text>
-                            <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="10.5" letter-spacing="2" fill="#F1D487">
-                                <textPath href="#relicBottomArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">1906 • FRONTEIRA • 1939</textPath>
-                            </text>
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="text-center md:text-left reveal-item">
-                    <span data-i18n="relic.eyebrow" class="inline-block text-[10px] font-black uppercase tracking-[0.35em] text-[#C5A059] border border-[#C5A059]/40 px-3 py-1 mb-5">Relíquia Digital em Relevo</span>
-                    <h2 id="relic-heading" data-i18n="relic.title" class="font-display text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight text-[#F4ECD8] mb-5">O Medalhão da Fronteira</h2>
-                    <div class="w-20 h-1 bg-[#C5A059] mx-auto md:mx-0 mb-6"></div>
-                    <p data-i18n="relic.caption" class="font-body text-base md:text-lg text-[#E6DABB]/90 leading-relaxed max-w-lg mx-auto md:mx-0 mb-7">
-                        Símbolo de honra e memória entre o fole do acordeão e a estrada da fronteira. Mova o cursor, role a página ou arraste a relíquia para observar os relevos dourados sob a luz do acervo.
-                    </p>
-                    <div class="flex items-center justify-center md:justify-start gap-4">
-                        <button type="button" id="relic-toggle-btn" class="relic-control-btn" hidden>
-                            <span class="w-2 h-2 rounded-full bg-[#C5A059]" aria-hidden="true"></span>
-                            <span data-relic-toggle-label data-i18n="relic.pause_label">Pausar rotação</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
 
     <section id="vozes" class="py-24 bg-[#1A1A1A] text-[#F4ECD8] relative overflow-hidden reveal-section">
         <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000); background-size: 20px 20px;"></div>
@@ -996,6 +933,70 @@
         </div>
     </section>
 
+    <!-- VITRINE 3D INTERATIVA - MEDALHÃO DA FRONTEIRA (THREE.JS SOB DEMANDA) -->
+    <section id="vitrine-3d" class="py-20 md:py-24 text-[#F4ECD8] relative reveal-section" data-relic-mode="fallback" aria-labelledby="relic-heading">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14 items-center max-w-6xl mx-auto">
+                <div class="relic-stage" aria-label="Medalhão comemorativo em relevo dourado de Silvino Jacques, 1906 a 1939">
+                    <div class="relic-halo" aria-hidden="true"></div>
+                    <div class="relic-pedestal-shadow" aria-hidden="true"></div>
+                    <!-- Fallback estático elegante (permanece visível sem WebGL ou com prefers-reduced-motion) -->
+                    <div class="relic-fallback" aria-hidden="true">
+                        <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Medalhão da Fronteira SJ 1906–1939">
+                            <defs>
+                                <radialGradient id="relicGoldFace" cx="38%" cy="32%" r="68%">
+                                    <stop offset="0%" stop-color="#F1D68B"/>
+                                    <stop offset="42%" stop-color="#C8A052"/>
+                                    <stop offset="80%" stop-color="#8B6523"/>
+                                    <stop offset="100%" stop-color="#533910"/>
+                                </radialGradient>
+                                <linearGradient id="relicGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F5DF9B"/>
+                                    <stop offset="50%" stop-color="#B08434"/>
+                                    <stop offset="100%" stop-color="#6E4C16"/>
+                                </linearGradient>
+                                <path id="relicTopArc" d="M 60,160 A 100,100 0 1,1 260,160"/>
+                                <path id="relicBottomArc" d="M 262,162 A 102,102 0 0,1 58,162"/>
+                            </defs>
+                            <circle cx="160" cy="30" r="16" fill="none" stroke="url(#relicGoldRim)" stroke-width="6"/>
+                            <circle cx="160" cy="172" r="126" fill="url(#relicGoldRim)"/>
+                            <circle cx="160" cy="172" r="118" fill="url(#relicGoldFace)"/>
+                            <circle cx="160" cy="172" r="100" fill="none" stroke="#541414" stroke-width="26"/>
+                            <circle cx="160" cy="172" r="113" fill="none" stroke="#E8C675" stroke-width="2.5"/>
+                            <circle cx="160" cy="172" r="87" fill="none" stroke="#E8C675" stroke-width="2.5"/>
+                            <circle cx="160" cy="172" r="121" fill="none" stroke="#F0D488" stroke-width="2" stroke-dasharray="2 8"/>
+                            <polygon points="160,112 164,122 175,122 166,129 170,140 160,133 150,140 154,129 145,122 156,122" fill="#F2D78B"/>
+                            <text x="160" y="182" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="68" fill="#50340C" opacity="0.5">SJ</text>
+                            <text x="160" y="179" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="68" fill="#F5D98E">SJ</text>
+                            <rect x="134" y="198" width="52" height="3" fill="#E9C670"/>
+                            <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="2.4" fill="#F1D487">
+                                <textPath href="#relicTopArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">SILVINO JACQUES</textPath>
+                            </text>
+                            <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="10.5" letter-spacing="2" fill="#F1D487">
+                                <textPath href="#relicBottomArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">1906 • FRONTEIRA • 1939</textPath>
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="text-center md:text-left reveal-item">
+                    <span data-i18n="relic.eyebrow" class="inline-block text-[10px] font-black uppercase tracking-[0.35em] text-[#C5A059] border border-[#C5A059]/40 px-3 py-1 mb-5">Relíquia Digital em Relevo</span>
+                    <h2 id="relic-heading" data-i18n="relic.title" class="font-display text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight text-[#F4ECD8] mb-5">O Medalhão da Fronteira</h2>
+                    <div class="w-20 h-1 bg-[#C5A059] mx-auto md:mx-0 mb-6"></div>
+                    <p data-i18n="relic.caption" class="font-body text-base md:text-lg text-[#E6DABB]/90 leading-relaxed max-w-lg mx-auto md:mx-0 mb-7">
+                        Símbolo de honra e memória entre o fole do acordeão e a estrada da fronteira. Mova o cursor, role a página ou arraste a relíquia para observar os relevos dourados sob a luz do acervo.
+                    </p>
+                    <div class="flex items-center justify-center md:justify-start gap-4">
+                        <button type="button" id="relic-toggle-btn" class="relic-control-btn" hidden>
+                            <span class="w-2 h-2 rounded-full bg-[#C5A059]" aria-hidden="true"></span>
+                            <span data-relic-toggle-label data-i18n="relic.pause_label">Pausar rotação</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="timeline" class="py-24 bg-white relative overflow-hidden reveal-section">
         <div class="timeline-ambient-layer" aria-hidden="true"></div>
         <div class="container mx-auto px-6 relative z-10">
@@ -1080,13 +1081,48 @@
                 <p class="mt-6 text-center text-gray-600 italic">Passe o mouse (ou toque) para ampliar os registros originais.</p>
             </div>
 
-            <div class="relative px-0 md:px-12 group">
+            <div class="p3-controls-bar max-w-6xl mx-auto">
+                <div class="p3-controls-top">
+                    <div class="p3-search-field">
+                        <label for="docs-search-input" data-i18n="search.docs_label" class="p3-search-label">Buscar documentos (sem acentos)</label>
+                        <div class="p3-search-input-wrap">
+                            <input type="search" id="docs-search-input" data-i18n-placeholder="search.docs_placeholder" placeholder="Ex.: certidao, casamento, miguel, nascimento..." class="p3-search-input" autocomplete="off">
+                            <button type="button" id="docs-search-clear" data-i18n="search.clear" class="p3-clear-btn">Limpar</button>
+                        </div>
+                    </div>
+                    <div class="p3-view-toggle" role="group" aria-label="Modo de exibição de documentos">
+                        <button type="button" data-docs-view="cards" aria-pressed="true" data-i18n="search.view_cards" class="p3-view-btn">Cartões</button>
+                        <button type="button" data-docs-view="table" aria-pressed="false" data-i18n="search.view_table" class="p3-view-btn">Tabela</button>
+                    </div>
+                </div>
+                <div class="p3-chips-row">
+                    <span id="docs-result-count" class="p3-result-count"></span>
+                    <div id="docs-live-status" role="status" aria-live="polite" class="p3-visually-hidden"></div>
+                </div>
+            </div>
+
+            <div id="docs-cards-view" class="relative px-0 md:px-12 group">
                 <button class="scroll-btn scroll-left" onclick="scrollContainer('docs-container', 'left')">&#8592;</button>
                 <button class="scroll-btn scroll-right" onclick="scrollContainer('docs-container', 'right')">&#8594;</button>
 
                 <div class="flex overflow-x-auto gap-8 pb-12 pt-4 px-6 snap-x snap-mandatory" id="docs-container">
                     <!-- Dynamic docs -->
                 </div>
+            </div>
+
+            <div id="docs-table-wrap" class="p3-table-wrapper max-w-6xl mx-auto" tabindex="0" role="region" aria-labelledby="docs-table-caption" hidden>
+                <table id="docs-table" class="p3-data-table">
+                    <caption id="docs-table-caption" data-i18n="search.docs_caption">Catálogo de Documentos Históricos</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><button type="button" commandfor="docs-table" command="--sort" data-p3-sort aria-description="Ordenável" class="p3-sort-btn"><span data-i18n="search.col_doc">Documento</span><span class="p3-sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col"><button type="button" commandfor="docs-table" command="--sort" data-p3-sort aria-description="Ordenável" class="p3-sort-btn"><span data-i18n="search.col_category">Categoria</span><span class="p3-sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-i18n="search.col_desc">Descrição</th>
+                            <th scope="col" data-i18n="search.col_action">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="docs-table-tbody"></tbody>
+                </table>
             </div>
         </div>
     </section>
@@ -1124,12 +1160,25 @@
         </div>
         <!-- FIM DO AVISO -->
             </div>
-            <div id="desktop-map-view" class="hidden md:grid md:grid-cols-[250px_1fr] gap-8 max-w-7xl mx-auto">
-                <div class="flex flex-col gap-3" id="map-categories"></div>
+            <div class="p3-map-shell max-w-7xl mx-auto mb-10">
+                <div class="p3-map-toolbar">
+                    <span id="p3-map-status" class="p3-map-status">Carregando rota da fronteira...</span>
+                    <button type="button" onclick="window.p3FitFullRoute()" data-i18n="map_vector.fit_btn" class="p3-map-fit-btn">Ver travessia completa</button>
+                </div>
+                <div id="p3-vector-map" class="p3-map-canvas" aria-label="Mapa vetorial da travessia de Silvino Jacques entre São Borja/RS e Bonito/MS"></div>
+                <div class="p3-map-legend">
+                    <span class="p3-map-legend-item"><span class="p3-legend-line" aria-hidden="true"></span><span data-i18n="map_vector.legend_route">Rota histórica (ordem cronológica)</span></span>
+                    <span class="p3-map-legend-item"><span class="p3-legend-dot is-active" aria-hidden="true"></span><span data-i18n="map_vector.legend_selected">Marco selecionado</span></span>
+                    <span class="p3-map-legend-item"><span class="p3-legend-dot is-default" aria-hidden="true"></span><span data-i18n="map_vector.legend_stop">Localidade registrada</span></span>
+                </div>
+            </div>
+
+            <div id="desktop-map-view" class="hidden md:grid md:grid-cols-[240px_1fr] gap-8 max-w-7xl mx-auto">
+                <div class="flex flex-col gap-2" id="map-categories"></div>
                 <div class="grid md:grid-cols-[1fr_1fr] gap-8">
-                    <div class="max-h-[600px] overflow-y-auto pr-4 custom-scrollbar space-y-4" id="map-points-list"></div>
+                    <div class="max-h-[460px] overflow-y-auto pr-3 custom-scrollbar space-y-3" id="map-points-list"></div>
                     <div class="hidden md:block">
-                        <div id="map-point-detail" class="sticky top-24 bg-[#FDFBF7] p-10 border border-[#E6DABB] shadow-2xl min-h-[500px] flex flex-col justify-center text-center relative overflow-hidden bg-[url('https://www.transparenttextures.com/patterns/aged-paper.png')]"></div>
+                        <div id="map-point-detail" class="sticky top-24 bg-[#FDFBF7] p-8 border border-[#E6DABB] shadow-xl min-h-[360px] flex flex-col justify-center text-left relative overflow-hidden"></div>
                     </div>
                 </div>
             </div>
@@ -1294,6 +1343,55 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Painéis Comparativos do Contexto Fronteiriço (Chart.js sob demanda) -->
+            <div id="p3-charts-panel" class="p3-charts-section max-w-6xl mx-auto">
+                <div class="text-center mb-10">
+                    <span data-i18n="charts.eyebrow" class="inline-block text-[10px] font-black uppercase tracking-[0.3em] text-[#5C1B1B] border border-[#C5A059] bg-[#FDFBF7] px-3 py-1 mb-3">Dossiê Econômico &amp; Fundiário</span>
+                    <h3 data-i18n="charts.heading" class="font-display text-2xl md:text-4xl font-black uppercase tracking-tight text-[#1A1A1A]">A Estrutura da Fronteira em Números</h3>
+                </div>
+                <div class="p3-charts-grid">
+                    <figure class="p3-chart-card">
+                        <span data-i18n="charts.rev_tag" class="p3-chart-tag">Poder Econômico Comparado (1924)</span>
+                        <h4 data-i18n="charts.rev_title" class="p3-chart-title">Receita da Cia. Matte Larangeira vs. Orçamento de Mato Grosso</h4>
+                        <figcaption data-i18n="charts.rev_subtitle" class="p3-chart-subtitle">Em contos de réis no ano de 1924 (razão de 6 para 1).</figcaption>
+                        <div class="p3-chart-canvas-box">
+                            <canvas id="p3-chart-revenue" role="img" aria-label="Gráfico comparando 30 mil contos de réis da Cia. Matte Larangeira contra 5 mil contos do orçamento de Mato Grosso em 1924"></canvas>
+                        </div>
+                        <details class="p3-chart-details">
+                            <summary data-i18n="charts.table_toggle">Ver dados em tabela</summary>
+                            <table class="p3-chart-mini-table">
+                                <thead><tr><th scope="col" data-i18n="charts.col_indicator">Indicador</th><th scope="col" data-i18n="charts.col_value">Valor</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Cia. Matte Larangeira (1924)</td><td>30.000 contos de réis</td></tr>
+                                    <tr><td>Orçamento de Mato Grosso (1924)</td><td>5.000 contos de réis</td></tr>
+                                </tbody>
+                            </table>
+                        </details>
+                        <p data-i18n="charts.rev_source" class="p3-chart-source">Fonte: Arnor da Silva Ribeiro (FFLCH/USP, 2011), cap. II — 30 mil contos contra 5 mil contos.</p>
+                    </figure>
+
+                    <figure class="p3-chart-card">
+                        <span data-i18n="charts.land_tag" class="p3-chart-tag">Domínio Fundiário (1882–1916)</span>
+                        <h4 data-i18n="charts.land_title" class="p3-chart-title">Área Arrendada pela Matte Larangeira na Fronteira Sul</h4>
+                        <figcaption data-i18n="charts.land_subtitle" class="p3-chart-subtitle">Milhões de hectares em terras devolutas e áreas indígenas (redução em 1916).</figcaption>
+                        <div class="p3-chart-canvas-box">
+                            <canvas id="p3-chart-land" role="img" aria-label="Gráfico comparando cerca de 5 milhões de hectares antes de 1916 contra menos de 2 milhões após a redução de 1916"></canvas>
+                        </div>
+                        <details class="p3-chart-details">
+                            <summary data-i18n="charts.table_toggle">Ver dados em tabela</summary>
+                            <table class="p3-chart-mini-table">
+                                <thead><tr><th scope="col" data-i18n="charts.col_period">Período</th><th scope="col" data-i18n="charts.col_area">Área aproximada</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Arrendamento inicial (~1891–1916)</td><td>~5 milhões de hectares</td></tr>
+                                    <tr><td>Após redução (pós-1916)</td><td>&lt; 2 milhões de hectares</td></tr>
+                                </tbody>
+                            </table>
+                        </details>
+                        <p data-i18n="charts.land_source" class="p3-chart-source">Fonte: Carla Villamaina Centeno (Projeto História, 2009) e O Mercosul e as regiões de fronteira.</p>
+                    </figure>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1359,6 +1457,31 @@
         </div>
         <!-- FIM DO AVISO -->
             </div>
+            <div class="p3-controls-bar max-w-7xl mx-auto">
+                <div class="p3-controls-top">
+                    <div class="p3-search-field">
+                        <label for="academia-search-input" data-i18n="search.academia_label" class="p3-search-label">Pesquisar artigos, autores e fontes (sem acentos)</label>
+                        <div class="p3-search-input-wrap">
+                            <input type="search" id="academia-search-input" data-i18n-placeholder="search.academia_placeholder" placeholder="Ex.: decimas, gerson, revolucao, zanyr, jornal..." class="p3-search-input" autocomplete="off">
+                            <button type="button" id="academia-search-clear" data-i18n="search.clear" class="p3-clear-btn">Limpar</button>
+                        </div>
+                    </div>
+                    <div class="p3-view-toggle" role="group" aria-label="Modo de exibição de Pesquisa e Academia">
+                        <button type="button" data-academia-view="cards" aria-pressed="true" data-i18n="search.view_cards" class="p3-view-btn">Cartões</button>
+                        <button type="button" data-academia-view="table" aria-pressed="false" data-i18n="search.view_table" class="p3-view-btn">Tabela</button>
+                    </div>
+                </div>
+                <div class="p3-chips-row">
+                    <button type="button" data-academia-chip="todos" aria-pressed="true" class="p3-chip"><span data-i18n="search.chip_all">Todos</span> <span data-chip-count></span></button>
+                    <button type="button" data-academia-chip="gerson" aria-pressed="false" class="p3-chip"><span>Gerson Jacques</span> <span data-chip-count></span></button>
+                    <button type="button" data-academia-chip="silvino" aria-pressed="false" class="p3-chip"><span>Silvino Jacques</span> <span data-chip-count></span></button>
+                    <button type="button" data-academia-chip="imprensa" aria-pressed="false" class="p3-chip"><span data-i18n="search.chip_press">Imprensa &amp; Processos</span> <span data-chip-count></span></button>
+                    <button type="button" data-academia-chip="outros" aria-pressed="false" class="p3-chip"><span data-i18n="search.chip_others">Outros Autores</span> <span data-chip-count></span></button>
+                    <span id="academia-result-count" class="p3-result-count"></span>
+                    <div id="academia-live-status" role="status" aria-live="polite" class="p3-visually-hidden"></div>
+                </div>
+            </div>
+
             <div id="academia-layout-grid" class="flex flex-col md:grid md:grid-cols-[1.2fr_1.8fr] gap-8 max-w-7xl mx-auto">
                 <div id="lista-de-textos" class="flex flex-col gap-4">
                     <div id="academic-list" class="flex flex-col gap-4 md:max-h-[520px] md:overflow-y-auto custom-scrollbar"></div>
@@ -1366,6 +1489,21 @@
                 <div id="area-de-leitura" class="relative w-full">
                     <div id="academic-detail" class="sticky top-24 bg-[#FDFBF7] p-8 md:p-12 border border-[#E6DABB] shadow-2xl min-h-[500px] max-h-[700px] flex flex-col"></div>
                 </div>
+            </div>
+
+            <div id="academia-table-wrap" class="p3-table-wrapper max-w-7xl mx-auto" tabindex="0" role="region" aria-labelledby="academia-table-caption" hidden>
+                <table id="academia-table" class="p3-data-table">
+                    <caption id="academia-table-caption" data-i18n="search.academia_caption">Índice de Obras, Artigos e Fontes — Pesquisa &amp; Academia</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><button type="button" commandfor="academia-table" command="--sort" data-p3-sort aria-description="Ordenável" class="p3-sort-btn"><span data-i18n="search.col_title">Título</span><span class="p3-sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col"><button type="button" commandfor="academia-table" command="--sort" data-p3-sort aria-description="Ordenável" class="p3-sort-btn"><span data-i18n="search.col_author">Autor / Fonte</span><span class="p3-sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col"><button type="button" commandfor="academia-table" command="--sort" data-p3-sort aria-description="Ordenável" class="p3-sort-btn"><span data-i18n="search.col_ref">Referência</span><span class="p3-sort-icon" aria-hidden="true"></span></button></th>
+                            <th scope="col" data-i18n="search.col_action">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="academia-table-tbody"></tbody>
+                </table>
             </div>
         </div>
     </section>
@@ -4025,7 +4163,7 @@ Hoje vivo separado.`
         });
 
         try {
-            const response = await fetch(`assets/${lang}.json?v=2`, { cache: 'no-cache' });
+            const response = await fetch(`assets/${lang}.json?v=3`, { cache: 'no-cache' });
             if (!response.ok) throw new Error('Failed to load translations');
             const translations = await response.json();
             window.CURRENT_TRANSLATIONS = translations;
@@ -5273,5 +5411,6 @@ Hoje vivo separado.`
   })();
 </script>
 <script src="./assets/phase2-motion.js" defer></script>
+<script src="./assets/phase3-dossie.js" defer></script>
 </body>
 </html>
