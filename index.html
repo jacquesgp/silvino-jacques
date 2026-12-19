@@ -291,6 +291,132 @@
             scrollbar-width: thin;
             scrollbar-color: rgba(197, 160, 89, 0.45) rgba(0, 0, 0, 0.25);
         }
+
+        /* === PESQUISA & ACADEMIA: MARKDOWN, TIPOGRAFIA E MODO LEITURA === */
+        .academic-markdown {
+            font-family: 'Lora', serif;
+            color: #1f2937;
+            line-height: 1.8;
+            word-wrap: break-word;
+        }
+        .academic-markdown h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75em;
+            font-weight: 900;
+            color: #5C1B1B;
+            line-height: 1.25;
+            margin-top: 1.4em;
+            margin-bottom: 0.6em;
+            padding-bottom: 0.25em;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+        }
+        .academic-markdown h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.42em;
+            font-weight: 700;
+            color: #5C1B1B;
+            line-height: 1.3;
+            margin-top: 1.3em;
+            margin-bottom: 0.5em;
+        }
+        .academic-markdown h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.18em;
+            font-weight: 700;
+            color: #1A1A1A;
+            line-height: 1.35;
+            margin-top: 1.1em;
+            margin-bottom: 0.45em;
+        }
+        .academic-markdown h1:first-child,
+        .academic-markdown h2:first-child,
+        .academic-markdown h3:first-child {
+            margin-top: 0;
+        }
+        .academic-markdown p {
+            margin-bottom: 1em;
+            text-align: left;
+        }
+        @media (min-width: 768px) {
+            .academic-markdown p {
+                text-align: justify;
+                hyphens: auto;
+            }
+        }
+        .academic-markdown p:last-child {
+            margin-bottom: 0;
+        }
+        .academic-markdown strong,
+        .academic-markdown b {
+            font-weight: 700;
+            color: #1A1A1A;
+        }
+        .academic-markdown em,
+        .academic-markdown i {
+            font-style: italic;
+        }
+        .academic-markdown ul {
+            list-style-type: disc;
+            padding-left: 1.5em;
+            margin: 0.85em 0 1em 0;
+        }
+        .academic-markdown ol {
+            list-style-type: decimal;
+            padding-left: 1.6em;
+            margin: 0.85em 0 1em 0;
+        }
+        .academic-markdown li {
+            margin-bottom: 0.4em;
+            text-align: left;
+        }
+        @media (min-width: 768px) {
+            .academic-markdown li {
+                text-align: justify;
+            }
+        }
+        .academic-markdown hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C5A059, transparent);
+            margin: 1.6em 0;
+        }
+        .academic-markdown blockquote {
+            background-color: #F6EFE0;
+            border-left: 4px solid #5C1B1B;
+            border-top: 1px solid rgba(197, 160, 89, 0.35);
+            border-right: 1px solid rgba(197, 160, 89, 0.35);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+            padding: 1em 1.25em;
+            margin: 1.25em 0;
+            border-radius: 0 4px 4px 0;
+            color: #3A2E22;
+            font-style: italic;
+            box-shadow: inset 3px 0 0 rgba(197, 160, 89, 0.45);
+        }
+        .academic-markdown blockquote p {
+            margin-bottom: 0.5em;
+        }
+        .academic-markdown blockquote p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Modo Leitura Expandido */
+        #academia-layout-grid.reading-mode-expanded {
+            display: block !important;
+        }
+        #academia-layout-grid.reading-mode-expanded #lista-de-textos {
+            display: none !important;
+        }
+        #academia-layout-grid.reading-mode-expanded #academic-detail {
+            max-height: none;
+            min-height: 600px;
+        }
+        #academia-layout-grid.reading-mode-expanded .academic-reader-inner {
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
     </style>
 </head>
 <body class="selection:bg-[#0038A8] selection:text-white overflow-x-hidden">
@@ -845,7 +971,7 @@
         </div>
         <!-- FIM DO AVISO -->
             </div>
-            <div class="flex flex-col md:grid md:grid-cols-[1.2fr_1.8fr] gap-8 max-w-7xl mx-auto">
+            <div id="academia-layout-grid" class="flex flex-col md:grid md:grid-cols-[1.2fr_1.8fr] gap-8 max-w-7xl mx-auto">
                 <div id="lista-de-textos" class="flex flex-col gap-4">
                     <div id="academic-list" class="flex flex-col gap-4 md:max-h-[520px] md:overflow-y-auto custom-scrollbar"></div>
                 </div>
@@ -1618,7 +1744,201 @@ Hoje vivo separado.`
             }
         };
 
+        // --- ACADEMIC MARKDOWN, FONT SIZE & READING MODE ---
+        window.academicReadingMode = false;
+        window.academicFontScale = parseFloat(localStorage.getItem('academicFontScale') || '1') || 1;
+
+        window.applyAcademicFontSize = () => {
+            const scale = Math.min(1.4, Math.max(0.8, window.academicFontScale || 1));
+            window.academicFontScale = Math.round(scale * 100) / 100;
+            const textEl = document.querySelector('#academic-detail .texto-obra');
+            if (textEl) {
+                textEl.style.fontSize = `${window.academicFontScale * 1.125}rem`;
+            }
+            const indicator = document.getElementById('academic-font-indicator');
+            if (indicator) {
+                indicator.textContent = `${Math.round(window.academicFontScale * 100)}%`;
+            }
+        };
+
+        window.adjustAcademicFontSize = (delta) => {
+            const next = Math.min(1.4, Math.max(0.8, (window.academicFontScale || 1) + delta));
+            window.academicFontScale = Math.round(next * 100) / 100;
+            try { localStorage.setItem('academicFontScale', String(window.academicFontScale)); } catch(e) {}
+            window.applyAcademicFontSize();
+        };
+
+        window.toggleAcademicReadingMode = (forceState) => {
+            const grid = document.getElementById('academia-layout-grid');
+            if (!grid) return;
+            window.academicReadingMode = typeof forceState === 'boolean' ? forceState : !window.academicReadingMode;
+            grid.classList.toggle('reading-mode-expanded', window.academicReadingMode);
+            const btn = document.getElementById('academic-reading-mode-btn');
+            if (btn) {
+                btn.innerHTML = window.academicReadingMode
+                    ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M15 9h4.5M15 9V4.5M15 9l5.25-5.25M9 15H4.5M9 15v4.5M9 15l-5.25 5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg> Recolher`
+                    : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg> Expandir`;
+                btn.title = window.academicReadingMode ? 'Recolher painel de leitura' : 'Expandir modo leitura';
+            }
+        };
+
+        window.renderAcademicMarkdown = (rawText) => {
+            if (!rawText) return '';
+            // Normalize legacy escaped newlines/tabs and CRLF
+            let text = String(rawText)
+                .replace(/\\+n/g, '\n')
+                .replace(/\r\n/g, '\n')
+                .replace(/\r/g, '\n')
+                .replace(/\\+t/g, '&nbsp;&nbsp;&nbsp;&nbsp;');
+
+            // Preserve safe inline HTML tags (<span style="color:...">, <strong>, <b>, <em>, <i>, <u>, <mark>, <br>)
+            const safeTokens = [];
+            const pushToken = (html) => {
+                const idx = safeTokens.length;
+                safeTokens.push(html);
+                return `\u0000SAFEHTML${idx}\u0000`;
+            };
+
+            const sanitizeColor = (val) => {
+                if (!val) return null;
+                const clean = val.trim();
+                if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(clean)) return clean;
+                if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(\s*,\s*(0|1|0?\.\d+))?\s*\)$/.test(clean)) return clean;
+                if (/^[a-zA-Z]{3,20}$/.test(clean)) return clean;
+                return null;
+            };
+
+            // Extract allowed opening/closing tags before escaping
+            text = text.replace(/<span\b[^>]*>/gi, (match) => {
+                const styleMatch = match.match(/style\s*=\s*["']([^"']*)["']/i);
+                if (styleMatch) {
+                    const colorMatch = styleMatch[1].match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);
+                    const safeColor = colorMatch ? sanitizeColor(colorMatch[1]) : null;
+                    if (safeColor) {
+                        return pushToken(`<span style="color: ${safeColor};">`);
+                    }
+                }
+                return pushToken('<span>');
+            });
+            text = text.replace(/<\/span\s*>/gi, () => pushToken('</span>'));
+            text = text.replace(/<br\s*\/?>/gi, () => pushToken('<br>'));
+            text = text.replace(/<(\/?)(strong|b|em|i|u|mark)\s*>/gi, (_, slash, tag) => {
+                return pushToken(`<${slash}${tag.toLowerCase()}>`);
+            });
+
+            // Escape remaining HTML to prevent XSS
+            text = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            // Restore &nbsp; that we intentionally inserted for \t
+            text = text.replace(/&amp;nbsp;/g, '&nbsp;');
+
+            const formatInline = (str) => {
+                let s = str;
+                // Bold + Italic
+                s = s.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+                // Bold
+                s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                s = s.replace(/__(.+?)__/g, '<strong>$1</strong>');
+                // Italic
+                s = s.replace(/(^|[^\w*])\*([^\s*](?:.*?[^\s*])?)\*(?!\w)/g, '$1<em>$2</em>');
+                s = s.replace(/(^|[^\w_])_([^\s_](?:.*?[^\s_])?)_(?!\w)/g, '$1<em>$2</em>');
+                return s;
+            };
+
+            const lines = text.split('\n');
+            const htmlParts = [];
+            let i = 0;
+
+            while (i < lines.length) {
+                const line = lines[i];
+                const trimmed = line.trim();
+
+                // Empty line
+                if (trimmed === '') {
+                    i++;
+                    continue;
+                }
+
+                // Horizontal rule
+                if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+                    htmlParts.push('<hr>');
+                    i++;
+                    continue;
+                }
+
+                // Headings H1 - H3
+                const headingMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+                if (headingMatch) {
+                    const level = headingMatch[1].length;
+                    htmlParts.push(`<h${level}>${formatInline(headingMatch[2])}</h${level}>`);
+                    i++;
+                    continue;
+                }
+
+                // Blockquote (> ...)
+                if (/^&gt;\s?/.test(trimmed)) {
+                    const quoteLines = [];
+                    while (i < lines.length && /^&gt;\s?/.test(lines[i].trim())) {
+                        quoteLines.push(lines[i].trim().replace(/^&gt;\s?/, ''));
+                        i++;
+                    }
+                    const quoteContent = quoteLines.map(ql => formatInline(ql)).join('<br>');
+                    htmlParts.push(`<blockquote><p>${quoteContent}</p></blockquote>`);
+                    continue;
+                }
+
+                // Unordered list (- or *)
+                if (/^[-*]\s+/.test(trimmed)) {
+                    const items = [];
+                    while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+                        items.push(`<li>${formatInline(lines[i].trim().replace(/^[-*]\s+/, ''))}</li>`);
+                        i++;
+                    }
+                    htmlParts.push(`<ul>${items.join('')}</ul>`);
+                    continue;
+                }
+
+                // Ordered list (1. )
+                if (/^\d+\.\s+/.test(trimmed)) {
+                    const items = [];
+                    while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+                        items.push(`<li>${formatInline(lines[i].trim().replace(/^\d+\.\s+/, ''))}</li>`);
+                        i++;
+                    }
+                    htmlParts.push(`<ol>${items.join('')}</ol>`);
+                    continue;
+                }
+
+                // Paragraph (group consecutive plain lines, preserving single line breaks as <br>)
+                const paraLines = [];
+                while (
+                    i < lines.length &&
+                    lines[i].trim() !== '' &&
+                    !/^(-{3,}|\*{3,}|_{3,})$/.test(lines[i].trim()) &&
+                    !/^(#{1,3})\s+/.test(lines[i].trim()) &&
+                    !/^&gt;\s?/.test(lines[i].trim()) &&
+                    !/^[-*]\s+/.test(lines[i].trim()) &&
+                    !/^\d+\.\s+/.test(lines[i].trim())
+                ) {
+                    paraLines.push(formatInline(lines[i]));
+                    i++;
+                }
+                htmlParts.push(`<p>${paraLines.join('<br>')}</p>`);
+            }
+
+            let output = htmlParts.join('\n');
+            // Restore safe HTML tokens
+            output = output.replace(/\u0000SAFEHTML(\d+)\u0000/g, (_, idx) => safeTokens[Number(idx)] || '');
+            return output;
+        };
+
         window.closeAcademicText = () => {
+            if (window.academicReadingMode) {
+                window.toggleAcademicReadingMode(false);
+            }
             const detail = document.getElementById('academic-detail');
             if (detail) {
                 detail.innerHTML = `
@@ -1692,11 +2012,7 @@ Hoje vivo separado.`
             if (item) {
                 const detail = document.getElementById('academic-detail');
                 if (detail) {
-                    let textoObra = (getLangField(item, 'descricao') || '')
-                        .replace(/\\+n/g, '<br>')
-                        .replace(/\n/g, '<br>')
-                        .replace(/\r/g, '<br>')
-                        .replace(/\\+t/g, '&nbsp;&nbsp;&nbsp;&nbsp;');
+                    const textoObra = window.renderAcademicMarkdown(getLangField(item, 'descricao') || '');
                     let urlObra = '/conexoes/';
                     const specificLink = (item.link_destino && item.link_destino.trim()) || '';
                     if (specificLink) {
@@ -1709,7 +2025,16 @@ Hoje vivo separado.`
                             if (parsed.url) urlObra = parsed.url;
                         } catch(e) {}
                     }
-                    
+
+                    // Detecta arquivo/link de documento (PDF ou storage do Supabase) associado no registro
+                    let pdfUrl = '';
+                    const explicitDocUrl = (item.pdf_url || item.arquivo_url || item.documento_url || item.url_pdf || '').trim();
+                    if (explicitDocUrl) {
+                        pdfUrl = explicitDocUrl;
+                    } else if (urlObra && urlObra !== '/conexoes/' && (/\.pdf(\?.*)?$/i.test(urlObra) || urlObra.includes('/storage/v1/object/'))) {
+                        pdfUrl = urlObra;
+                    }
+
                     const currentLang = localStorage.getItem('lang') || 'pt';
                     let textoBotao = currentLang === 'en' ? 'More about Silvino' : (currentLang === 'es' ? 'Más sobre Silvino' : 'Mais sobre Silvino');
                     if (urlObra !== '/conexoes/') {
@@ -1720,30 +2045,59 @@ Hoje vivo separado.`
                     const itemTitulo = getLangField(item, 'titulo') || '';
                     const itemAutor = getLangField(item, 'categoria') || 'Autor Desconhecido';
                     const targetShareId = item.id || slugifyTitle(itemTitulo);
+                    const isExpanded = Boolean(window.academicReadingMode);
+
+                    const downloadBtnHtml = pdfUrl ? `
+                        <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#C5A059] text-[#5C1B1B] bg-[#F6EFE0] hover:bg-[#C5A059] hover:text-white transition-all text-[10px] font-bold uppercase rounded shadow-sm" title="Baixar Ensaio (PDF)">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Baixar Ensaio
+                        </a>
+                    ` : '';
+
+                    const expandBtnHtml = `
+                        <button id="academic-reading-mode-btn" type="button" onclick="window.toggleAcademicReadingMode()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#8B7E66]/60 text-[#5C1B1B] hover:bg-[#5C1B1B] hover:text-white hover:border-[#5C1B1B] transition-all text-[10px] font-bold uppercase rounded shadow-sm" title="${isExpanded ? 'Recolher painel de leitura' : 'Expandir modo leitura'}">
+                            ${isExpanded
+                                ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M15 9h4.5M15 9V4.5M15 9l5.25-5.25M9 15H4.5M9 15v4.5M9 15l-5.25 5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/></svg> Recolher`
+                                : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg> Expandir`
+                            }
+                        </button>
+                    `;
 
                     detail.innerHTML = `
                         <div class="absolute top-0 left-0 bg-[#5C1B1B] text-white text-[10px] font-black uppercase px-6 py-2 tracking-[0.3em]">LEITURA PARCIAL</div>
-                        <button onclick="closeAcademicText()" class="absolute top-2 right-4 text-gray-400 hover:text-black font-bold text-xs z-10 p-2 flex items-center gap-1 uppercase tracking-wider transition-colors" title="Fechar texto">
-                            <span>Fechar</span> ✕
-                        </button>
-                        <div class="overflow-y-auto flex-1 mt-6 pr-4 custom-scrollbar">
-                            <h3 class="font-display text-3xl md:text-4xl font-bold mb-4 text-black leading-tight">${itemTitulo}</h3>
-                            <div class="mb-6 border-b border-gray-100 pb-4 flex flex-wrap items-center justify-between gap-4">
-                                <div class="mb-3"><span class="text-xs text-[#5C1B1B] font-black uppercase tracking-[0.2em] italic">Por: ${itemAutor}</span></div>
-                                <div class="flex gap-2">
-                                    <button onclick="shareAcademicWhatsApp('${itemTitulo.replace(/'/g, "\\'")}', '${itemAutor.replace(/'/g, "\\'")}', '${targetShareId}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all text-[10px] font-bold uppercase rounded shadow-sm">
-                                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
-                                        Compartilhar
-                                    </button>
-                                    <a href="${urlObra}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#5C1B1B] text-white hover:bg-black transition-all text-[10px] font-bold uppercase rounded shadow-sm">
-                                        ${textoBotao}
-                                    </a>
-                                </div>
+                        <div class="absolute top-2 right-4 flex items-center gap-2 z-10">
+                            <div class="inline-flex items-center border border-[#E6DABB] bg-[#FDFBF7]/90 rounded overflow-hidden shadow-sm" role="group" aria-label="Tamanho da fonte">
+                                <button type="button" onclick="window.adjustAcademicFontSize(-0.1)" class="px-2 py-1 text-[11px] font-bold text-[#5C1B1B] hover:bg-[#5C1B1B] hover:text-white transition-colors" title="Diminuir fonte">A-</button>
+                                <span id="academic-font-indicator" class="px-1.5 text-[10px] font-bold text-[#8B7E66] select-none border-x border-[#E6DABB]">${Math.round((window.academicFontScale || 1) * 100)}%</span>
+                                <button type="button" onclick="window.adjustAcademicFontSize(0.1)" class="px-2 py-1 text-[11px] font-bold text-[#5C1B1B] hover:bg-[#5C1B1B] hover:text-white transition-colors" title="Aumentar fonte">A+</button>
                             </div>
-                            <div class="texto-obra whitespace-pre-wrap font-body text-lg md:text-xl leading-relaxed text-gray-800 opacity-95">${textoObra}</div>
-                            <button onclick="closeAcademicText(); document.getElementById('lista-de-textos').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="w-full md:hidden mt-8 border-2 border-[#5C1B1B] text-[#5C1B1B] px-6 py-3 text-sm font-bold uppercase rounded hover:bg-[#5C1B1B] hover:text-white transition-colors"> ↑ Escolher Outro Texto </button>
+                            <button onclick="closeAcademicText()" class="text-gray-400 hover:text-black font-bold text-xs p-2 flex items-center gap-1 uppercase tracking-wider transition-colors" title="Fechar texto">
+                                <span>Fechar</span> ✕
+                            </button>
+                        </div>
+                        <div class="overflow-y-auto flex-1 mt-6 pr-4 custom-scrollbar">
+                            <div class="academic-reader-inner">
+                                <h3 class="font-display text-3xl md:text-4xl font-bold mb-4 text-black leading-tight">${itemTitulo}</h3>
+                                <div class="mb-6 border-b border-gray-100 pb-4 flex flex-wrap items-center justify-between gap-4">
+                                    <div class="mb-3"><span class="text-xs text-[#5C1B1B] font-black uppercase tracking-[0.2em] italic">Por: ${itemAutor}</span></div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button onclick="shareAcademicWhatsApp('${itemTitulo.replace(/'/g, "\\'")}', '${itemAutor.replace(/'/g, "\\'")}', '${targetShareId}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all text-[10px] font-bold uppercase rounded shadow-sm">
+                                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+                                            Compartilhar
+                                        </button>
+                                        ${expandBtnHtml}
+                                        ${downloadBtnHtml}
+                                        <a href="${urlObra}" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#5C1B1B] text-white hover:bg-black transition-all text-[10px] font-bold uppercase rounded shadow-sm">
+                                            ${textoBotao}
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="texto-obra academic-markdown font-body text-lg md:text-xl leading-relaxed text-gray-800 opacity-95">${textoObra}</div>
+                                <button onclick="closeAcademicText(); document.getElementById('lista-de-textos').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="w-full md:hidden mt-8 border-2 border-[#5C1B1B] text-[#5C1B1B] px-6 py-3 text-sm font-bold uppercase rounded hover:bg-[#5C1B1B] hover:text-white transition-colors"> ↑ Escolher Outro Texto </button>
+                            </div>
                         </div>
                     `;
+                    window.applyAcademicFontSize();
                 }
             }
         };
@@ -2126,7 +2480,7 @@ Hoje vivo separado.`
 
     <!-- GENERIC CRUD MODAL -->
     <div id="crud-modal" class="fixed inset-0 bg-black/80 z-[300] hidden items-center justify-center p-4 backdrop-blur-sm" onclick="closeCrudModal()">
-        <div class="bg-white max-w-lg w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+        <div id="crud-modal-dialog" class="bg-white max-w-lg w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto transition-all" onclick="event.stopPropagation()">
             <button onclick="closeCrudModal()" class="absolute top-4 right-4 text-gray-400 hover:text-black">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
@@ -2140,7 +2494,31 @@ Hoje vivo separado.`
                 </div>
                 <div>
                     <label id="crud-descricao-label" class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-1">Descrição</label>
+                    <!-- Barra de Formatação Rápida (Pesquisa & Academia) -->
+                    <div id="academia-editor-toolbar" class="hidden flex-wrap items-center justify-between gap-1.5 bg-[#FDFBF7] border border-[#E6DABB] rounded-t px-2.5 py-2 mt-1">
+                        <div class="flex flex-wrap items-center gap-1">
+                            <button type="button" onclick="applyAcademiaFormat('bold')" class="px-2 py-1 text-xs font-bold border border-[#E6DABB] bg-white text-[#1A1A1A] hover:bg-[#5C1B1B] hover:text-white rounded transition-colors" title="Negrito (**texto**)">B</button>
+                            <button type="button" onclick="applyAcademiaFormat('italic')" class="px-2 py-1 text-xs italic font-serif border border-[#E6DABB] bg-white text-[#1A1A1A] hover:bg-[#5C1B1B] hover:text-white rounded transition-colors" title="Itálico (*texto*)">I</button>
+                            <button type="button" onclick="applyAcademiaFormat('h2')" class="px-2 py-1 text-xs font-bold border border-[#E6DABB] bg-white text-[#5C1B1B] hover:bg-[#5C1B1B] hover:text-white rounded transition-colors" title="Título (##)">H2</button>
+                            <button type="button" onclick="applyAcademiaFormat('h3')" class="px-2 py-1 text-xs font-bold border border-[#E6DABB] bg-white text-[#5C1B1B] hover:bg-[#5C1B1B] hover:text-white rounded transition-colors" title="Subtítulo (###)">H3</button>
+                            <span class="w-px h-5 bg-[#E6DABB] mx-0.5"></span>
+                            <div class="inline-flex items-center gap-1 px-1" title="Cor do texto ou título">
+                                <button type="button" onclick="applyAcademiaFormat('color', '#5C1B1B')" class="w-5 h-5 rounded-full border border-gray-300 hover:scale-110 transition-transform" style="background-color: #5C1B1B;" title="Cor Bordô"></button>
+                                <button type="button" onclick="applyAcademiaFormat('color', '#C5A059')" class="w-5 h-5 rounded-full border border-gray-300 hover:scale-110 transition-transform" style="background-color: #C5A059;" title="Cor Dourado"></button>
+                                <button type="button" onclick="applyAcademiaFormat('color', '#1A1A1A')" class="w-5 h-5 rounded-full border border-gray-300 hover:scale-110 transition-transform" style="background-color: #1A1A1A;" title="Cor Preto"></button>
+                                <input type="color" id="academia-color-picker" value="#5C1B1B" onchange="applyAcademiaFormat('color', this.value)" class="w-6 h-6 p-0 border border-[#E6DABB] rounded cursor-pointer bg-white" title="Escolher outra cor">
+                            </div>
+                            <span class="w-px h-5 bg-[#E6DABB] mx-0.5"></span>
+                            <button type="button" onclick="applyAcademiaFormat('ul')" class="px-2 py-1 text-xs font-bold border border-[#E6DABB] bg-white text-[#1A1A1A] hover:bg-[#5C1B1B] hover:text-white rounded transition-colors" title="Lista com marcadores">• Lista</button>
+                            <button type="button" onclick="applyAcademiaFormat('ol')" class="px-2 py-1 text-xs font-bold border border-[#E6DABB] bg-white text-[#1A1A1A] hover:bg-[#5C1B1B] hover:text-white rounded transition-colors" title="Lista numerada">1. Lista</button>
+                            <button type="button" onclick="applyAcademiaFormat('quote')" class="px-2 py-1 text-xs font-bold border border-[#E6DABB] bg-white text-[#5C1B1B] hover:bg-[#5C1B1B] hover:text-white rounded transition-colors" title="Bloco de citação / Resumo">❝ Citação</button>
+                        </div>
+                        <button type="button" id="academia-preview-toggle-btn" onclick="toggleAcademiaPreview()" class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider border border-[#C5A059] bg-[#F6EFE0] text-[#5C1B1B] hover:bg-[#C5A059] hover:text-white rounded transition-colors" title="Alternar pré-visualização">
+                            Visualizar
+                        </button>
+                    </div>
                     <textarea id="crud-descricao" required class="w-full border-b-2 border-gray-200 px-0 py-2 focus:ring-0 focus:border-[#5C1B1B] outline-none transition-colors resize-none h-24"></textarea>
+                    <div id="crud-descricao-preview" class="hidden w-full border border-t-0 border-[#E6DABB] bg-[#FDFBF7] p-5 rounded-b max-h-[300px] overflow-y-auto custom-scrollbar academic-markdown text-base"></div>
                 </div>
                 <div id="categoria-text-wrapper">
                     <label id="crud-categoria-text-label" class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-1">Categoria/Tag</label>
@@ -2579,10 +2957,135 @@ Hoje vivo separado.`
         checkAdminUI();
     }
 
+    // Barra de Formatação & Pré-visualização (Admin - Pesquisa & Academia)
+    window.academiaPreviewActive = false;
+
+    window.toggleAcademiaPreview = (forceState) => {
+        const descEl = document.getElementById('crud-descricao');
+        const previewEl = document.getElementById('crud-descricao-preview');
+        const toggleBtn = document.getElementById('academia-preview-toggle-btn');
+        if (!descEl || !previewEl) return;
+
+        const nextState = typeof forceState === 'boolean' ? forceState : !window.academiaPreviewActive;
+        window.academiaPreviewActive = nextState;
+
+        if (nextState) {
+            previewEl.innerHTML = typeof window.renderAcademicMarkdown === 'function'
+                ? (window.renderAcademicMarkdown(descEl.value) || '<p class="text-gray-400 italic">Nenhum texto digitado para pré-visualizar.</p>')
+                : descEl.value;
+            descEl.classList.add('hidden');
+            previewEl.classList.remove('hidden');
+            if (toggleBtn) {
+                toggleBtn.textContent = 'Editar';
+                toggleBtn.classList.add('bg-[#5C1B1B]', 'text-white');
+                toggleBtn.classList.remove('bg-[#F6EFE0]', 'text-[#5C1B1B]');
+            }
+        } else {
+            previewEl.classList.add('hidden');
+            descEl.classList.remove('hidden');
+            if (toggleBtn) {
+                toggleBtn.textContent = 'Visualizar';
+                toggleBtn.classList.remove('bg-[#5C1B1B]', 'text-white');
+                toggleBtn.classList.add('bg-[#F6EFE0]', 'text-[#5C1B1B]');
+            }
+        }
+    };
+
+    window.applyAcademiaFormat = (type, value) => {
+        if (window.academiaPreviewActive) {
+            window.toggleAcademiaPreview(false);
+        }
+        const textarea = document.getElementById('crud-descricao');
+        if (!textarea) return;
+
+        const start = textarea.selectionStart ?? textarea.value.length;
+        const end = textarea.selectionEnd ?? textarea.value.length;
+        const fullText = textarea.value;
+        const selected = fullText.slice(start, end);
+
+        let replacement = '';
+        let cursorStart = start;
+        let cursorEnd = end;
+
+        const wrapInline = (before, after, placeholder) => {
+            const inner = selected || placeholder;
+            replacement = `${before}${inner}${after}`;
+            cursorStart = start + before.length;
+            cursorEnd = cursorStart + inner.length;
+        };
+
+        const prefixLines = (prefixFn, placeholder) => {
+            const inner = selected || placeholder;
+            const lines = inner.split('\n');
+            replacement = lines.map((line, idx) => `${prefixFn(idx)}${line}`).join('\n');
+            // Add leading newline if not at start of line
+            const needsLeadingNewline = start > 0 && fullText[start - 1] !== '\n';
+            if (needsLeadingNewline) {
+                replacement = '\n' + replacement;
+                cursorStart = start + 1;
+            } else {
+                cursorStart = start;
+            }
+            cursorEnd = cursorStart + replacement.length - (needsLeadingNewline ? 1 : 0);
+        };
+
+        switch (type) {
+            case 'bold':
+                wrapInline('**', '**', 'texto em negrito');
+                break;
+            case 'italic':
+                wrapInline('*', '*', 'texto em itálico');
+                break;
+            case 'h2':
+                prefixLines(() => '## ', 'Título da Seção');
+                break;
+            case 'h3':
+                prefixLines(() => '### ', 'Subtítulo');
+                break;
+            case 'color': {
+                const hex = value || '#5C1B1B';
+                wrapInline(`<span style="color: ${hex}">`, '</span>', 'texto colorido');
+                break;
+            }
+            case 'ul':
+                prefixLines(() => '- ', 'Item da lista');
+                break;
+            case 'ol':
+                prefixLines((idx) => `${idx + 1}. `, 'Item numerado');
+                break;
+            case 'quote':
+                prefixLines(() => '> ', 'Resumo ou citação em destaque');
+                break;
+            default:
+                return;
+        }
+
+        textarea.value = fullText.slice(0, start) + replacement + fullText.slice(end);
+        textarea.focus();
+        textarea.setSelectionRange(cursorStart, cursorEnd);
+    };
+
     // Modal CRUD JS
     function openCrudModal(table, item = null) {
         document.getElementById('crud-modal').style.display = 'flex';
         document.getElementById('crud-table').value = table;
+        
+        const modalDialog = document.getElementById('crud-modal-dialog');
+        const academiaToolbar = document.getElementById('academia-editor-toolbar');
+        window.toggleAcademiaPreview(false);
+        if (modalDialog) {
+            modalDialog.classList.toggle('max-w-2xl', table === 'academia');
+            modalDialog.classList.toggle('max-w-lg', table !== 'academia');
+        }
+        if (academiaToolbar) {
+            if (table === 'academia') {
+                academiaToolbar.classList.remove('hidden');
+                academiaToolbar.classList.add('flex');
+            } else {
+                academiaToolbar.classList.add('hidden');
+                academiaToolbar.classList.remove('flex');
+            }
+        }
         
         const mediaWrapper = document.getElementById('media-field-wrapper');
         const mediaFile = document.getElementById('mediaUpload');
@@ -2604,7 +3107,12 @@ Hoje vivo separado.`
         if (labelTitulo) labelTitulo.innerText = 'Título';
         if (labelDescricao) labelDescricao.innerText = 'Descrição';
         if (labelCategoria) labelCategoria.innerText = 'Categoria/Tag';
-        if (descEl) { descEl.rows = 4; descEl.style.height = '96px'; }
+        if (descEl) {
+            descEl.rows = 4;
+            descEl.style.height = '96px';
+            descEl.classList.remove('border', 'border-t-0', 'border-[#E6DABB]', 'p-3', 'rounded-b', 'bg-[#FDFBF7]/40');
+            descEl.classList.add('border-b-2', 'border-gray-200', 'px-0');
+        }
         if (catTextInput) catTextInput.placeholder = '';
 
         const orderInput = document.getElementById('itemOrdem');
@@ -2662,7 +3170,12 @@ Hoje vivo separado.`
             if (catTextInput) catTextInput.placeholder = 'Autor do texto';
             if (labelTitulo) labelTitulo.innerText = 'Título';
             if (labelDescricao) labelDescricao.innerText = 'Texto da Obra (Trecho)';
-            if (descEl) { descEl.rows = 12; descEl.style.height = '280px'; }
+            if (descEl) {
+                descEl.rows = 12;
+                descEl.style.height = '280px';
+                descEl.classList.add('border', 'border-t-0', 'border-[#E6DABB]', 'p-3', 'rounded-b', 'bg-[#FDFBF7]/40');
+                descEl.classList.remove('border-b-2', 'border-gray-200', 'px-0');
+            }
         } else {
             // Documentos, Galeria
             if (mediaWrapper) mediaWrapper.style.display = 'block';
@@ -2785,6 +3298,7 @@ Hoje vivo separado.`
     }
 
     function closeCrudModal() {
+        window.toggleAcademiaPreview(false);
         document.getElementById('crud-modal').style.display = 'none';
         document.getElementById('crud-form').reset();
     }
