@@ -106,7 +106,7 @@
     }
 
     // ------------------------------------------------------------------
-    // 1. Dicionário de Coordenadas dos 26 marcos reais (caminhos_historia)
+    // 1. Dicionário de Coordenadas dos 27 marcos reais (caminhos_historia)
     // ------------------------------------------------------------------
     const PLACE_COORDS = {
         'sao borja': [-28.6606, -56.0044],
@@ -148,9 +148,20 @@
         SP: () => 'São Paulo'
     };
 
+    const REGION_SHORT_LABELS = {
+        todas: () => t('map_vector.all_regions', 'Todas'),
+        RS: () => 'RS',
+        SC: () => 'SC',
+        Argentina: () => 'Argentina',
+        Paraguai: () => (getLang() === 'en' ? 'Paraguay' : (getLang() === 'es' ? 'Paraguay' : 'Paraguai')),
+        MS: () => 'MS',
+        SP: () => 'SP'
+    };
+
     const mapState = {
         region: 'todas',
         selectedId: null,
+        mobileTab: 'map',
         map: null,
         layerGroup: null,
         markersById: {},
@@ -158,6 +169,8 @@
         loading: false,
         ready: false
     };
+
+    const CLUSTER_RADIUS_PX = 34;
 
     function getMapPointsNormalized() {
         const rawSupabase = window.SUPABASE_DATA && Array.isArray(window.SUPABASE_DATA.caminhos_historia)
@@ -195,6 +208,102 @@
         return all.filter((p) => normalizeText(p.canonicalRegion) === normalizeText(mapState.region));
     }
 
+    function computeTargetZoomForPoint(point, allWithCoords) {
+        if (!point || !Array.isArray(point.coords)) return 7;
+        let minDistSq = Infinity;
+        allWithCoords.forEach((other) => {
+            if (other.id === point.id || !Array.isArray(other.coords)) return;
+            const dLat = point.coords[0] - other.coords[0];
+            const dLng = point.coords[1] - other.coords[1];
+            const dSq = dLat * dLat + dLng * dLng;
+            if (dSq < minDistSq) minDistSq = dSq;
+        });
+        // Pares muito próximos (ex.: Posadas/Encarnación, São Borja/Santo Tomé, Bonito/Fazenda Aurora)
+        if (minDistSq < 0.015) return 10;
+        if (minDistSq < 0.06) return 9;
+        if (minDistSq < 0.2) return 8;
+        return 7;
+    }
+
+    function computeClusters(points, map) {
+        const zoom = map.getZoom();
+        // Em zoom alto (>= 9), nunca agrupa para garantir acesso direto a cada marco
+        if (zoom >= 9 || points.length <= 1) {
+            return points.map((p) => ({ points: [p], latlng: p.coords }));
+        }
+
+        const projected = points.map((p) => ({
+            point: p,
+            px: map.latLngToContainerPoint(p.coords)
+        }));
+
+        const visited = new Set();
+        const groups = [];
+
+        for (let i = 0; i < projected.length; i += 1) {
+            if (visited.has(i)) continue;
+            visited.add(i);
+            const seed = projected[i];
+            const members = [seed];
+
+            for (let j = i + 1; j < projected.length; j += 1) {
+                if (visited.has(j)) continue;
+                const candidate = projected[j];
+                const dx = seed.px.x - candidate.px.x;
+                const dy = seed.px.y - candidate.px.y;
+                if (Math.hypot(dx, dy) <= CLUSTER_RADIUS_PX) {
+                    visited.add(j);
+                    members.push(candidate);
+                }
+            }
+
+            const avgLat = members.reduce((sum, m) => sum + m.point.coords[0], 0) / members.length;
+            const avgLng = members.reduce((sum, m) => sum + m.point.coords[1], 0) / members.length;
+            groups.push({
+                points: members.map((m) => m.point).sort((a, b) => a.ordem - b.ordem),
+                latlng: members.length === 1 ? members[0].point.coords : [avgLat, avgLng]
+            });
+        }
+
+        return groups;
+    }
+
+    function applyVisualSeparationOffsets(singleItems, map) {
+        // Micro-deslocamento determinístico apenas visual quando pontos estão colados em zoom alto
+        if (map.getZoom() < 9 || singleItems.length <= 1) return singleItems;
+        const minPx = 28;
+        const adjusted = singleItems.map((item) => {
+            const px = map.latLngToContainerPoint(item.latlng);
+            return { ...item, displayPx: { x: px.x, y: px.y }, shifted: false };
+        });
+
+        for (let i = 0; i < adjusted.length; i += 1) {
+            for (let j = i + 1; j < adjusted.length; j += 1) {
+                const a = adjusted[i];
+                const b = adjusted[j];
+                const dx = b.displayPx.x - a.displayPx.x;
+                const dy = b.displayPx.y - a.displayPx.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < minPx) {
+                    const angle = dist > 0.5 ? Math.atan2(dy, dx) : (j * 2.1);
+                    const push = (minPx - dist) / 2 + 2;
+                    a.displayPx.x -= Math.cos(angle) * push;
+                    a.displayPx.y -= Math.sin(angle) * push;
+                    b.displayPx.x += Math.cos(angle) * push;
+                    b.displayPx.y += Math.sin(angle) * push;
+                    a.shifted = true;
+                    b.shifted = true;
+                }
+            }
+        }
+
+        return adjusted.map((item) => {
+            if (!item.shifted) return item;
+            const ll = map.containerPointToLatLng(window.L.point(item.displayPx.x, item.displayPx.y));
+            return { ...item, latlng: [ll.lat, ll.lng] };
+        });
+    }
+
     function ensureVectorMapLoaded() {
         const mapEl = document.getElementById('p3-vector-map');
         if (!mapEl || mapState.ready || mapState.loading) return;
@@ -209,7 +318,7 @@
                     center: [-25.0, -54.8],
                     zoom: 5,
                     minZoom: 4,
-                    maxZoom: 9,
+                    maxZoom: 11,
                     scrollWheelZoom: false,
                     attributionControl: true
                 });
@@ -221,6 +330,10 @@
 
                 mapState.layerGroup = L.layerGroup().addTo(mapState.map);
                 mapState.ready = true;
+
+                mapState.map.on('zoomend', () => {
+                    updateMapLayers(false);
+                });
 
                 // Baixa geometria vetorial leve Natural Earth 50m (sem servidores raster)
                 fetch(WORLD_ATLAS_URL)
@@ -268,23 +381,25 @@
             });
     }
 
-    function fitMapToPoints(points) {
+    function fitMapToPoints(points, maxZoomOverride) {
         if (!mapState.map || typeof window.L === 'undefined') return;
         const coords = points.filter((p) => Array.isArray(p.coords)).map((p) => p.coords);
         if (!coords.length) return;
         if (coords.length === 1) {
-            mapState.map.setView(coords[0], 6, { animate: !isReducedMotion() });
+            mapState.map.flyTo(coords[0], 7, { animate: !isReducedMotion(), duration: 0.65 });
             return;
         }
         const bounds = window.L.latLngBounds(coords);
-        mapState.map.fitBounds(bounds, {
-            padding: [34, 34],
-            maxZoom: 7,
-            animate: !isReducedMotion()
+        mapState.map.flyToBounds(bounds, {
+            padding: [40, 40],
+            maxZoom: maxZoomOverride || 8,
+            animate: !isReducedMotion(),
+            duration: 0.7
         });
     }
 
     function updateMapLayers(shouldFit) {
+        const allPoints = getMapPointsNormalized();
         const filtered = getFilteredMapPoints();
         const statusEl = document.getElementById('p3-map-status');
         if (statusEl) {
@@ -304,33 +419,101 @@
             mapState.selectedId = filtered[0].id;
         }
 
-        // Linha da travessia ordenada por `ordem`
+        // Camada 1: Rota de contexto (suave, reduzindo poluição visual)
         if (withCoords.length > 1) {
             L.polyline(withCoords.map((p) => p.coords), {
-                color: '#5C1B1B',
-                weight: 2.4,
-                dashArray: '6 5',
-                opacity: 0.85,
+                color: '#8B7E66',
+                weight: 1.5,
+                opacity: mapState.region === 'todas' ? 0.3 : 0.45,
                 interactive: false
             }).addTo(mapState.layerGroup);
         }
 
-        withCoords.forEach((p) => {
-            const isSel = p.id === mapState.selectedId;
-            const marker = L.circleMarker(p.coords, {
-                radius: isSel ? 9 : 6,
-                color: '#1A1A1A',
-                fillColor: isSel ? '#5C1B1B' : '#C5A059',
-                fillOpacity: 0.96,
-                weight: isSel ? 2.5 : 1.6
+        // Camada 2: Trecho cronológico ativo (N-1 -> N -> N+1) em bordô
+        const allWithCoords = allPoints.filter((p) => Array.isArray(p.coords));
+        const activeIdx = allWithCoords.findIndex((p) => p.id === mapState.selectedId);
+        if (activeIdx !== -1) {
+            const activeCoords = [];
+            if (activeIdx > 0) activeCoords.push(allWithCoords[activeIdx - 1].coords);
+            activeCoords.push(allWithCoords[activeIdx].coords);
+            if (activeIdx < allWithCoords.length - 1) activeCoords.push(allWithCoords[activeIdx + 1].coords);
+
+            if (activeCoords.length > 1) {
+                L.polyline(activeCoords, {
+                    color: '#5C1B1B',
+                    weight: 2.8,
+                    dashArray: '6 5',
+                    opacity: 0.94,
+                    interactive: false
+                }).addTo(mapState.layerGroup);
+            }
+        }
+
+        // Camada 3: Clusterização inteligente dependente do zoom
+        const rawGroups = computeClusters(withCoords, mapState.map);
+        const singles = applyVisualSeparationOffsets(rawGroups.filter((g) => g.points.length === 1), mapState.map);
+        const clusters = rawGroups.filter((g) => g.points.length > 1);
+        const clusterHint = t('map_vector.cluster_tooltip_hint', 'Clique para aproximar');
+
+        clusters.forEach((group) => {
+            const containsSelected = group.points.some((p) => p.id === mapState.selectedId);
+            const size = group.points.length >= 6 ? 36 : 30;
+            const icon = L.divIcon({
+                className: 'p3-leaflet-icon',
+                html: `<div class="p3-cluster-pin${containsSelected ? ' has-selected' : ''}" style="width:${size}px;height:${size}px;">${group.points.length}</div>`,
+                iconSize: [size, size],
+                iconAnchor: [size / 2, size / 2]
             });
 
-            marker.bindPopup(
-                `<div style="min-width:190px;max-width:240px;">` +
-                `<div style="font-size:10px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:#5C1B1B;margin-bottom:4px;">#${p.ordem} · ${escapeHtml(p.regionLabel || p.canonicalRegion)}</div>` +
-                `<strong style="font-family:'Playfair Display',Georgia,serif;font-size:15px;color:#1A1A1A;display:block;margin-bottom:4px;">${escapeHtml(p.title)}</strong>` +
-                `<p style="font-size:12px;color:#3d352d;line-height:1.4;">${escapeHtml(p.description)}</p>` +
-                `</div>`
+            const previewNames = group.points.slice(0, 4).map((p) => `#${p.ordem} ${escapeHtml(p.title)}`).join(', ');
+            const more = group.points.length > 4 ? ` (+${group.points.length - 4})` : '';
+            const marker = L.marker(group.latlng, {
+                icon,
+                zIndexOffset: containsSelected ? 500 : 120,
+                keyboard: true
+            });
+
+            marker.bindTooltip(
+                `<strong>${group.points.length} ${escapeHtml(t('map_vector.stop_plural', 'marcos'))}:</strong> ${previewNames}${more}<br><span style="color:#5C1B1B;font-size:10px;font-weight:700;">${escapeHtml(clusterHint)}</span>`,
+                { direction: 'top', offset: [0, -(size / 2 + 2)], className: 'p3-map-tooltip' }
+            );
+
+            marker.on('click', () => {
+                const bounds = L.latLngBounds(group.points.map((p) => p.coords));
+                const nextZoom = Math.min(11, Math.max(mapState.map.getZoom() + 2, 8));
+                mapState.map.flyToBounds(bounds, {
+                    padding: [56, 56],
+                    maxZoom: nextZoom,
+                    animate: !isReducedMotion(),
+                    duration: 0.65
+                });
+            });
+
+            marker.addTo(mapState.layerGroup);
+        });
+
+        singles.forEach((group) => {
+            const p = group.points[0];
+            const isSel = p.id === mapState.selectedId;
+            const size = isSel ? 32 : 24;
+            const badgeNum = p.ordem < 999 ? p.ordem : '•';
+            const icon = L.divIcon({
+                className: 'p3-leaflet-icon',
+                html: `<div class="p3-pin${isSel ? ' is-selected' : ''}">${badgeNum}</div>`,
+                iconSize: [size, size],
+                iconAnchor: [size / 2, size / 2]
+            });
+
+            const marker = L.marker(group.latlng, {
+                icon,
+                zIndexOffset: isSel ? 900 : 200,
+                keyboard: true
+            });
+
+            const regionShort = REGION_SHORT_LABELS[p.canonicalRegion] ? REGION_SHORT_LABELS[p.canonicalRegion]() : (p.regionLabel || p.canonicalRegion);
+            marker.bindTooltip(
+                `<strong>#${p.ordem} · ${escapeHtml(p.title)}</strong> <span style="color:#6B5E4F;">(${escapeHtml(regionShort)})</span>`,
+                { direction: 'top', offset: [0, -(size / 2 + 4)], className: 'p3-map-tooltip' }
             );
 
             marker.on('click', () => {
@@ -339,17 +522,17 @@
 
             marker.addTo(mapState.layerGroup);
             mapState.markersById[p.id] = marker;
-            if (isSel) marker.bringToFront();
         });
 
         if (shouldFit) {
-            fitMapToPoints(withCoords);
+            fitMapToPoints(withCoords, mapState.region === 'todas' ? 6 : 8);
         }
     }
 
     function renderEnhancedMapUI(shouldFit) {
         const categoriesContainer = document.getElementById('map-categories');
         const pointsList = document.getElementById('map-points-list');
+        const mobileStrip = document.getElementById('map-mobile-strip');
         if (!categoriesContainer || !pointsList) return;
 
         const regions = ['todas', 'RS', 'SC', 'Argentina', 'Paraguai', 'MS', 'SP'];
@@ -360,18 +543,20 @@
                 ? allPoints.length
                 : allPoints.filter((p) => normalizeText(p.canonicalRegion) === normalizeText(r)).length;
             const isActive = mapState.region === r;
-            const label = REGION_LABELS[r] ? REGION_LABELS[r]() : r;
+            const label = REGION_SHORT_LABELS[r] ? REGION_SHORT_LABELS[r]() : r;
             return `
-                <button type="button" onclick="window.setMapRegion('${r}')" aria-pressed="${isActive}" class="map-cat-btn px-4 py-3.5 text-left border-l-4 transition-all font-black uppercase text-[11px] tracking-[0.2em] flex items-center justify-between gap-2 ${isActive ? 'bg-[#5C1B1B] text-white border-[#C5A059]' : 'bg-[#FDFBF7] text-[#6b5e4f] border-[#E6DABB] hover:bg-[#F4ECD8]'}">
+                <button type="button" onclick="window.setMapRegion('${r}')" aria-pressed="${isActive}" class="p3-region-chip" title="${escapeHtml(REGION_LABELS[r] ? REGION_LABELS[r]() : r)}">
                     <span>${escapeHtml(label)}</span>
-                    <span class="text-[10px] opacity-80">${count}</span>
+                    <span class="p3-region-count">${count}</span>
                 </button>
             `;
         }).join('');
 
         const filtered = getFilteredMapPoints();
         if (!filtered.length) {
-            pointsList.innerHTML = `<div class="p-6 text-gray-500 italic font-serif">${escapeHtml(t('map_vector.empty', 'Nenhum registro público nesta região ainda.'))}</div>`;
+            const emptyHtml = `<div class="p-5 text-gray-500 italic font-serif text-sm">${escapeHtml(t('map_vector.empty', 'Nenhum registro público nesta região ainda.'))}</div>`;
+            pointsList.innerHTML = emptyHtml;
+            if (mobileStrip) mobileStrip.innerHTML = '';
             updateMapLayers(false);
             return;
         }
@@ -380,25 +565,37 @@
             mapState.selectedId = filtered[0].id;
         }
 
+        if (mobileStrip) {
+            mobileStrip.innerHTML = filtered.map((pt) => {
+                const isSel = pt.id === mapState.selectedId;
+                return `
+                    <button type="button" data-map-strip="${escapeHtml(pt.id)}" onclick="window.setMapPoint('${escapeHtml(pt.id)}')" class="p3-strip-pill${isSel ? ' is-selected' : ''}">
+                        <span class="p3-strip-pill-num">${pt.ordem < 999 ? pt.ordem : '•'}</span>
+                        <span>${escapeHtml(pt.title)}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
         pointsList.innerHTML = filtered.map((pt) => {
             const isSel = pt.id === mapState.selectedId;
             const crudPayload = escapeHtml(JSON.stringify({
                 id: pt.id,
-                titulo: pt.title,
+                local: pt.rawLocal || pt.title,
                 descricao: pt.description,
-                categoria: pt.canonicalRegion,
+                regiao: pt.canonicalRegion,
                 ordem: pt.ordem
             }));
             return `
-                <div class="relative w-full border shadow-sm bg-white border-[#E6DABB] hover:bg-[#FDFBF7] flex flex-col justify-between">
-                    <button type="button" data-map-item="${escapeHtml(pt.id)}" onclick="window.setMapPoint('${escapeHtml(pt.id)}')" class="p3-map-point-btn ${isSel ? 'is-selected' : ''} w-full text-left p-4 flex items-start gap-3">
+                <div class="p3-map-point-card">
+                    <button type="button" data-map-item="${escapeHtml(pt.id)}" onclick="window.setMapPointFromList('${escapeHtml(pt.id)}')" class="p3-map-point-btn ${isSel ? 'is-selected' : ''} w-full text-left flex items-center gap-3">
                         <span class="p3-map-order-badge">${pt.ordem < 999 ? pt.ordem : '•'}</span>
                         <span class="min-w-0 flex-1">
-                            <span class="block font-display font-black text-base uppercase text-black leading-snug">${escapeHtml(pt.title)}</span>
-                            <span class="block text-[10px] font-bold tracking-widest text-[#8B7E66] uppercase mt-0.5">${escapeHtml(pt.regionLabel || pt.canonicalRegion)}${pt.coords ? '' : ' · (sem pin)'}</span>
+                            <span class="block font-display font-black text-sm uppercase text-black leading-tight truncate">${escapeHtml(pt.title)}</span>
+                            <span class="block text-[9.5px] font-bold tracking-widest text-[#8B7E66] uppercase mt-0.5">${escapeHtml(pt.regionLabel || pt.canonicalRegion)}${pt.coords ? '' : ' · (sem pin)'}</span>
                         </span>
                     </button>
-                    <div class="admin-only hidden px-4 pb-3 flex gap-2 border-t border-gray-100 pt-2">
+                    <div class="admin-only hidden px-3 pb-2.5 flex gap-2 border-t border-gray-100 pt-2">
                         <button type="button" onclick='event.stopPropagation(); openCrudModal("caminhos_historia", ${crudPayload})' class="bg-[#C5A059] text-white px-3 py-1 text-[10px] font-bold uppercase hover:bg-black">Editar</button>
                         <button type="button" onclick="event.stopPropagation(); deleteCrudItem('caminhos_historia', '${escapeHtml(pt.id)}')" class="bg-red-600 text-white px-3 py-1 text-[10px] font-bold uppercase hover:bg-red-700">Excluir</button>
                     </div>
@@ -415,40 +612,115 @@
     }
 
     function renderMapDetail(id) {
-        const pt = getMapPointsNormalized().find((p) => p.id === String(id));
+        const all = getMapPointsNormalized();
+        const idx = all.findIndex((p) => p.id === String(id));
+        const pt = idx !== -1 ? all[idx] : all[0];
         const detail = document.getElementById('map-point-detail');
         if (!pt || !detail) return;
+
+        const total = all.length;
+        const step = idx !== -1 ? idx + 1 : 1;
+        const pct = total > 0 ? Math.round((step / total) * 100) : 0;
+        const prevPt = idx > 0 ? all[idx - 1] : null;
+        const nextPt = idx !== -1 && idx < total - 1 ? all[idx + 1] : null;
+
+        const prevLabel = t('map_vector.prev_btn', 'Marco anterior');
+        const nextLabel = t('map_vector.next_btn', 'Próximo marco');
+        const ofLabel = t('map_vector.of_label', 'de');
+        const journeyLabel = t('map_vector.journey_label', 'Jornada cronológica');
+
         detail.innerHTML = `
-            <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none"><span class="font-western text-8xl">SJ</span></div>
-            <div class="bg-[#5C1B1B] text-white text-[10px] font-black uppercase px-4 py-1.5 inline-block mb-4 tracking-[0.28em] self-start">#${pt.ordem} · ${escapeHtml(pt.regionLabel || pt.canonicalRegion)}</div>
-            <h3 class="font-display font-black text-[#5C1B1B] text-2xl md:text-3xl mb-3">${escapeHtml(pt.title)}</h3>
-            <div class="w-12 h-1 bg-[#C5A059] mb-4"></div>
-            <p class="font-body text-base md:text-lg leading-relaxed text-gray-800 italic opacity-95">"${escapeHtml(pt.description)}"</p>
+            <span class="p3-detail-watermark" aria-hidden="true">SJ</span>
+            <div class="p3-detail-badge">#${pt.ordem} · ${escapeHtml(pt.regionLabel || pt.canonicalRegion)}</div>
+            <h3 class="p3-detail-title">${escapeHtml(pt.title)}</h3>
+            <div class="p3-detail-divider" aria-hidden="true"></div>
+            <p class="p3-detail-desc">"${escapeHtml(pt.description)}"</p>
+            <div class="p3-journey-wrap">
+                <div class="p3-journey-meta">
+                    <span>${escapeHtml(journeyLabel)}</span>
+                    <span class="p3-journey-counter">${step} ${escapeHtml(ofLabel)} ${total}</span>
+                </div>
+                <div class="p3-journey-track" aria-hidden="true">
+                    <div class="p3-journey-fill" style="width:${pct}%"></div>
+                </div>
+                <div class="p3-journey-nav">
+                    <button type="button" class="p3-journey-btn" ${prevPt ? `onclick="window.stepMapPoint(-1)"` : 'disabled'} aria-label="${escapeHtml(prevLabel)}">← ${escapeHtml(prevLabel)}</button>
+                    <button type="button" class="p3-journey-btn" ${nextPt ? `onclick="window.stepMapPoint(1)"` : 'disabled'} aria-label="${escapeHtml(nextLabel)}">${escapeHtml(nextLabel)} →</button>
+                </div>
+            </div>
         `;
     }
 
-    function selectMapPoint(id, panMap, scrollList) {
-        mapState.selectedId = String(id);
-        renderMapDetail(mapState.selectedId);
+    function setMapMobileTab(tab) {
+        const next = tab === 'list' ? 'list' : 'map';
+        mapState.mobileTab = next;
+        const exp = document.getElementById('p3-map-experience');
+        if (exp) exp.setAttribute('data-mobile-tab', next);
 
-        document.querySelectorAll('[data-map-item]').forEach((btn) => {
-            const match = btn.getAttribute('data-map-item') === mapState.selectedId;
-            btn.classList.toggle('is-selected', match);
-            if (match && scrollList) {
-                btn.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
-            }
+        document.querySelectorAll('[data-map-mobile-tab]').forEach((btn) => {
+            const isAct = btn.getAttribute('data-map-mobile-tab') === next;
+            btn.setAttribute('aria-selected', String(isAct));
         });
 
-        updateMapLayers(false);
+        if (next === 'map' && mapState.map) {
+            window.setTimeout(() => {
+                if (mapState.map) mapState.map.invalidateSize();
+            }, 60);
+        }
+    }
 
-        const pt = getMapPointsNormalized().find((p) => p.id === mapState.selectedId);
-        if (pt && pt.coords && mapState.map && panMap) {
-            mapState.map.setView(pt.coords, Math.max(mapState.map.getZoom(), 6), { animate: !isReducedMotion() });
+    function selectMapPoint(id, panMap, scrollList) {
+        const all = getMapPointsNormalized();
+        const pt = all.find((p) => p.id === String(id));
+        if (!pt) return;
+
+        mapState.selectedId = pt.id;
+
+        // Se estiver filtrado em outra região e o usuário navegou cronologicamente, sincroniza a região
+        let regionChanged = false;
+        if (mapState.region !== 'todas' && normalizeText(pt.canonicalRegion) !== normalizeText(mapState.region)) {
+            mapState.region = pt.canonicalRegion;
+            regionChanged = true;
         }
-        const marker = mapState.markersById[mapState.selectedId];
-        if (marker && mapState.map) {
-            marker.openPopup();
+
+        if (regionChanged) {
+            renderEnhancedMapUI(false);
+        } else {
+            renderMapDetail(mapState.selectedId);
+            document.querySelectorAll('[data-map-item]').forEach((btn) => {
+                const match = btn.getAttribute('data-map-item') === mapState.selectedId;
+                btn.classList.toggle('is-selected', match);
+                if (match && scrollList) {
+                    btn.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+                }
+            });
+            document.querySelectorAll('[data-map-strip]').forEach((pill) => {
+                const match = pill.getAttribute('data-map-strip') === mapState.selectedId;
+                pill.classList.toggle('is-selected', match);
+                if (match) {
+                    pill.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+            updateMapLayers(false);
         }
+
+        if (pt.coords && mapState.map && panMap) {
+            const allWithCoords = all.filter((p) => Array.isArray(p.coords));
+            const targetZoom = Math.max(mapState.map.getZoom(), computeTargetZoomForPoint(pt, allWithCoords));
+            mapState.map.flyTo(pt.coords, Math.min(11, targetZoom), {
+                animate: !isReducedMotion(),
+                duration: 0.7
+            });
+        }
+    }
+
+    function stepMapPoint(delta) {
+        const all = getMapPointsNormalized();
+        if (!all.length) return;
+        const idx = all.findIndex((p) => p.id === String(mapState.selectedId));
+        const nextIdx = Math.max(0, Math.min(all.length - 1, (idx === -1 ? 0 : idx) + delta));
+        if (nextIdx === idx) return;
+        selectMapPoint(all[nextIdx].id, true, true);
     }
 
     function initMapHooks() {
@@ -459,10 +731,34 @@
             renderEnhancedMapUI(true);
         };
         window.setMapPoint = (id) => selectMapPoint(id, true, false);
+        window.setMapPointFromList = (id) => {
+            if (window.innerWidth < 1024 && mapState.mobileTab === 'list') {
+                setMapMobileTab('map');
+            }
+            selectMapPoint(id, true, true);
+        };
+        window.stepMapPoint = stepMapPoint;
+        window.setMapMobileTab = setMapMobileTab;
         window.p3FitFullRoute = () => {
             mapState.region = 'todas';
+            if (window.innerWidth < 1024 && mapState.mobileTab === 'list') {
+                setMapMobileTab('map');
+            }
             renderEnhancedMapUI(true);
         };
+
+        const detailEl = document.getElementById('map-point-detail');
+        if (detailEl) {
+            detailEl.addEventListener('keydown', (ev) => {
+                if (ev.key === 'ArrowLeft') {
+                    ev.preventDefault();
+                    stepMapPoint(-1);
+                } else if (ev.key === 'ArrowRight') {
+                    ev.preventDefault();
+                    stepMapPoint(1);
+                }
+            });
+        }
 
         renderEnhancedMapUI(true);
 

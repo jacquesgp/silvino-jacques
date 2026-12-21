@@ -1152,50 +1152,58 @@
     </section>
 
 
-    <section id="mapa" class="py-24 bg-white reveal-section">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col items-center mb-16 reveal-item">
-                <h2 data-i18n="mapa.title" class="font-display text-3xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-center">Caminhos da História</h2>
-                <div id="admin-btn-caminhos_historia" class="mt-4 hidden"><button onclick="openCrudModal('caminhos_historia')" class="bg-[#5C1B1B] text-white px-4 py-2 text-xs font-bold uppercase hover:bg-black">+ Adicionar Novo Item</button></div>
+    <section id="mapa" class="py-14 lg:py-20 bg-white reveal-section">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col items-center mb-6 lg:mb-10 reveal-item">
+                <h2 data-i18n="mapa.title" class="font-display text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter mb-3 text-center">Caminhos da História</h2>
+                <div id="admin-btn-caminhos_historia" class="mt-2 mb-3 hidden"><button onclick="openCrudModal('caminhos_historia')" class="bg-[#5C1B1B] text-white px-4 py-2 text-xs font-bold uppercase hover:bg-black">+ Adicionar Novo Item</button></div>
                 <div class="w-24 h-1.5 bg-[#C5A059]"></div>
-        <!-- Aviso Arraste Mobile -->
-        <div class="md:hidden flex items-center justify-center gap-2 mb-6 mt-4 text-[#C5A059] opacity-80 animate-pulse">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            <span data-i18n="conexoes.scroll_hint" class="text-[10px] uppercase tracking-widest font-bold">Arraste para o lado para ver mais</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-        </div>
-        <!-- FIM DO AVISO -->
-            </div>
-            <div class="p3-map-shell max-w-7xl mx-auto mb-10">
-                <div class="p3-map-toolbar">
-                    <span id="p3-map-status" class="p3-map-status">Carregando rota da fronteira...</span>
-                    <button type="button" onclick="window.p3FitFullRoute()" data-i18n="map_vector.fit_btn" class="p3-map-fit-btn">Ver travessia completa</button>
-                </div>
-                <div id="p3-vector-map" class="p3-map-canvas" aria-label="Mapa vetorial da travessia de Silvino Jacques entre São Borja/RS e Bonito/MS"></div>
-                <div class="p3-map-legend">
-                    <span class="p3-map-legend-item"><span class="p3-legend-line" aria-hidden="true"></span><span data-i18n="map_vector.legend_route">Rota histórica (ordem cronológica)</span></span>
-                    <span class="p3-map-legend-item"><span class="p3-legend-dot is-active" aria-hidden="true"></span><span data-i18n="map_vector.legend_selected">Marco selecionado</span></span>
-                    <span class="p3-map-legend-item"><span class="p3-legend-dot is-default" aria-hidden="true"></span><span data-i18n="map_vector.legend_stop">Localidade registrada</span></span>
-                </div>
             </div>
 
-            <div id="desktop-map-view" class="hidden md:grid md:grid-cols-[240px_1fr] gap-8 max-w-7xl mx-auto">
-                <div class="flex flex-col gap-2" id="map-categories"></div>
-                <div class="grid md:grid-cols-[1fr_1fr] gap-8">
-                    <div class="max-h-[460px] overflow-y-auto pr-3 custom-scrollbar space-y-3" id="map-points-list"></div>
-                    <div class="hidden md:block">
-                        <div id="map-point-detail" class="sticky top-24 bg-[#FDFBF7] p-8 border border-[#E6DABB] shadow-xl min-h-[360px] flex flex-col justify-center text-left relative overflow-hidden"></div>
+            <div id="p3-map-experience" class="p3-map-layout max-w-7xl mx-auto" data-mobile-tab="map">
+                <!-- Coluna Esquerda (Desktop) / Fluxo inferior (Mobile): Filtros, Card Guiado e Lista -->
+                <div class="p3-map-panel">
+                    <!-- Barra de regiões em chips compactos -->
+                    <div id="map-categories" class="p3-region-chips no-scrollbar" role="group" aria-label="Filtrar por região"></div>
+
+                    <!-- Alternância limpa Mapa / Lista (somente Mobile < 1024px) -->
+                    <div class="p3-mobile-controls lg:hidden">
+                        <div class="p3-mobile-tabs" role="tablist" aria-label="Modo de visualização dos marcos">
+                            <button type="button" role="tab" id="p3-tab-map" aria-selected="true" data-map-mobile-tab="map" data-i18n="map_vector.mobile_tab_map" class="p3-mobile-tab-btn" onclick="window.setMapMobileTab('map')">Mapa</button>
+                            <button type="button" role="tab" id="p3-tab-list" aria-selected="false" data-map-mobile-tab="list" data-i18n="map_vector.mobile_tab_list" class="p3-mobile-tab-btn" onclick="window.setMapMobileTab('list')">Lista</button>
+                        </div>
+                        <button type="button" onclick="window.p3FitFullRoute()" class="p3-map-fit-btn p3-mobile-fit-btn" data-i18n="map_vector.reset_short">Travessia</button>
+                    </div>
+
+                    <!-- Card de detalhes do marco + Navegação cronológica guiada (#1 -> #27) -->
+                    <div id="map-point-detail" class="p3-detail-card" aria-live="polite"></div>
+
+                    <!-- Seletor rápido horizontal (somente Mobile na aba Mapa) -->
+                    <div id="map-mobile-strip" class="p3-mobile-strip no-scrollbar" aria-label="Seleção rápida de localidades"></div>
+
+                    <!-- Lista rolável de municípios da região -->
+                    <div id="map-points-list-wrap" class="p3-points-list-wrap">
+                        <div class="p3-points-list custom-scrollbar" id="map-points-list"></div>
                     </div>
                 </div>
-            </div>
-            <div id="mobile-map-view" class="md:hidden relative mt-8 group reveal-item">
-                <p class="text-center text-xs font-bold text-[#5C1B1B] uppercase tracking-widest mb-6 animate-pulse">DESLIZE PARA VER OS LOCAIS &rarr;</p>
-                <div class="absolute top-[40px] left-0 w-full h-[2px] bg-[#C5A059]/20"></div>
-                <div class="flex overflow-x-auto gap-6 pb-12 px-4 snap-x snap-mandatory overflow-y-visible" id="map-mobile-container"></div>
+
+                <!-- Coluna Direita (Desktop sticky) / Topo compacto (Mobile): Mapa Vetorial -->
+                <div class="p3-map-sticky">
+                    <div class="p3-map-shell">
+                        <div class="p3-map-toolbar">
+                            <span id="p3-map-status" class="p3-map-status">Carregando rota da fronteira...</span>
+                            <button type="button" onclick="window.p3FitFullRoute()" data-i18n="map_vector.fit_btn" class="p3-map-fit-btn">Ver travessia completa</button>
+                        </div>
+                        <div id="p3-vector-map" class="p3-map-canvas" aria-label="Mapa vetorial da travessia de Silvino Jacques entre São Borja/RS e Bonito/MS"></div>
+                        <div class="p3-map-legend">
+                            <span class="p3-map-legend-item"><span class="p3-legend-segment" aria-hidden="true"></span><span data-i18n="map_vector.legend_segment">Trecho do marco ativo</span></span>
+                            <span class="p3-map-legend-item"><span class="p3-legend-line" aria-hidden="true"></span><span data-i18n="map_vector.legend_route">Rota completa (contexto)</span></span>
+                            <span class="p3-map-legend-item"><span class="p3-legend-dot is-active" aria-hidden="true"></span><span data-i18n="map_vector.legend_selected">Marco selecionado</span></span>
+                            <span class="p3-map-legend-item"><span class="p3-legend-dot is-default" aria-hidden="true"></span><span data-i18n="map_vector.legend_stop">Localidade</span></span>
+                            <span class="p3-map-legend-item"><span class="p3-legend-cluster" aria-hidden="true">2</span><span data-i18n="map_vector.legend_cluster">Marcos próximos (clique p/ aproximar)</span></span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -2018,31 +2026,11 @@ Hoje vivo separado.`
             }
         }
 
-        function renderMobileMap() { // MOBILE ONLY (Horizontal Cards)
-            const mobileContainer = document.getElementById('map-mobile-container');
-            if(!mobileContainer) return;
-
-            // We use ALL points for mobile carousel, relying on natural array order (RS -> SC -> MS...)
-            mobileContainer.innerHTML = MAP_POINTS.map(pt => `
-                <div class="flex-none w-[300px] snap-center">
-                    <div class="relative flex flex-col items-center">
-                         <div class="w-4 h-4 bg-[#5C1B1B] rounded-full border-2 border-white z-10 shadow-md mb-6"></div>
-                         <div class="bg-[#FDFBF7] p-8 border border-[#E6DABB] shadow-2xl border-t-[8px] border-t-[#5C1B1B] w-full min-h-[350px] flex flex-col justify-center text-center">
-                            <div class="bg-[#5C1B1B] text-white px-4 py-1 text-[10px] font-black uppercase tracking-widest mb-6 inline-block self-center">
-                                ${pt.category === 'MS' ? 'MATO GROSSO DO SUL' : pt.category === 'RS' ? 'RIO GRANDE DO SUL' : pt.category}
-                            </div>
-                            <h3 class="font-display text-2xl font-black mb-4 uppercase text-black leading-tight border-b border-[#E6DABB] pb-4">${pt.title}</h3>
-                            <span class="text-[9px] font-bold uppercase tracking-widest text-[#C5A059] mb-4 block">RELATO DO ACERVO</span>
-                            <p class="text-gray-700 leading-relaxed font-body text-lg opacity-90">"${pt.description}"</p>
-                            <!-- Admin Action Buttons -->
-                            <div class="admin-only hidden mt-4 flex gap-2 justify-center pt-2 border-t border-gray-100">
-                                <button onclick='event.stopPropagation(); openCrudModal("caminhos_historia", ${JSON.stringify({id: pt.id, titulo: pt.title, descricao: pt.description, category: pt.category, ordem: pt.ordem}).replace(/'/g, "&#39;")})' class="bg-[#C5A059] text-white px-3 py-1 text-xs font-bold uppercase hover:bg-black">Editar</button>
-                                <button onclick="event.stopPropagation(); deleteCrudItem('caminhos_historia', '${pt.id}')" class="bg-red-600 text-white px-3 py-1 text-xs font-bold uppercase hover:bg-red-700">Excluir</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+        function renderMobileMap() {
+            // Unificado em assets/phase3-dossie.js (mapa + seletor rápido + card sincronizados)
+            if (window.Phase3Dossie && typeof window.Phase3Dossie.refreshMap === 'function') {
+                window.Phase3Dossie.refreshMap();
+            }
         }
 
         window.setMapRegion = (r) => {
