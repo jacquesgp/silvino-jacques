@@ -38,7 +38,8 @@
         { value: '50% 20%', label: 'Topo — Priorizar chapéu e rosto (50% 20%)' },
         { value: '50% 35%', label: 'Alto-Centro — Recomendado (50% 35%)' },
         { value: '50% 50%', label: 'Centro exato (50% 50%)' },
-        { value: '50% 75%', label: 'Base — Priorizar parte inferior (50% 75%)' }
+        { value: '50% 75%', label: 'Base — Priorizar parte inferior (50% 75%)' },
+        { value: 'contain|50% 50%', label: 'Exibir imagem inteira (sem corte)' }
     ];
 
     const state = {
@@ -115,8 +116,11 @@
 
         const rec = state.records[slot.chave] || {};
         const customUrl = rec.url_imagem && String(rec.url_imagem).trim() ? String(rec.url_imagem).trim() : '';
-        const focus = rec.posicao_foco && String(rec.posicao_foco).trim() ? String(rec.posicao_foco).trim() : '50% 35%';
+        const rawFocus = rec.posicao_foco && String(rec.posicao_foco).trim() ? String(rec.posicao_foco).trim() : '50% 35%';
+        const isContain = rawFocus.startsWith('contain|');
+        const focus = isContain ? rawFocus.slice('contain|'.length) : rawFocus;
 
+        imgEl.classList.toggle('is-contain', isContain);
         imgEl.style.objectPosition = focus;
 
         imgEl.onerror = () => {
@@ -178,10 +182,12 @@
             const rec = state.records[slot.chave] || {};
             const hasCustom = Boolean(rec.url_imagem && String(rec.url_imagem).trim());
             const activeSrc = state.previewUrls[slot.chave] || (hasCustom ? rec.url_imagem : slot.fallback);
-            const activeFocus = rec.posicao_foco || '50% 35%';
+            const rawFocus = rec.posicao_foco || '50% 35%';
+            const isContain = rawFocus.startsWith('contain|');
+            const activeFocus = isContain ? rawFocus.slice('contain|'.length) : rawFocus;
 
             const optionsHtml = FOCUS_OPTIONS.map((opt) => {
-                const selected = opt.value === activeFocus ? 'selected' : '';
+                const selected = opt.value === rawFocus ? 'selected' : '';
                 return `<option value="${opt.value}" ${selected}>${opt.label}</option>`;
             }).join('');
 
@@ -204,7 +210,7 @@
                              alt="Pré-visualização ${slot.titulo}"
                              style="object-position: ${activeFocus};"
                              onerror="this.src='${slot.fallback}'"
-                             class="w-full h-full object-cover grayscale sepia-[0.2] transition-all duration-300">
+                             class="w-full h-full ${isContain ? 'object-contain' : 'object-cover'} grayscale sepia-[0.2] transition-all duration-300">
                         <div class="absolute bottom-0 inset-x-0 bg-black/65 backdrop-blur-sm py-2 px-3 text-center border-t border-[#C5A059]/25">
                             <span class="text-[10px] font-display italic tracking-[0.18em] uppercase text-[#C5A059]">${slot.legenda.replace('Legenda: ', '')}</span>
                         </div>
@@ -293,7 +299,11 @@
                 const chave = sel.getAttribute('data-slot-focus');
                 const previewImg = document.getElementById(`sec-img-preview-${chave}`);
                 if (previewImg) {
-                    previewImg.style.objectPosition = sel.value;
+                    const isContain = sel.value.startsWith('contain|');
+                    const pos = isContain ? sel.value.slice('contain|'.length) : sel.value;
+                    previewImg.classList.toggle('object-contain', isContain);
+                    previewImg.classList.toggle('object-cover', !isContain);
+                    previewImg.style.objectPosition = pos;
                 }
             });
         });
