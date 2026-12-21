@@ -410,7 +410,7 @@
     // ------------------------------------------------------------------
     // 6. Transições suaves para modais (preserva handlers existentes)
     // ------------------------------------------------------------------
-    const MODAL_IDS = ['image-modal', 'auth-modal', 'crud-modal', 'vozes-admin-modal'];
+    const MODAL_IDS = ['image-modal', 'auth-modal', 'crud-modal', 'vozes-admin-modal', 'section-images-modal'];
 
     function openModalSmooth(modal) {
         if (!modal) return;
@@ -469,7 +469,8 @@
             { name: 'closeModal', modalId: 'image-modal' },
             { name: 'closeAuthModal', modalId: 'auth-modal' },
             { name: 'closeCrudModal', modalId: 'crud-modal' },
-            { name: 'closeVozesModal', modalId: 'vozes-admin-modal' }
+            { name: 'closeVozesModal', modalId: 'vozes-admin-modal' },
+            { name: 'closeSectionImagesModal', modalId: 'section-images-modal' }
         ];
 
         closeMap.forEach(({ name, modalId }) => {

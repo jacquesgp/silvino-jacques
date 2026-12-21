@@ -387,14 +387,16 @@ header.is-scrolled {
 #image-modal,
 #auth-modal,
 #crud-modal,
-#vozes-admin-modal {
+#vozes-admin-modal,
+#section-images-modal {
     transition: opacity 0.28s var(--p2-ease-editorial);
 }
 
 #image-modal > div,
 #auth-modal > div,
 #crud-modal > div,
-#vozes-admin-modal > div {
+#vozes-admin-modal > div,
+#section-images-modal > div {
     transition: transform 0.34s var(--p2-ease-editorial), opacity 0.28s var(--p2-ease-editorial);
     box-shadow: var(--p2-shadow-dark);
 }
@@ -402,14 +404,16 @@ header.is-scrolled {
 #image-modal.p2-modal-enter,
 #auth-modal.p2-modal-enter,
 #crud-modal.p2-modal-enter,
-#vozes-admin-modal.p2-modal-enter {
+#vozes-admin-modal.p2-modal-enter,
+#section-images-modal.p2-modal-enter {
     opacity: 0;
 }
 
 #image-modal.p2-modal-enter > div,
 #auth-modal.p2-modal-enter > div,
 #crud-modal.p2-modal-enter > div,
-#vozes-admin-modal.p2-modal-enter > div {
+#vozes-admin-modal.p2-modal-enter > div,
+#section-images-modal.p2-modal-enter > div {
     opacity: 0;
     transform: translate3d(0, 14px, 0) scale(0.97);
 }
@@ -417,14 +421,16 @@ header.is-scrolled {
 #image-modal.p2-modal-visible,
 #auth-modal.p2-modal-visible,
 #crud-modal.p2-modal-visible,
-#vozes-admin-modal.p2-modal-visible {
+#vozes-admin-modal.p2-modal-visible,
+#section-images-modal.p2-modal-visible {
     opacity: 1;
 }
 
 #image-modal.p2-modal-visible > div,
 #auth-modal.p2-modal-visible > div,
 #crud-modal.p2-modal-visible > div,
-#vozes-admin-modal.p2-modal-visible > div {
+#vozes-admin-modal.p2-modal-visible > div,
+#section-images-modal.p2-modal-visible > div {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
 }
