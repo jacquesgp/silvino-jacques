@@ -97,7 +97,7 @@
   },
   "mitos": {
     "title": "A Lenda vs. A História",
-    "scroll_hint": "DESLIZE PARA VER OUTROS PARALELOS &rarr;",
+    "scroll_hint": "DESLIZE PARA VER OUTROS PARALELOS →",
     "badge_mito": "MITO",
     "badge_fato": "FATO",
     "m1": {
@@ -134,8 +134,8 @@
   "genealogia": {
     "title": "Histórico Genealógico",
     "subtitle": "Mapeamento da descendência de Silvino Jacques.",
-    "scroll_hint_desktop": "NAVEGUE &rarr;",
-    "scroll_hint_mobile": "Deslize para ver de onde veio o Silvino &rarr;"
+    "scroll_hint_desktop": "NAVEGUE →",
+    "scroll_hint_mobile": "Deslize para ver de onde veio o Silvino →"
   },
   "contexto": {
     "glossary_title": "Glossário da Fronteira",

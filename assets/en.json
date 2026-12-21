@@ -97,7 +97,7 @@
   },
   "mitos": {
     "title": "The Legend vs. The History",
-    "scroll_hint": "SWIPE TO SEE OTHER PARALLELS &rarr;",
+    "scroll_hint": "SWIPE TO SEE OTHER PARALLELS →",
     "badge_mito": "MYTH",
     "badge_fato": "FACT",
     "m1": {
@@ -134,8 +134,8 @@
   "genealogia": {
     "title": "Genealogical History",
     "subtitle": "Mapping the lineage of Silvino Jacques.",
-    "scroll_hint_desktop": "NAVIGATE &rarr;",
-    "scroll_hint_mobile": "Swipe to see where Silvino came from &rarr;"
+    "scroll_hint_desktop": "NAVIGATE →",
+    "scroll_hint_mobile": "Swipe to see where Silvino came from →"
   },
   "contexto": {
     "glossary_title": "Frontier Glossary",
