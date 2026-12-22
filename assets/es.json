@@ -198,10 +198,19 @@
     }
   },
   "relic": {
-    "eyebrow": "Reliquia Digital en Relieve",
+    "eyebrow": "Reliquias Digitales de la Frontera",
     "title": "El Medallón de la Frontera",
-    "caption": "Símbolo de honor y memoria entre el fuelle del acordeón y el camino de la frontera. Mueve el cursor, desplaza la página o arrastra la reliquia para observar los relieves dorados bajo la luz del archivo.",
-    "pause_label": "Pausar rotación"
+    "caption": "El Medallón de la Frontera es una creación familiar en memoria de Silvino Jacques. Simboliza el legado del Capitán que, desde sus orígenes en São Borja, grabó su historia en las tierras de Mato Grosso del Sur, especialmente en la frontera de Bela Vista — un recuerdo y homenaje perenne a su coraje por no ceder a la presión de quienes ostentaban el poder en aquella época.",
+    "both_title": "El Medallón y el Pañuelo Rojo",
+    "both_caption": "Dos símbolos inseparables de la frontera: el relieve dorado de honor y el pañuelo rojo que dio nombre al Capitán. Cambia el enfoque, mueve el cursor o arrastra para observar la luz sobre el metal y la tela.",
+    "scarf_title": "El Pañuelo Rojo del Capitán",
+    "scarf_caption": "Sello distintivo de Silvino Jacques. El pañuelo rojo simboliza la tradición maragata, la lealtad y la disposición al sacrificio. En la Revolución de 1932, identificaba a los hombres bajo su mando como señal de lealtad y sacrificio — dispuestos a honrar el color de su propia sangre, mientras el propio Capitán lo llevaba prendido del hombro derecho a la axila izquierda — uniendo el alma gauderia al porte militar.",
+    "mode_label": "Cambiar enfoque de la vitrina",
+    "mode_both": "Conjunto",
+    "mode_medallion": "Medallón",
+    "mode_scarf": "Pañuelo",
+    "pause_label": "Pausar rotación",
+    "resume_label": "Reanudar rotación"
   },
   "map_vector": {
     "all_regions": "Todas",

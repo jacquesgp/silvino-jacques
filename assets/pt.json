@@ -198,10 +198,19 @@
     }
   },
   "relic": {
-    "eyebrow": "Relíquia Digital em Relevo",
+    "eyebrow": "Relíquias Digitais da Fronteira",
     "title": "O Medalhão da Fronteira",
-    "caption": "Símbolo de honra e memória entre o fole do acordeão e a estrada da fronteira. Mova o cursor, role a página ou arraste a relíquia para observar os relevos dourados sob a luz do acervo.",
-    "pause_label": "Pausar rotação"
+    "caption": "O Medalhão da Fronteira é uma criação familiar em memória de Silvino Jacques. Ele simboliza o legado do Capitão que, vindo das origens em São Borja, cravou sua história nas terras de Mato Grosso do Sul, especialmente na fronteira de Bela Vista — uma lembrança e homenagem perene à sua coragem em não ceder à pressão de quem detinha o poder na época.",
+    "both_title": "O Medalhão & o Lenço Vermelho",
+    "both_caption": "Dois símbolos inseparáveis da fronteira: o relevo dourado de honra e o lenço vermelho que deu nome ao Capitão. Alterne o foco, mova o cursor ou arraste para observar a luz sobre o metal e o tecido.",
+    "scarf_title": "O Lenço Vermelho do Capitão",
+    "scarf_caption": "Marca registrada de Silvino Jacques. O lenço vermelho simboliza a tradição maragata, a lealdade e a disposição ao sacrifício. Na Revolução de 1932, identificava os homens sob seu comando, como sinal de lealdade e sacrifício — prontos para honrar a cor do próprio sangue, enquanto o próprio Capitão o trazia preso do ombro direito à axila esquerda — unindo a alma gaudéria à postura militar.",
+    "mode_label": "Alternar foco da vitrine",
+    "mode_both": "Conjunto",
+    "mode_medallion": "Medalhão",
+    "mode_scarf": "Lenço",
+    "pause_label": "Pausar rotação",
+    "resume_label": "Retomar rotação"
   },
   "map_vector": {
     "all_regions": "Todas",

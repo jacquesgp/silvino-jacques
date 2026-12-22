@@ -1,11 +1,13 @@
 /* ==========================================================================
    Arquivo Silvino Jacques — Vitrine 3D Sob Demanda (Three.js)
-   Relíquia: O Medalhão da Fronteira (SJ • 1906–1939)
+   Relíquias: O Medalhão da Fronteira (SJ • 1906–1939) & O Lenço Vermelho
    - Geometria e texturas PBR 100% procedurais (zero modelos externos)
+   - Foco interativo: Conjunto | Medalhão | Lenço (camera & cross-fade suaves)
+   - Seda carmesim lisa com trama sarjada diagonal e reflexo sheen âmbar-dourado
    - Carregado apenas quando #vitrine-3d se aproxima do viewport
    - Reação suave à rolagem, cursor e arraste (touch-action: pan-y)
    - Pausa automática fora da tela / aba oculta + botão WCAG 2.2.2
-   - Fallback silencioso para o medalhão SVG estático em caso de erro/sem WebGL
+   - Fallback silencioso para SVG estático em caso de erro/sem WebGL
    ========================================================================== */
 
 const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -375,6 +377,255 @@ function createReededEdgeTexture(THREE) {
     return tex;
 }
 
+function createScarfTextures(THREE) {
+    // Seda/lã leve tecida carmesim profunda fiel à foto real + alphaMap de franjas curtas rústicas
+    const w = 1024;
+    const h = 512;
+
+    const colorCanvas = document.createElement('canvas');
+    const bumpCanvas = document.createElement('canvas');
+    const roughCanvas = document.createElement('canvas');
+    const alphaCanvas = document.createElement('canvas');
+    colorCanvas.width = bumpCanvas.width = roughCanvas.width = alphaCanvas.width = w;
+    colorCanvas.height = bumpCanvas.height = roughCanvas.height = alphaCanvas.height = h;
+
+    const c = colorCanvas.getContext('2d');
+    const b = bumpCanvas.getContext('2d');
+    const r = roughCanvas.getContext('2d');
+    const a = alphaCanvas.getContext('2d');
+
+    // 1. Base carmesim profunda fosca fiel à referência real (#8F1116 -> #680D12)
+    const baseGrad = c.createLinearGradient(0, 0, w, h);
+    baseGrad.addColorStop(0, '#720E13');
+    baseGrad.addColorStop(0.24, '#8E1217');
+    baseGrad.addColorStop(0.55, '#9F171D');
+    baseGrad.addColorStop(0.82, '#821016');
+    baseGrad.addColorStop(1, '#680D12');
+    c.fillStyle = baseGrad;
+    c.fillRect(0, 0, w, h);
+
+    // Sombreamento sutil nas bordas superior/inferior (peso de pano real)
+    const edgeShade = c.createLinearGradient(0, 0, 0, h);
+    edgeShade.addColorStop(0, 'rgba(28, 2, 4, 0.42)');
+    edgeShade.addColorStop(0.1, 'rgba(28, 2, 4, 0)');
+    edgeShade.addColorStop(0.5, 'rgba(218, 128, 86, 0.04)');
+    edgeShade.addColorStop(0.9, 'rgba(28, 2, 4, 0)');
+    edgeShade.addColorStop(1, 'rgba(28, 2, 4, 0.46)');
+    c.fillStyle = edgeShade;
+    c.fillRect(0, 0, w, h);
+
+    // Base neutra para relevo e rugosidade têxtil fosca (~0.88)
+    b.fillStyle = '#787878';
+    b.fillRect(0, 0, w, h);
+
+    r.fillStyle = '#DBDBDB'; // bem fosco/têxtil (evita aspecto plástico!)
+    r.fillRect(0, 0, w, h);
+
+    // 2. Trama entrelaçada rústica-fina (urdume + trama cruzada visível no close)
+    for (let x = 0; x < w; x += 4) {
+        const light = (x % 8 === 0);
+        c.fillStyle = light ? 'rgba(255, 165, 130, 0.045)' : 'rgba(22, 2, 4, 0.07)';
+        c.fillRect(x, 0, 1.5, h);
+
+        b.fillStyle = light ? 'rgba(210, 210, 210, 0.34)' : 'rgba(55, 55, 55, 0.3)';
+        b.fillRect(x, 0, 1.6, h);
+
+        r.fillStyle = light ? 'rgba(200, 200, 200, 0.35)' : 'rgba(240, 240, 240, 0.3)';
+        r.fillRect(x, 0, 1.5, h);
+    }
+
+    for (let y = 0; y < h; y += 4) {
+        const light = (y % 8 === 0);
+        c.fillStyle = light ? 'rgba(255, 155, 120, 0.04)' : 'rgba(18, 2, 4, 0.065)';
+        c.fillRect(0, y, w, 1.5);
+
+        b.fillStyle = light ? 'rgba(198, 198, 198, 0.28)' : 'rgba(60, 60, 60, 0.28)';
+        b.fillRect(0, y, w, 1.5);
+    }
+
+    // Nuance orgânica de tingimento artesanal em lã/algodão fino
+    for (let i = 0; i < 26; i++) {
+        const gx = Math.random() * w;
+        const gy = Math.random() * h;
+        const gr = 48 + Math.random() * 140;
+        const wash = c.createRadialGradient(gx, gy, 0, gx, gy, gr);
+        const darker = i % 3 !== 0;
+        wash.addColorStop(0, darker ? 'rgba(28, 2, 4, 0.14)' : 'rgba(210, 65, 52, 0.08)');
+        wash.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = wash;
+        c.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+    }
+
+    // Costura/arremate sutil na base das franjas (mesmo tom carmesim escuro, sem dourado)
+    c.fillStyle = 'rgba(32, 3, 5, 0.38)';
+    c.fillRect(42, 0, 4, h);
+    c.fillRect(w - 58, 0, 4, h);
+    b.fillStyle = 'rgba(220, 220, 220, 0.4)';
+    b.fillRect(42, 0, 4, h);
+    b.fillRect(w - 58, 0, 4, h);
+
+    // 3. AlphaMap procedural: corpo sólido + franjas curtas rústicas nas duas pontas
+    a.fillStyle = '#000000';
+    a.fillRect(0, 0, w, h);
+
+    const leftBody = 44;
+    const rightBody = w - 56;
+    a.fillStyle = '#FFFFFF';
+    a.fillRect(leftBody, 0, rightBody - leftBody, h);
+
+    // Desenha fios de franja curtos e levemente irregulares (fiel à ponta da foto)
+    const drawFringe = (startX, dir, maxLen) => {
+        const strandCount = 68;
+        for (let i = 0; i < strandCount; i++) {
+            const baseY = (i + 0.5) * (h / strandCount);
+            const seed = Math.sin(i * 12.9898 + dir * 78.233) * 43758.5453;
+            const frac = seed - Math.floor(seed);
+            const seed2 = Math.sin(i * 45.123 + dir * 19.31) * 19283.42;
+            const frac2 = seed2 - Math.floor(seed2);
+
+            const len = maxLen * (0.64 + frac * 0.36);
+            const thickness = 2.6 + frac2 * 2.1;
+            const curveY = (frac - 0.5) * 9;
+
+            a.strokeStyle = '#FFFFFF';
+            a.lineWidth = thickness;
+            a.lineCap = 'round';
+            a.beginPath();
+            a.moveTo(startX, baseY);
+            a.quadraticCurveTo(startX + dir * len * 0.55, baseY + curveY * 0.5, startX + dir * len, baseY + curveY);
+            a.stroke();
+
+            // Mantém o tom carmesim vivo também nas pontas das franjas (sem escurecer para preto)
+            c.strokeStyle = frac2 > 0.45 ? '#96161C' : '#780F14';
+            c.lineWidth = thickness * 0.85;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(startX, baseY);
+            c.quadraticCurveTo(startX + dir * len * 0.55, baseY + curveY * 0.5, startX + dir * len, baseY + curveY);
+            c.stroke();
+        }
+    };
+
+    drawFringe(leftBody + 2, -1, 42);
+    drawFringe(rightBody - 2, 1, 54);
+
+    const albedoMap = new THREE.CanvasTexture(colorCanvas);
+    const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+    const roughMap = new THREE.CanvasTexture(roughCanvas);
+    const alphaMap = new THREE.CanvasTexture(alphaCanvas);
+    albedoMap.colorSpace = THREE.SRGBColorSpace;
+    albedoMap.anisotropy = 4;
+    bumpMap.anisotropy = 4;
+    roughMap.anisotropy = 4;
+    alphaMap.anisotropy = 4;
+
+    return { albedoMap, bumpMap, roughMap, alphaMap };
+}
+
+function createRedScarf(THREE, isCompact) {
+    // Faixa longa retangular flamejante ao vento (estilo bandeira / echarpe real de Silvino)
+    const segX = isCompact ? 56 : 84;
+    const segY = isCompact ? 20 : 28;
+    const length = 5.4;
+    const height = 1.68;
+    const geo = new THREE.PlaneGeometry(length, height, segX, segY);
+    const pos = geo.attributes.position;
+    const count = pos.count;
+    const uvs = new Float32Array(count * 2);
+    const basePos = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i++) {
+        const bx = pos.getX(i);
+        const by = pos.getY(i);
+        // u: 0 (ponta esquerda ancorada) -> 1 (ponta direita livre com franjas flamejantes)
+        const u = (bx + length * 0.5) / length;
+        const v = (by + height * 0.5) / height; // 0..1
+        uvs[i * 2] = u;
+        uvs[i * 2 + 1] = v;
+
+        // Leve drapeado/aperto orgânico no ponto de ancoragem (esquerda) e expansão livre à direita
+        const gather = 0.68 + 0.34 * Math.pow(u, 0.75);
+        const y = by * gather - Math.sin(u * Math.PI * 0.85) * 0.14;
+        const x = bx;
+
+        // Dobras suaves de tecido real (sem quinas artificiais)
+        const z = Math.sin(u * 3.1 + v * 2.2) * 0.08 * gather;
+
+        basePos[i * 3] = x;
+        basePos[i * 3 + 1] = y;
+        basePos[i * 3 + 2] = z;
+        pos.setXYZ(i, x, y, z);
+    }
+
+    geo.computeVertexNormals();
+
+    const scarfTex = createScarfTextures(THREE);
+    const mat = new THREE.MeshPhysicalMaterial({
+        map: scarfTex.albedoMap,
+        bumpMap: scarfTex.bumpMap,
+        bumpScale: 0.036,
+        roughnessMap: scarfTex.roughMap,
+        roughness: 0.9,
+        metalness: 0.0,
+        alphaMap: scarfTex.alphaMap,
+        alphaTest: 0.42,
+        sheen: 0.48,
+        sheenRoughness: 0.66,
+        sheenColor: new THREE.Color(0xDC915A), // reflexo âmbar discreto harmonizando com o medalhão
+        side: THREE.DoubleSide,
+        transparent: false,
+        opacity: 1,
+        depthWrite: true
+    });
+
+    const mesh = new THREE.Mesh(geo, mat);
+
+    const updateWave = (elapsed, breezeX, breezeY, focusAmount) => {
+        const p = geo.attributes.position;
+        // Rajada de vento dos pampas modulada (sobe e respira naturalmente em ~5.4s)
+        const gust = 0.82 + 0.3 * Math.sin(elapsed * 1.15) + 0.12 * Math.cos(elapsed * 2.35);
+        const speedBoost = 1 + Math.abs(breezeX) * 0.28;
+        const amp = (0.9 + focusAmount * 0.28) * gust;
+
+        for (let i = 0; i < count; i++) {
+            const u = uvs[i * 2];
+            const v = uvs[i * 2 + 1];
+            const bx = basePos[i * 3];
+            const by = basePos[i * 3 + 1];
+            const bz = basePos[i * 3 + 2];
+
+            // Ancoragem suave na esquerda; amplitude progressiva forte na direita (bandeira!)
+            const pin = Math.pow(u, 1.25);
+
+            // 1. Onda principal rápida viajando da ancoragem até as franjas
+            const waveMain = Math.sin(u * 5.2 - elapsed * 3.1 * speedBoost) * 0.38;
+            // 2. Onda diagonal cruzada (torção natural de tecido real ao vento)
+            const waveCross = Math.cos(u * 7.8 + v * 3.2 - elapsed * 4.0 * speedBoost) * 0.16;
+            // 3. Chicoteamento rápido nas pontas e franjas
+            const whip = Math.sin(u * 12.2 - elapsed * 5.8 + v * 2.5) * 0.085 * Math.pow(u, 1.9);
+
+            const dz = (waveMain + waveCross + whip) * pin * amp;
+            const dy =
+                Math.sin(u * 4.6 - elapsed * 2.75 + v * 1.1) * 0.22 * pin * amp +
+                Math.cos(u * 8.8 - elapsed * 4.2 + v * 2.0) * 0.05 * Math.pow(u, 1.8) -
+                breezeY * 0.22 * u;
+
+            // Encurtamento realista leve no eixo X quando o tecido dobra em ondas grandes
+            const foreshorten = -Math.abs(waveMain) * 0.14 * u;
+
+            // Respiração sutil na própria ancoragem para parecer vivo
+            const anchorSway = Math.sin(elapsed * 1.4 + v * 1.8) * 0.04 * (1 - u);
+
+            p.setXYZ(i, bx + foreshorten, by + dy + anchorSway, bz + dz);
+        }
+
+        p.needsUpdate = true;
+        geo.computeVertexNormals();
+    };
+
+    return { mesh, material: mat, updateWave };
+}
+
 export function initFrontierRelic(section) {
     const stage = section ? section.querySelector('.relic-stage') : null;
     const toggleBtn = document.getElementById('relic-toggle-btn');
@@ -442,31 +693,57 @@ export function initFrontierRelic(section) {
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.15;
             renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.autoClear = false;
 
-            const scene = new THREE.Scene();
-            scene.environment = createEnvironmentMap(THREE, renderer);
+            // Duas camadas de renderização separadas (clearDepth entre elas):
+            // garante matematicamente ZERO colisão/atravessamento entre Lenço e Medalhão em 360°!
+            const envTex = createEnvironmentMap(THREE, renderer);
+
+            const bgScene = new THREE.Scene();
+            bgScene.environment = envTex;
+
+            const fgScene = new THREE.Scene();
+            fgScene.environment = envTex;
 
             const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
             camera.position.set(0, 0.08, 6.4);
 
-            // Iluminação cinematográfica
-            scene.add(new THREE.HemisphereLight(0xffeec4, 0x3b1212, 0.72));
+            const addStudioLights = (targetScene, isScarfLayer) => {
+                targetScene.add(new THREE.HemisphereLight(0xffeec4, 0x3b1212, isScarfLayer ? 0.85 : 0.72));
 
-            const keyLight = new THREE.DirectionalLight(0xffe4a0, 2.3);
-            keyLight.position.set(4.5, 5.2, 6);
-            scene.add(keyLight);
+                const keyLight = new THREE.DirectionalLight(0xffe4a0, isScarfLayer ? 2.1 : 2.3);
+                keyLight.position.set(4.5, 5.2, 6);
+                targetScene.add(keyLight);
 
-            const rimLight = new THREE.DirectionalLight(0x9e2424, 1.5);
-            rimLight.position.set(-5.5, -2.5, -4);
-            scene.add(rimLight);
+                const rimLight = new THREE.DirectionalLight(0x9e2424, 1.5);
+                rimLight.position.set(-5.5, -2.5, -4);
+                targetScene.add(rimLight);
 
-            const coolFill = new THREE.DirectionalLight(0x3a70bd, 0.85);
-            coolFill.position.set(-4.5, 3, 2.5);
-            scene.add(coolFill);
+                const coolFill = new THREE.DirectionalLight(0x3a70bd, 0.82);
+                coolFill.position.set(-4.5, 3, 2.5);
+                targetScene.add(coolFill);
 
-            // Grupo principal da relíquia
+                if (isScarfLayer) {
+                    // Luz rasante quente suave para acender apenas as cristas das ondas tecidas
+                    const silkGlint = new THREE.DirectionalLight(0xf3c376, 0.95);
+                    silkGlint.position.set(1.8, 2.6, 5.6);
+                    targetScene.add(silkGlint);
+                }
+            };
+
+            addStudioLights(bgScene, true);
+            addStudioLights(fgScene, false);
+
+            // Grupo do Lenço Vermelho (camada de fundo isolada — nunca corta o medalhão!)
+            const scarfGroup = new THREE.Group();
+            const isCompact = (stage.getBoundingClientRect().width || window.innerWidth) < 480;
+            const scarf = createRedScarf(THREE, isCompact);
+            scarfGroup.add(scarf.mesh);
+            bgScene.add(scarfGroup);
+
+            // Grupo principal do Medalhão (camada de primeiro plano com giro 360° livre)
             const pivot = new THREE.Group();
-            scene.add(pivot);
+            fgScene.add(pivot);
 
             const frontTex = createMedallionTextures(THREE, 'front');
             const backTex = createMedallionTextures(THREE, 'back');
@@ -574,9 +851,60 @@ export function initFrontierRelic(section) {
                 blending: THREE.AdditiveBlending
             });
             const motes = new THREE.Points(moteGeo, moteMat);
-            scene.add(motes);
+            bgScene.add(motes);
 
-            // Estado interativo (scroll + cursor + arraste leve)
+            // Estado interativo (scroll + cursor + arraste leve + foco Lenço/Medalhão/Conjunto)
+            let focusMode = section.dataset.relicFocus || 'scarf';
+            if (focusMode !== 'medallion' && focusMode !== 'both') focusMode = 'scarf';
+
+            let medOpacity = focusMode === 'scarf' ? 0 : 1;
+            let scarfOpacity = focusMode === 'medallion' ? 0 : 1;
+            let scarfFocusAmount = focusMode === 'scarf' ? 1 : 0;
+            let curCamZ = 7.45;
+            let curMedScale = focusMode === 'both' ? 0.84 : 0.96;
+            let curScarfZ = focusMode === 'scarf' ? 0.0 : -0.6;
+            let curScarfScale = focusMode === 'scarf' ? 0.98 : 0.94;
+            let curScarfRotZ = focusMode === 'scarf' ? -0.05 : -0.14;
+            let curScarfY = focusMode === 'scarf' ? 0.06 : -0.52;
+            let curScarfX = focusMode === 'scarf' ? 0.0 : 0.12;
+            let curScarfTone = focusMode === 'scarf' ? 1.0 : 0.78;
+
+            const renderLayered = () => {
+                renderer.clear();
+                renderer.render(bgScene, camera);
+                if (pivot.visible) {
+                    renderer.clearDepth();
+                    renderer.render(fgScene, camera);
+                }
+            };
+
+            const setMaterialOpacity = (mat, op) => {
+                const clamped = Math.max(0, Math.min(1, op));
+                const needTransparent = clamped < 0.992;
+                if (mat.transparent !== needTransparent) {
+                    mat.transparent = needTransparent;
+                    mat.needsUpdate = true;
+                }
+                mat.opacity = clamped;
+                mat.depthWrite = clamped > 0.45;
+            };
+
+            const applyRelicOpacities = () => {
+                [goldEdgeMat, frontMat, backMat, rimMat].forEach((m) => setMaterialOpacity(m, medOpacity));
+                pivot.visible = medOpacity > 0.02;
+
+                setMaterialOpacity(scarf.material, scarfOpacity);
+                scarfGroup.visible = scarfOpacity > 0.02;
+            };
+
+            const onFocusChange = (ev) => {
+                const next = ev && ev.detail && ev.detail.focus;
+                if (next === 'both' || next === 'medallion' || next === 'scarf') {
+                    focusMode = next;
+                    if (visible) scheduleFrame();
+                }
+            };
+
             let pointerX = 0;
             let pointerY = 0;
             let dragRotY = 0;
@@ -591,21 +919,30 @@ export function initFrontierRelic(section) {
             let lastTs = performance.now();
             let firstFrameRendered = false;
 
+            const getBaseCamZ = (w) => {
+                if (focusMode === 'scarf') return w < 480 ? 11.4 : 8.15;
+                if (focusMode === 'medallion') return w < 480 ? 8.35 : 7.05;
+                return w < 480 ? 9.8 : 7.65;
+            };
+
             const resize = () => {
                 const rect = stage.getBoundingClientRect();
                 const w = Math.max(rect.width, 1);
                 const h = Math.max(rect.height, 1);
                 renderer.setSize(w, h, false);
                 camera.aspect = w / h;
-                camera.position.z = w < 480 ? 8.15 : 6.9;
-                camera.position.y = 0.22;
+                curCamZ = getBaseCamZ(w);
+                camera.position.z = curCamZ;
+                camera.position.y = 0.14;
                 camera.updateProjectionMatrix();
                 if (firstFrameRendered) {
-                    renderer.render(scene, camera);
+                    renderLayered();
                 }
             };
 
             resize();
+            scarf.updateWave(0, 0, 0, scarfFocusAmount);
+            applyRelicOpacities();
 
             const updateScrollFactor = () => {
                 const rect = section.getBoundingClientRect();
@@ -645,7 +982,7 @@ export function initFrontierRelic(section) {
                 if (visible && !paused && !document.hidden) {
                     scheduleFrame();
                 } else if (visible && firstFrameRendered) {
-                    renderer.render(scene, camera);
+                    renderLayered();
                 }
             };
 
@@ -675,6 +1012,7 @@ export function initFrontierRelic(section) {
 
             stage.addEventListener('pointermove', onPointerMove, { passive: true });
             stage.addEventListener('pointerdown', onPointerDown, { passive: true });
+            section.addEventListener('relic:focus-change', onFocusChange);
             window.addEventListener('pointerup', onPointerUp, { passive: true });
             window.addEventListener('scroll', onScroll, { passive: true });
             document.addEventListener('visibilitychange', onVisibility);
@@ -725,24 +1063,73 @@ export function initFrontierRelic(section) {
                     elapsed += dt;
                 }
 
+                // Transições suaves entre Conjunto | Medalhão | Lenço (sem atravessamento)
+                const tMedOp = focusMode === 'scarf' ? 0 : 1;
+                const tScarfOp = focusMode === 'medallion' ? 0 : 1;
+                const tScarfFocus = focusMode === 'scarf' ? 1 : 0;
+                const tMedScale = focusMode === 'both' ? 0.84 : 0.96;
+                const tScarfZ = focusMode === 'scarf' ? 0.0 : -0.6;
+                const tScarfScale = focusMode === 'scarf' ? 0.98 : 0.94;
+                const tScarfRotZ = focusMode === 'scarf' ? -0.05 : -0.14;
+                const tScarfY = focusMode === 'scarf' ? 0.06 : -0.52;
+                const tScarfX = focusMode === 'scarf' ? 0.0 : 0.12;
+                const tScarfTone = focusMode === 'scarf' ? 1.0 : 0.78;
+                const stageW = Math.max(stage.getBoundingClientRect().width, 1);
+                const tCamZ = getBaseCamZ(stageW);
+
+                medOpacity += (tMedOp - medOpacity) * 0.16;
+                scarfOpacity += (tScarfOp - scarfOpacity) * 0.16;
+                scarfFocusAmount += (tScarfFocus - scarfFocusAmount) * 0.12;
+                curMedScale += (tMedScale - curMedScale) * 0.11;
+                curScarfZ += (tScarfZ - curScarfZ) * 0.11;
+                curScarfScale += (tScarfScale - curScarfScale) * 0.11;
+                curScarfRotZ += (tScarfRotZ - curScarfRotZ) * 0.11;
+                curScarfY += (tScarfY - curScarfY) * 0.11;
+                curScarfX += (tScarfX - curScarfX) * 0.11;
+                curScarfTone += (tScarfTone - curScarfTone) * 0.1;
+                curCamZ += (tCamZ - curCamZ) * 0.1;
+
+                if (Math.abs(tMedOp - medOpacity) < 0.015) medOpacity = tMedOp;
+                if (Math.abs(tScarfOp - scarfOpacity) < 0.015) scarfOpacity = tScarfOp;
+                scarf.material.color.setScalar(curScarfTone);
+                applyRelicOpacities();
+
+                camera.position.z = curCamZ;
+
                 const swayY = paused ? 0 : Math.sin(elapsed * 0.55) * 0.16;
-                const swayFloat = paused ? 0 : Math.sin(elapsed * 0.9) * 0.085;
-                const targetRotY = -0.22 + dragRotY + pointerX * 0.34 + scrollOffset * 0.72 + swayY;
-                const targetRotX = 0.06 + dragRotX + pointerY * 0.22 + scrollOffset * 0.12;
+                const swayFloat = paused ? 0 : Math.sin(elapsed * 0.9) * 0.07;
+                const targetRotY = -0.22 + dragRotY + pointerX * 0.34 + scrollOffset * 0.68 + swayY;
+                const targetRotX = 0.06 + dragRotX + pointerY * 0.2 + scrollOffset * 0.12;
 
                 curRotY += (targetRotY - curRotY) * 0.08;
                 curRotX += (targetRotX - curRotX) * 0.08;
 
                 pivot.rotation.y = curRotY;
                 pivot.rotation.x = curRotX;
-                pivot.position.y = swayFloat - 0.14;
+                pivot.position.y = swayFloat + (focusMode === 'both' ? 0.2 : -0.08);
+                pivot.scale.setScalar(curMedScale);
+
+                // Lenço longo flamejante na camada de fundo (isolada via clearDepth)
+                scarfGroup.position.set(curScarfX, curScarfY + swayFloat * 0.35, curScarfZ);
+                scarfGroup.scale.setScalar(curScarfScale);
+                scarfGroup.rotation.z = curScarfRotZ;
+                scarfGroup.rotation.y = focusMode === 'scarf'
+                    ? (curRotY * 0.35 + scrollOffset * 0.1)
+                    : (-0.12 + pointerX * 0.08);
+                scarfGroup.rotation.x = focusMode === 'scarf'
+                    ? (curRotX * 0.28 + 0.04)
+                    : (0.08 + pointerY * 0.06);
+
+                if (scarfGroup.visible) {
+                    scarf.updateWave(elapsed, pointerX, pointerY, scarfFocusAmount);
+                }
 
                 if (!paused) {
                     motes.rotation.y = elapsed * 0.03;
                     motes.position.y = Math.sin(elapsed * 0.35) * 0.08;
                 }
 
-                renderer.render(scene, camera);
+                renderLayered();
 
                 if (!firstFrameRendered) {
                     firstFrameRendered = true;
@@ -750,7 +1137,12 @@ export function initFrontierRelic(section) {
                     stage.classList.add('is-webgl-ready');
                 }
 
-                if (visible && !document.hidden && !paused) {
+                const stillTransitioning =
+                    Math.abs(tMedOp - medOpacity) > 0.005 ||
+                    Math.abs(tScarfOp - scarfOpacity) > 0.005 ||
+                    Math.abs(tCamZ - curCamZ) > 0.01;
+
+                if (visible && !document.hidden && (!paused || stillTransitioning)) {
                     rafId = requestAnimationFrame(renderFrame);
                 }
             };
@@ -768,6 +1160,7 @@ export function initFrontierRelic(section) {
             cleanupFns.push(() => {
                 stage.removeEventListener('pointermove', onPointerMove);
                 stage.removeEventListener('pointerdown', onPointerDown);
+                section.removeEventListener('relic:focus-change', onFocusChange);
                 window.removeEventListener('pointerup', onPointerUp);
                 window.removeEventListener('scroll', onScroll);
                 document.removeEventListener('visibilitychange', onVisibility);
