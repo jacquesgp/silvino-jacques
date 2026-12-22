@@ -567,17 +567,17 @@
             pt: {
                 scarf: ['O Lenço Vermelho do Capitão', 'Marca registrada de Silvino Jacques. O lenço vermelho simboliza a tradição maragata, a lealdade e a disposição ao sacrifício. Na Revolução de 1932, identificava os homens sob seu comando, como sinal de lealdade e sacrifício — prontos para honrar a cor do próprio sangue, enquanto o próprio Capitão o trazia preso do ombro direito à axila esquerda — unindo a alma gaudéria à postura militar.'],
                 medallion: ['O Medalhão da Fronteira', 'O Medalhão da Fronteira é uma criação familiar em memória de Silvino Jacques. Ele simboliza o legado do Capitão que, vindo das origens em São Borja, cravou sua história nas terras de Mato Grosso do Sul, especialmente na fronteira de Bela Vista — uma lembrança e homenagem perene à sua coragem em não ceder à pressão de quem detinha o poder na época.'],
-                both: ['O Medalhão & o Lenço Vermelho', 'Dois símbolos inseparáveis da fronteira: o relevo dourado de honra e o lenço vermelho que deu nome ao Capitão. Alterne o foco, mova o cursor ou arraste para observar a luz sobre o metal e o tecido.']
+                both: ['O Medalhão & o Lenço Vermelho', 'Este medalhão simboliza nossa reverência à história da fronteira. Com seu relevo dourado de honra, ele se soma ao lenço vermelho que marcou a fama do Capitão Silvino Jacques. <em>Alterne o foco, mova o cursor ou arraste para observar a luz sobre o metal e o tecido.</em>']
             },
             en: {
                 scarf: ['The Captain\'s Red Scarf', 'Silvino Jacques\' trademark. The red scarf symbolizes the maragato tradition, loyalty, and willingness to sacrifice. In the Revolution of 1932, it identified the men under his command as a sign of loyalty and sacrifice—ready to honor the color of their own blood, while the Captain himself wore it draped from his right shoulder to his left underarm—uniting his gaudério soul with military bearing.'],
                 medallion: ['The Frontier Medallion', 'The Frontier Medallion is a family creation in memory of Silvino Jacques. It symbolizes the legacy of the Captain who, coming from his origins in São Borja, etched his history into the lands of Mato Grosso do Sul, especially along the Bela Vista border—a lasting remembrance and tribute to his courage in never yielding to the pressure of those who held power at the time.'],
-                both: ['The Medallion & the Red Scarf', 'Two inseparable symbols of the frontier: the gilded relief of honor and the red scarf that gave the Captain his name. Switch focus, move your cursor, or drag to observe the light across metal and fabric.']
+                both: ['The Medallion & the Red Scarf', 'This medallion symbolizes our reverence for the history of the borderland. With its golden relief of honor, it joins the red scarf that marked the fame of Captain Silvino Jacques. <em>Switch focus, move the cursor, or drag to observe the light on the metal and fabric.</em>']
             },
             es: {
                 scarf: ['El Pañuelo Rojo del Capitán', 'Sello distintivo de Silvino Jacques. El pañuelo rojo simboliza la tradición maragata, la lealtad y la disposición al sacrificio. En la Revolución de 1932, identificaba a los hombres bajo su mando como señal de lealtad y sacrificio — dispuestos a honrar el color de su propia sangre, mientras el propio Capitán lo llevaba prendido del hombro derecho a la axila izquierda — uniendo el alma gauderia al porte militar.'],
                 medallion: ['El Medallón de la Frontera', 'El Medallón de la Frontera es una creación familiar en memoria de Silvino Jacques. Simboliza el legado del Capitán que, desde sus orígenes en São Borja, grabó su historia en las tierras de Mato Grosso del Sur, especialmente en la frontera de Bela Vista — un recuerdo y homenaje perenne a su coraje por no ceder a la presión de quienes ostentaban el poder en aquella época.'],
-                both: ['El Medallón y el Pañuelo Rojo', 'Dos símbolos inseparables de la frontera: el relieve dorado de honor y el pañuelo rojo que dio nombre al Capitán. Cambia el enfoque, mueve el cursor o arrastra para observar la luz sobre el metal y la tela.']
+                both: ['El Medallón y el Pañuelo Rojo', 'Este medallón simboliza nuestra reverencia a la historia de la frontera. Con su relieve dorado de honor, se suma al pañuelo rojo que marcó la fama del Capitán Silvino Jacques. <em>Alterne el enfoque, mueva el cursor o arrastre para observar la luz sobre el metal y la tela.</em>']
             }
         };
 
@@ -602,8 +602,22 @@
                 heading.textContent = resolveKey(titleKey) || fb[0];
             }
             if (caption) {
+                const rawCaption = resolveKey(captionKey) || fb[1];
                 caption.setAttribute('data-i18n', captionKey);
-                caption.textContent = resolveKey(captionKey) || fb[1];
+                caption.textContent = '';
+                if (typeof rawCaption === 'string' && rawCaption.includes('<em>') && rawCaption.includes('</em>')) {
+                    rawCaption.split(/(<em>.*?<\/em>)/g).forEach((part) => {
+                        if (part.startsWith('<em>') && part.endsWith('</em>')) {
+                            const em = document.createElement('em');
+                            em.textContent = part.slice(4, -5);
+                            caption.appendChild(em);
+                        } else if (part) {
+                            caption.appendChild(document.createTextNode(part));
+                        }
+                    });
+                } else {
+                    caption.textContent = rawCaption;
+                }
             }
 
             section.dispatchEvent(new CustomEvent('relic:focus-change', { detail: { focus: safe } }));

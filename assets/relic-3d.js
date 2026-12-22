@@ -208,7 +208,7 @@ function createMedallionTextures(THREE, variant) {
 
     // --- 5. Texto em relevo no anel esmaltado ---
     const topLabel = variant === 'back' ? 'ARQUIVO HISTÓRICO' : 'SILVINO JACQUES';
-    const bottomLabel = variant === 'back' ? 'SÃO BORJA • FRONTEIRA' : '1906  •  FRONTEIRA  •  1939';
+    const bottomLabel = variant === 'back' ? 'SÃO BORJA · FRONTEIRA' : 'BELA VISTA · FRONTEIRA';
 
     [
         { ctx: c, fill: '#F1D487' },
@@ -220,8 +220,8 @@ function createMedallionTextures(THREE, variant) {
         ctx.textBaseline = 'middle';
         ctx.font = '700 44px "Cinzel", "Playfair Display", Georgia, serif';
         drawArcText(ctx, topLabel, cx, cy, 355, -Math.PI * 0.82, -Math.PI * 0.18, false);
-        ctx.font = '700 38px "Cinzel", "Playfair Display", Georgia, serif';
-        drawArcText(ctx, bottomLabel, cx, cy, 358, Math.PI * 0.19, Math.PI * 0.81, true);
+        ctx.font = '700 33px "Cinzel", "Playfair Display", Georgia, serif';
+        drawArcText(ctx, bottomLabel, cx, cy, 358, Math.PI * 0.21, Math.PI * 0.79, true);
     });
 
     // Estrelas laterais (oeste / leste) separando as inscrições
@@ -280,26 +280,53 @@ function createMedallionTextures(THREE, variant) {
         r.fillStyle = '#2C2C2C';
         r.fillRect(cx - 72, cy + 120, 144, 8);
     } else {
-        // Verso: Estrela de 8 pontas + datas centrais
+        // Verso: Estrela de 8 pontas + centro "1906 — 1939" em relevo
         c.fillStyle = '#F3D68B';
-        drawStar(c, cx, cy, 8, 175, 62);
+        drawStar(c, cx, cy, 8, 178, 72);
         b.fillStyle = '#FFFFFF';
-        drawStar(b, cx, cy, 8, 175, 62);
+        drawStar(b, cx, cy, 8, 178, 72);
         r.fillStyle = '#2A2A2A';
-        drawStar(r, cx, cy, 8, 175, 62);
+        drawStar(r, cx, cy, 8, 178, 72);
 
+        // Disco central carmesim esmaltado com friso dourado
         c.fillStyle = '#541414';
         c.beginPath();
-        c.arc(cx, cy, 78, 0, Math.PI * 2);
+        c.arc(cx, cy, 92, 0, Math.PI * 2);
         c.fill();
+        c.strokeStyle = '#E8C675';
+        c.lineWidth = 4;
+        c.stroke();
 
-        c.fillStyle = '#F1D487';
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
-        c.font = '700 36px "Cinzel", Georgia, serif';
-        c.fillText('1906', cx, cy - 18);
-        c.fillText('1939', cx, cy + 24);
-        c.fillRect(cx - 38, cy, 76, 3);
+        b.fillStyle = '#404040';
+        b.beginPath();
+        b.arc(cx, cy, 92, 0, Math.PI * 2);
+        b.fill();
+        b.strokeStyle = '#EBEBEB';
+        b.lineWidth = 4;
+        b.stroke();
+
+        r.fillStyle = '#565656';
+        r.beginPath();
+        r.arc(cx, cy, 92, 0, Math.PI * 2);
+        r.fill();
+        r.strokeStyle = '#363636';
+        r.lineWidth = 4;
+        r.stroke();
+
+        // Gravação central "1906 — 1939" em relevo (albedo, bump e roughness)
+        [
+            { ctx: c, fill: '#F1D487' },
+            { ctx: b, fill: '#FFFFFF' },
+            { ctx: r, fill: '#262626' }
+        ].forEach(({ ctx, fill }) => {
+            ctx.save();
+            ctx.fillStyle = fill;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '700 22px "Cinzel", "Playfair Display", Georgia, serif';
+            ctx.fillText('1906 — 1939', cx, cy + 1);
+            ctx.restore();
+        });
     }
 
     const albedoMap = new THREE.CanvasTexture(colorCanvas);

@@ -1021,9 +1021,9 @@
     </section>
 
     <!-- VITRINE 3D INTERATIVA - LENÇO VERMELHO & MEDALHÃO (THREE.JS SOB DEMANDA) -->
-    <section id="vitrine-3d" class="py-20 md:py-24 text-[#F4ECD8] relative reveal-section" data-relic-mode="fallback" data-relic-focus="scarf" aria-labelledby="relic-heading">
+    <section id="vitrine-3d" class="py-12 md:py-24 text-[#F4ECD8] relative reveal-section" data-relic-mode="fallback" data-relic-focus="scarf" aria-labelledby="relic-heading">
         <div class="container mx-auto px-6 relative z-10">
-            <div class="grid md:grid-cols-[1.08fr_1fr] gap-8 lg:gap-14 items-center max-w-6xl mx-auto">
+            <div class="relic-layout grid md:grid-cols-[1.08fr_1fr] gap-8 lg:gap-14 items-center max-w-6xl mx-auto">
                 <div class="relic-stage" aria-label="Vitrine interativa com o Lenço Vermelho e o Medalhão da Fronteira de Silvino Jacques">
                     <div class="relic-halo" aria-hidden="true"></div>
                     <div class="relic-pedestal-shadow" aria-hidden="true"></div>
@@ -1081,16 +1081,16 @@
                                 <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="2.4" fill="#F1D487">
                                     <textPath href="#relicTopArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">SILVINO JACQUES</textPath>
                                 </text>
-                                <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="10.5" letter-spacing="2" fill="#F1D487">
-                                    <textPath href="#relicBottomArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">1906 • FRONTEIRA • 1939</textPath>
+                                <text font-family="Cinzel, Georgia, serif" font-weight="700" font-size="9.5" letter-spacing="1.4" fill="#F1D487">
+                                    <textPath href="#relicBottomArc" startOffset="50%" text-anchor="middle" transform="translate(0,12)">BELA VISTA · FRONTEIRA</textPath>
                                 </text>
                             </g>
                         </svg>
                     </div>
                 </div>
 
-                <div class="text-center md:text-left reveal-item">
-                    <span data-i18n="relic.eyebrow" class="inline-block text-[10px] font-black uppercase tracking-[0.35em] text-[#C5A059] border border-[#C5A059]/40 px-3 py-1 mb-5">Relíquias Digitais da Fronteira</span>
+                <div class="relic-copy text-center md:text-left reveal-item">
+                    <span data-i18n="relic.eyebrow" class="relic-eyebrow inline-block text-[10px] font-black uppercase tracking-[0.35em] text-[#C5A059] border border-[#C5A059]/40 px-3 py-1 mb-5">Relíquias Digitais da Fronteira</span>
 
                     <!-- Seletor discreto de foco: Lenço (padrão) | Medalhão | Conjunto -->
                     <div class="relic-focus-tabs mb-5" role="tablist" aria-label="Alternar foco da vitrine" data-i18n-aria-label="relic.mode_label">
@@ -1099,12 +1099,12 @@
                         <button type="button" role="tab" aria-selected="false" data-relic-focus-btn="both" data-i18n="relic.mode_both" class="relic-focus-btn">Conjunto</button>
                     </div>
 
-                    <h2 id="relic-heading" data-i18n="relic.scarf_title" class="font-display text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight text-[#F4ECD8] mb-5">O Lenço Vermelho do Capitão</h2>
-                    <div class="w-20 h-1 bg-[#C5A059] mx-auto md:mx-0 mb-6"></div>
-                    <p id="relic-caption" data-i18n="relic.scarf_caption" class="font-body text-base md:text-lg text-[#E6DABB]/90 leading-relaxed max-w-lg mx-auto md:mx-0 mb-7">
+                    <h2 id="relic-heading" data-i18n="relic.scarf_title" class="relic-heading font-display text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight text-[#F4ECD8] mb-5">O Lenço Vermelho do Capitão</h2>
+                    <div class="relic-divider w-20 h-1 bg-[#C5A059] mx-auto md:mx-0 mb-6"></div>
+                    <p id="relic-caption" data-i18n="relic.scarf_caption" class="relic-caption font-body text-base md:text-lg text-[#E6DABB]/90 leading-relaxed max-w-lg mx-auto md:mx-0 mb-7">
                         Marca registrada de Silvino Jacques. O lenço vermelho simboliza a tradição maragata, a lealdade e a disposição ao sacrifício. Na Revolução de 1932, identificava os homens sob seu comando, como sinal de lealdade e sacrifício — prontos para honrar a cor do próprio sangue, enquanto o próprio Capitão o trazia preso do ombro direito à axila esquerda — unindo a alma gaudéria à postura militar.
                     </p>
-                    <div class="flex items-center justify-center md:justify-start gap-4">
+                    <div class="relic-actions flex items-center justify-center md:justify-start gap-4">
                         <button type="button" id="relic-toggle-btn" class="relic-control-btn" hidden>
                             <span class="w-2 h-2 rounded-full bg-[#C5A059]" aria-hidden="true"></span>
                             <span data-relic-toggle-label data-i18n="relic.pause_label">Pausar rotação</span>
@@ -4300,6 +4300,18 @@ Hoje vivo separado.`
                         } else {
                             el.value = value;
                         }
+                    } else if (typeof value === 'string' && value.includes('<em>') && value.includes('</em>')) {
+                        el.textContent = '';
+                        const parts = value.split(/(<em>.*?<\/em>)/g);
+                        parts.forEach(part => {
+                            if (part.startsWith('<em>') && part.endsWith('</em>')) {
+                                const em = document.createElement('em');
+                                em.textContent = part.slice(4, -5);
+                                el.appendChild(em);
+                            } else if (part) {
+                                el.appendChild(document.createTextNode(part));
+                            }
+                        });
                     } else {
                         el.textContent = value;
                     }
