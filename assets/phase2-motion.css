@@ -509,17 +509,21 @@ header.is-scrolled {
 
     .relic-stage {
         order: 3;
-        height: 250px;
-        margin-bottom: 0.6rem;
+        height: 336px;
+        margin-bottom: 0.65rem;
     }
 
     #vitrine-3d[data-relic-focus="scarf"] .relic-stage {
-        height: 215px;
+        height: 240px;
+    }
+
+    #vitrine-3d[data-relic-focus="both"] .relic-stage {
+        height: 326px;
     }
 
     .relic-pedestal-shadow {
-        bottom: 10px;
-        width: 170px;
+        bottom: 6px;
+        width: 190px;
         height: 18px;
     }
 

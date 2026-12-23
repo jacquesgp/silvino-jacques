@@ -946,10 +946,11 @@ export function initFrontierRelic(section) {
             let lastTs = performance.now();
             let firstFrameRendered = false;
 
-            const getBaseCamZ = (w) => {
-                if (focusMode === 'scarf') return w < 480 ? 11.4 : 8.15;
-                if (focusMode === 'medallion') return w < 480 ? 8.35 : 7.05;
-                return w < 480 ? 9.8 : 7.65;
+            const getBaseCamZ = () => {
+                const isMobile = window.innerWidth <= 768;
+                if (focusMode === 'scarf') return isMobile ? 7.4 : 8.15;
+                if (focusMode === 'medallion') return isMobile ? 7.85 : 7.05;
+                return isMobile ? 9.0 : 7.65;
             };
 
             const resize = () => {
@@ -958,7 +959,7 @@ export function initFrontierRelic(section) {
                 const h = Math.max(rect.height, 1);
                 renderer.setSize(w, h, false);
                 camera.aspect = w / h;
-                curCamZ = getBaseCamZ(w);
+                curCamZ = getBaseCamZ();
                 camera.position.z = curCamZ;
                 camera.position.y = 0.14;
                 camera.updateProjectionMatrix();
@@ -1094,15 +1095,15 @@ export function initFrontierRelic(section) {
                 const tMedOp = focusMode === 'scarf' ? 0 : 1;
                 const tScarfOp = focusMode === 'medallion' ? 0 : 1;
                 const tScarfFocus = focusMode === 'scarf' ? 1 : 0;
-                const tMedScale = focusMode === 'both' ? 0.84 : 0.96;
+                const isMobileView = window.innerWidth <= 768;
+                const tMedScale = focusMode === 'both' ? (isMobileView ? 0.88 : 0.84) : 0.96;
                 const tScarfZ = focusMode === 'scarf' ? 0.0 : -0.6;
                 const tScarfScale = focusMode === 'scarf' ? 0.98 : 0.94;
                 const tScarfRotZ = focusMode === 'scarf' ? -0.05 : -0.14;
                 const tScarfY = focusMode === 'scarf' ? 0.06 : -0.52;
                 const tScarfX = focusMode === 'scarf' ? 0.0 : 0.12;
                 const tScarfTone = focusMode === 'scarf' ? 1.0 : 0.78;
-                const stageW = Math.max(stage.getBoundingClientRect().width, 1);
-                const tCamZ = getBaseCamZ(stageW);
+                const tCamZ = getBaseCamZ();
 
                 medOpacity += (tMedOp - medOpacity) * 0.16;
                 scarfOpacity += (tScarfOp - scarfOpacity) * 0.16;
