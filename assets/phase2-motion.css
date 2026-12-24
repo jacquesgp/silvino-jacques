@@ -481,7 +481,7 @@ header.is-scrolled {
 }
 
 @media (max-width: 767px) {
-    .relic-layout {
+    #vitrine-3d .relic-layout {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -489,68 +489,68 @@ header.is-scrolled {
         text-align: center;
     }
 
-    .relic-copy {
+    #vitrine-3d .relic-copy {
         display: contents;
         opacity: 1 !important;
         transform: none !important;
     }
 
-    .relic-eyebrow {
+    #vitrine-3d .relic-eyebrow {
         order: 1;
         margin-bottom: 0.75rem;
     }
 
-    .relic-heading {
+    #vitrine-3d .relic-focus-tabs {
         order: 2;
-        margin-bottom: 0.5rem;
-        font-size: 1.75rem;
-        line-height: 1.12;
-    }
-
-    .relic-stage {
-        order: 3;
-        height: 336px;
-        margin-bottom: 0.65rem;
-    }
-
-    #vitrine-3d[data-relic-focus="scarf"] .relic-stage {
-        height: 240px;
-    }
-
-    #vitrine-3d[data-relic-focus="both"] .relic-stage {
-        height: 326px;
-    }
-
-    .relic-pedestal-shadow {
-        bottom: 6px;
-        width: 190px;
-        height: 18px;
-    }
-
-    .relic-focus-tabs {
-        order: 4;
         position: relative;
         z-index: 20;
         width: fit-content;
         max-width: 100%;
         justify-content: center;
         align-self: center;
-        margin-bottom: 0.9rem;
-    }
-
-    .relic-divider {
-        order: 5;
         margin: 0 auto 0.9rem;
     }
 
-    .relic-caption {
+    #vitrine-3d .relic-heading {
+        order: 3;
+        margin-bottom: 0.25rem;
+        font-size: 1.75rem;
+        line-height: 1.12;
+    }
+
+    #vitrine-3d .relic-stage {
+        order: 4;
+        height: 336px;
+        margin-bottom: 0.35rem;
+    }
+
+    #vitrine-3d[data-relic-focus="scarf"] .relic-stage {
+        height: 220px;
+    }
+
+    #vitrine-3d[data-relic-focus="both"] .relic-stage {
+        height: 326px;
+    }
+
+    #vitrine-3d .relic-pedestal-shadow {
+        bottom: 6px;
+        width: 190px;
+        height: 18px;
+    }
+
+    #vitrine-3d .relic-divider {
+        order: 5;
+        margin: 0 auto 0.75rem;
+    }
+
+    #vitrine-3d .relic-caption {
         order: 6;
         margin-bottom: 1.1rem;
         font-size: 0.95rem;
         line-height: 1.55;
     }
 
-    .relic-actions {
+    #vitrine-3d .relic-actions {
         order: 7;
     }
 }
